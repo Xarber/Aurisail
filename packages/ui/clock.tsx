@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import type { Player } from '../player-core/player.ts';
 import type { Frame } from '../protocol/index.ts';
-export function useClock(player: Player, ms = 200) {
+export function useClock(player: Player, ms = 200, owner = document) {
   const [state, set] = useState(() => ({ frame: player.read(), player }));
   useEffect(() => {
     let cancelled = false;
@@ -12,19 +12,19 @@ export function useClock(player: Player, ms = 200) {
       set((prev) => (prev.player === player && same(prev.frame, frame) ? prev : { player, frame }));
     };
     const refresh = () => {
-      if (document.visibilityState !== 'hidden') tick();
+      if (owner.visibilityState !== 'hidden') tick();
     };
     const detach = player.subscribe(tick);
     const interval = window.setInterval(refresh, ms);
-    document.addEventListener('visibilitychange', refresh);
+    owner.addEventListener('visibilitychange', refresh);
     tick();
     return () => {
       cancelled = true;
       detach();
       window.clearInterval(interval);
-      document.removeEventListener('visibilitychange', refresh);
+      owner.removeEventListener('visibilitychange', refresh);
     };
-  }, [player, ms]);
+  }, [player, ms, owner]);
   return player === state.player ? state.frame : player.read();
 }
 function same(a: Frame, b: Frame) {

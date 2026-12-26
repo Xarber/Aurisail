@@ -26,6 +26,8 @@ import type { Gesture } from '../settings/index.ts';
 import type { Track } from '../protocol/index.ts';
 import { useRoom } from './context.tsx';
 import { IconButton, Button, Slider, Pick } from './primitives.tsx';
+import { UnderCover } from '../lyrics-renderer/panel.tsx';
+import { TextPanel } from '../lyrics-renderer/panel.tsx';
 import { Cover, Like, More, TrackList, Empty } from './parts.tsx';
 
 export function PlayButton({ big = false }: { big?: boolean }) {
@@ -213,7 +215,7 @@ function Surface({ item }: { item: Track }) {
   const gesture = useGesture();
   const [feedback, show] = useState('');
   const last = useRef({ at: 0, zone: '' });
-  const down = useRef<{ x: number; y: number } | undefined>(undefined);
+  const down = useRef<{ x: number; y: number; id: number } | undefined>(undefined);
   useEffect(() => {
     if (!feedback) return;
     const timeout = window.setTimeout(() => show(''), 800);
@@ -221,8 +223,8 @@ function Surface({ item }: { item: Track }) {
   }, [feedback]);
   function end(e: PointerEvent<HTMLButtonElement>) {
     const origin = down.current;
+    if (!origin || origin.id !== e.pointerId) return;
     down.current = undefined;
-    if (!origin) return;
     const dx = e.clientX - origin.x,
       dy = e.clientY - origin.y;
     if (Math.abs(dy) > 72 && Math.abs(dy) > Math.abs(dx)) {
@@ -263,7 +265,8 @@ function Surface({ item }: { item: Track }) {
         if (e.detail === 0) gesture('toggle');
       }}
       onPointerDown={(e) => {
-        down.current = { x: e.clientX, y: e.clientY };
+        if (!e.isPrimary || e.button !== 0) return;
+        down.current = { x: e.clientX, y: e.clientY, id: e.pointerId };
         e.currentTarget.setPointerCapture(e.pointerId);
       }}
       onPointerCancel={() => {
@@ -400,30 +403,38 @@ export function PlayerStage() {
       <div className="stage-grid">
         <div className="record-column">
           <Surface item={item} />
+          {p.layout === 'split' && <UnderCover />}
           <Transport />
+          {p.layout !== 'split' && <TextPanel compact />}
         </div>
         {p.layout === 'split' && (
           <aside className="side-view">
-            <div className="spread">
-              <h2>{t('Queue')}</h2>
-              <Button icon={ListMusic} onClick={() => go('queue')}>
-                See all
-              </Button>
-            </div>
-            <TrackList items={next.slice(0, 6)} empty="You’re at the end of the queue." />
-            {item.album && (
-              <Button
-                icon={Mic2}
-                onClick={() =>
-                  go('library', {
-                    by: item.kind === 'episode' ? 'show' : 'album',
-                    value: item.album ?? '',
-                  })
-                }
-              >
-                {item.album}
-              </Button>
-            )}
+            <TextPanel
+              queue={
+                <>
+                  <div className="spread">
+                    <h2>{t('Queue')}</h2>
+                    <Button icon={ListMusic} onClick={() => go('queue')}>
+                      See all
+                    </Button>
+                  </div>
+                  <TrackList items={next.slice(0, 6)} empty="You’re at the end of the queue." />
+                  {item.album && (
+                    <Button
+                      icon={Mic2}
+                      onClick={() =>
+                        go('library', {
+                          by: item.kind === 'episode' ? 'show' : 'album',
+                          value: item.album ?? '',
+                        })
+                      }
+                    >
+                      {item.album}
+                    </Button>
+                  )}
+                </>
+              }
+            />
           </aside>
         )}
       </div>

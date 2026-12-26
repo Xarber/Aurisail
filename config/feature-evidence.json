@@ -260,14 +260,91 @@
       "LY-14",
       "LY-16"
     ],
-    "scope": "Timed-text normalization, optional estimation, script direction, per-line language layers, overlaps, gaps and timing lookup",
+    "scope": "Normalized timelines, script direction, interval and word fills, multiple voices, readings, translations and gap progress",
     "paths": [
       "packages/lyrics-core/model.ts",
       "packages/lyrics-core/timeline.ts",
-      "tests/lyrics.test.ts"
+      "packages/lyrics-renderer/lines.tsx",
+      "tests/lyrics.test.ts",
+      "tests/browser/lyrics.spec.ts"
     ],
-    "check": "Review the resulting display and seek offsets under fast source changes and large text.",
-    "remaining": "Wire the model to rendering and per-track preferences."
+    "check": "Verify spoken reading order, large type, right-to-left mixed words and physical display timing."
+  },
+  {
+    "ids": [
+      "LY-15",
+      "LY-18",
+      "LY-19",
+      "LY-20",
+      "LY-28",
+      "LY-29"
+    ],
+    "scope": "Ordered opt-in metadata services, license-gated expiry and translation, local matching, source overrides and calibration",
+    "paths": [
+      "packages/lyrics-providers/catalog.ts",
+      "packages/lyrics-providers/remote.ts",
+      "packages/lyrics-renderer/options.tsx",
+      "tests/providers.test.ts",
+      "tests/browser/lyrics.spec.ts"
+    ],
+    "check": "Connect authorized services, validate real grants, expired entries and offline handling."
+  },
+  {
+    "ids": [
+      "LY-17"
+    ],
+    "scope": "Read credited, authorized Genius annotation records with an optional HTTPS source link in version 1 text",
+    "paths": [
+      "packages/lyrics-core/model.ts",
+      "packages/lyrics-renderer/lines.tsx",
+      "tests/browser/lyrics.spec.ts"
+    ],
+    "check": "Review a licensed provider’s attribution and link behavior.",
+    "remaining": "A standalone live Genius integration needs authorized access and terms review."
+  },
+  {
+    "ids": [
+      "LY-30"
+    ],
+    "scope": "Opt-in next-record prefetch for an already local text copy",
+    "paths": [
+      "packages/lyrics-renderer/service.tsx"
+    ],
+    "check": "Check rapid skipping with large libraries.",
+    "remaining": "Look-ahead for cover assets."
+  },
+  {
+    "ids": [
+      "LY-34"
+    ],
+    "scope": "AMLL 0.7.2 with pre-roll disabled, local click mapping, timing updates, fallback and teardown",
+    "paths": [
+      "packages/lyrics-core/timeline.ts",
+      "packages/lyrics-renderer/Amll.tsx",
+      "tests/browser/lyrics.spec.ts"
+    ],
+    "check": "Validate frame pacing and event cleanup in host Chromium, WebKit and multiple voice fixtures."
+  },
+  {
+    "ids": [
+      "LY-35",
+      "LY-36",
+      "LY-37",
+      "LY-38",
+      "LY-39",
+      "LY-40",
+      "LY-41",
+      "LY-42",
+      "LY-43"
+    ],
+    "scope": "Focus, editorial, plain or animated styling, scroll hold, click seek, compact, full or detached views",
+    "paths": [
+      "packages/lyrics-renderer/lines.tsx",
+      "packages/lyrics-renderer/panel.tsx",
+      "packages/lyrics-renderer/lyrics.css",
+      "tests/browser/lyrics.spec.ts"
+    ],
+    "check": "Check pop-up permissions, display changes, focus and fullscreen across real client platforms."
   },
   {
     "ids": [
@@ -275,25 +352,14 @@
       "LY-33",
       "PO-08"
     ],
-    "scope": "Bounded LRC, enhanced timestamps, lyric TTML, plain text, captions and rich JSON importers",
+    "scope": "Review, import, persist and remove timed and untimed files per track or episode with JSON backup and a transcript display",
     "paths": [
       "packages/lyrics-core/parse.ts",
       "packages/lyrics-core/ttml.ts",
-      "tests/lyrics.test.ts"
+      "packages/lyrics-renderer/options.tsx",
+      "tests/lyrics.test.ts",
+      "tests/browser/lyrics.spec.ts"
     ],
-    "check": "Test authorized, non-fixture exports from several editors, particularly nested timing.",
-    "remaining": "Integrate the file picker, persistent user collection and transcript view."
-  },
-  {
-    "ids": [
-      "LY-34"
-    ],
-    "scope": "Typed AMLL 0.7.2 line and word conversion",
-    "paths": [
-      "packages/lyrics-core/timeline.ts",
-      "tests/lyrics.test.ts"
-    ],
-    "check": "Test presentation, loss of overlaps and cleanup with the real library.",
-    "remaining": "Run the AMLL renderer and compare it to the accessible path."
+    "check": "Check real authorized exports from multiple editors including unsupported nested timing and quota failures."
   }
 ]

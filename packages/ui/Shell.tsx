@@ -26,6 +26,7 @@ import { useStored, usePreferences, type Edit } from './storage.tsx';
 import { Navigation } from './navigation.tsx';
 import { Browse, Home, Queue } from './browse.tsx';
 import { PlayerStage, Mini } from './transport.tsx';
+import { TextProvider } from '../lyrics-renderer/service.tsx';
 import { Sheets } from './dialogs.tsx';
 import { Startup } from './welcome.tsx';
 import { Settings } from './settings.tsx';
@@ -172,17 +173,18 @@ export function Shell({
       })
       .catch(() => note('Custom font unavailable. Using a system font.'));
   }, [preferences.appearance.typeface, note]);
+  const trackId = current?.id;
   const command = useCallback(
     (cmd: Control) => {
       const value = player.read();
-      if (!current || value.track?.id !== current.id || !value.controls.includes(cmd.action)) return;
-      void Promise.resolve(player.run(cmd, current.id))
+      if (!trackId || value.track?.id !== trackId || !value.controls.includes(cmd.action)) return;
+      void Promise.resolve(player.run(cmd, trackId))
         .then((result) => {
           if (!result) note('The playback source declined this command.');
         })
         .catch(() => note('Playback control failed.'));
     },
-    [player, current, note],
+    [player, trackId, note],
   );
   function choose(item: Track, play = false) {
     if (current?.id !== item.id && !player.select) {
@@ -222,9 +224,11 @@ export function Shell({
     },
     [timer, provided, onSample, show, saved, demoing],
   );
+  const previousSample = useRef(sample);
   useEffect(() => {
-    if (sample && !demoing) demo(true);
-  }, [sample, demoing, demo]);
+    if (previousSample.current !== sample) demo(sample);
+    previousSample.current = sample;
+  }, [sample, demo]);
   const room: Room = {
     runtime,
     active,
@@ -278,69 +282,71 @@ export function Shell({
   const key = [route.page, route.scope?.by, route.scope?.value].join(':');
   return (
     <RoomContext.Provider value={room}>
-      <OverlayParent.Provider value={root}>
-        <div
-          className={`aurisail app ${stage ? 'player-open ' : ''}${shown ? 'has-track ' : ''}${demoing ? 'sample ' : ''}${look.gradient ? 'gradients' : ''}`}
-          data-page={route.page}
-          data-source={player.source}
-          lang={preferences.language}
-          dir={preferences.language === 'ar' ? 'rtl' : 'ltr'}
-          data-theme={theme}
-          data-material={look.material}
-          data-reduced={preferences.reduced}
-          ref={root}
-          style={style}
-        >
-          {theme !== 'black' && !look.flat && (
-            <div className="backdrop" aria-hidden>
-              {cover && <img key={cover.path} src={asset(cover.path)} alt="" />}
-            </div>
-          )}
-          <Navigation landing={landing} hidden={preferences.autoHide && tucked && !stage} />
-          <main
-            className="workspace"
-            ref={main}
-            tabIndex={-1}
-            onScroll={(e) => {
-              const y = e.currentTarget.scrollTop;
-              if (y < 40 || y < last.current - 4) hide(false);
-              else if (y > last.current + 5) hide(true);
-              last.current = y;
-            }}
+      <TextProvider>
+        <OverlayParent.Provider value={root}>
+          <div
+            className={`aurisail app ${stage ? 'player-open ' : ''}${shown ? 'has-track ' : ''}${demoing ? 'sample ' : ''}${look.gradient ? 'gradients' : ''}`}
+            data-page={route.page}
+            data-source={player.source}
+            lang={preferences.language}
+            dir={preferences.language === 'ar' ? 'rtl' : 'ltr'}
+            data-theme={theme}
+            data-material={look.material}
+            data-reduced={preferences.reduced}
+            ref={root}
+            style={style}
           >
-            <div className="page-motion" key={key}>
-              {route.page === 'home' ? (
-                <Home />
-              ) : route.page === 'settings' ? (
-                <Settings />
-              ) : route.page === 'queue' ? (
-                <Queue />
-              ) : stage ? (
-                <PlayerStage />
-              ) : (
-                <Browse />
-              )}
+            {theme !== 'black' && !look.flat && (
+              <div className="backdrop" aria-hidden>
+                {cover && <img key={cover.path} src={asset(cover.path)} alt="" />}
+              </div>
+            )}
+            <Navigation landing={landing} hidden={preferences.autoHide && tucked && !stage} />
+            <main
+              className="workspace"
+              ref={main}
+              tabIndex={-1}
+              onScroll={(e) => {
+                const y = e.currentTarget.scrollTop;
+                if (y < 40 || y < last.current - 4) hide(false);
+                else if (y > last.current + 5) hide(true);
+                last.current = y;
+              }}
+            >
+              <div className="page-motion" key={key}>
+                {route.page === 'home' ? (
+                  <Home />
+                ) : route.page === 'settings' ? (
+                  <Settings />
+                ) : route.page === 'queue' ? (
+                  <Queue />
+                ) : stage ? (
+                  <PlayerStage />
+                ) : (
+                  <Browse />
+                )}
+              </div>
+            </main>
+            {!stage && shown && <Mini />}
+            {local?.status().error && (
+              <div className="play-error" role="alert">
+                {local.status().error}
+              </div>
+            )}
+            <Startup
+              theme={theme}
+              welcome={welcome}
+              manual={sheet?.type === 'tour'}
+              close={() => open(null)}
+            />
+            {sheet && <Sheets sheet={sheet} />}
+            {children}
+            <div role="status" aria-live="polite">
+              {alert && <div className="notice">{alert}</div>}
             </div>
-          </main>
-          {!stage && shown && <Mini />}
-          {local?.status().error && (
-            <div className="play-error" role="alert">
-              {local.status().error}
-            </div>
-          )}
-          <Startup
-            theme={theme}
-            welcome={welcome}
-            manual={sheet?.type === 'tour'}
-            close={() => open(null)}
-          />
-          {sheet && <Sheets sheet={sheet} />}
-          {children}
-          <div role="status" aria-live="polite">
-            {alert && <div className="notice">{alert}</div>}
           </div>
-        </div>
-      </OverlayParent.Provider>
+        </OverlayParent.Provider>
+      </TextProvider>
     </RoomContext.Provider>
   );
 }

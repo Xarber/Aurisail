@@ -22,7 +22,7 @@ export function useLifecycle(room: Room, modal: boolean, root: React.RefObject<H
     if (
       target instanceof HTMLElement &&
       (target.isContentEditable ||
-        target.closest('input,textarea,select,video,[role="slider"],[role="textbox"]') ||
+        target.closest('input,textarea,select,video,.line-scroll,[role="slider"],[role="textbox"]') ||
         (event.key === ' ' && target.closest('button,a,summary')))
     )
       return;

@@ -1,0 +1,395 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+.aurisail .text-panel {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 12px;
+}
+.aurisail .text-tabs {
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.aurisail .text-tabs .row {
+  gap: 0;
+}
+.aurisail .text-tabs .btn {
+  min-height: 38px;
+  padding: 10px 15px;
+}
+.aurisail .text-tabs .btn[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--bg);
+}
+.aurisail .no-lines {
+  padding: 32px 0;
+  gap: 14px;
+  max-width: 48ch;
+}
+.aurisail .no-lines h3 {
+  font-size: 1.75em;
+}
+.aurisail .text-credits {
+  font-size: 0.77em;
+  color: var(--muted);
+  gap: 8px;
+  line-height: 1.5;
+  margin-top: 8px;
+}
+.aurisail .text-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.aurisail .text-options .section > h2 {
+  margin-top: 14px;
+}
+.aurisail .endpoint {
+  padding: 17px 18px;
+  font-size: 0.9em;
+  border-top: 1px solid var(--border);
+}
+.aurisail .endpoint summary {
+  cursor: pointer;
+  font-weight: 720;
+}
+.aurisail .endpoint .stack {
+  margin-top: 14px;
+}
+.aurisail .endpoint .stack p {
+  font-size: 0.95em;
+  color: var(--muted);
+}
+.aurisail .lyrics-viewport,
+.aurisail .amll-region {
+  --height: clamp(290px, calc(100dvh - 377px), 580px);
+  position: relative;
+  min-width: 0;
+  height: var(--height);
+  isolation: isolate;
+  --lyrics-size: clamp(1.42rem, 2.4vw, 2.46rem);
+}
+.aurisail .amll-region .amll-lyric-player {
+  --amll-lp-font-size: 1em;
+  --amll-lp-color: var(--ink);
+  mix-blend-mode: normal;
+  font-weight: 720;
+}
+.aurisail .amll-mount [data-amll-role='line'] {
+  --bright-mask-alpha: 0.88;
+  --dark-mask-alpha: 0.68;
+}
+.aurisail .amll-mount [data-amll-role='main'][class*='MainLineBright'] {
+  --bright-mask-alpha: 1;
+  --dark-mask-alpha: 0.73;
+}
+.aurisail .amll-mount [data-amll-role='line']:not([class*='gradientMask']) [class*='MainLineDim'],
+.aurisail .amll-mount [class*='lyricSubLine'] {
+  opacity: 0.78;
+}
+.aurisail .amll-mount [class*='lyricBgLine'] {
+  opacity: 0.78;
+}
+.aurisail .amll-mount {
+  height: 100%;
+  overflow: hidden;
+}
+.aurisail .amll-region .visually-hidden:focus-within {
+  inset: 0;
+  clip-path: none;
+  width: 100% !important;
+  height: 100% !important;
+  background: var(--panel);
+}
+.aurisail .line-scroll {
+  position: relative;
+  scrollbar-width: none;
+  overflow: auto;
+  overscroll-behavior: contain;
+  width: 100%;
+  height: 100%;
+  mask-image: linear-gradient(transparent, black 7%, black 90%, transparent);
+  padding: 30px 6px;
+}
+.aurisail .timed .line-scroll {
+  padding-block: calc(var(--height) * 0.15) calc(var(--height) * 0.52);
+}
+.aurisail .line-scroll:focus-visible {
+  outline-offset: -1px;
+  outline: 1px solid var(--border);
+}
+.aurisail .lyric-line {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  transform-origin: left center;
+  transition:
+    opacity 0.24s var(--ease),
+    filter 0.24s var(--ease),
+    transform 0.27s var(--ease);
+  color: var(--muted);
+}
+.aurisail .lyric-line .line-text {
+  width: 100%;
+  min-width: 0;
+  text-align: start;
+  padding: 0.42em 0.06em;
+  border-radius: 6px;
+  font-size: calc(var(--lyric-scale, 1) * var(--lyrics-size));
+  line-height: 1.27;
+  font-weight: 760;
+  letter-spacing: -0.032em;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  transition: color 0.25s var(--ease);
+}
+.aurisail .lines-text {
+  display: block;
+}
+.aurisail .lyric-line .line-text:focus-visible {
+  outline-offset: 1px;
+}
+.aurisail .lyric-line .supporting {
+  display: block;
+  font-size: 0.63em;
+  font-weight: 570;
+  letter-spacing: -0.015em;
+  line-height: 1.45;
+  margin-top: 0.32em;
+  white-space: pre-line;
+}
+.aurisail .style-paper .line-text {
+  font-family: var(--serif);
+  font-weight: 550;
+  letter-spacing: -0.02em;
+}
+.aurisail .style-plain .line-text {
+  font-size: calc(var(--lyric-scale) * 1.24em);
+  font-weight: 600;
+  line-height: 1.48;
+  padding-block: 0.4em;
+}
+.aurisail .lyric-line.voice-duet .line-text {
+  text-align: end;
+}
+.aurisail .lyric-line.voice-backing .line-text {
+  font-size: calc(var(--lyric-scale) * var(--lyrics-size) * 0.66);
+  font-weight: 640;
+  margin-inline-start: 1.2em;
+}
+.aurisail .lyric-part {
+  display: inline;
+  white-space: pre-wrap;
+}
+.aurisail .timed-part {
+  display: inline;
+}
+.aurisail ruby rt {
+  font-size: 0.45em;
+  font-weight: 570;
+  letter-spacing: 0.04em;
+}
+.aurisail .singing,
+.aurisail .lyric-line:focus-within {
+  color: var(--ink);
+}
+.aurisail .singing .lyric-part {
+  --toward: right;
+  background: linear-gradient(
+    to var(--toward),
+    var(--ink) var(--done),
+    color-mix(in srgb, var(--ink) 35%, var(--muted)) calc(var(--done) + 10%)
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+.aurisail .singing [dir='rtl'] .lyric-part {
+  --toward: left;
+}
+.aurisail .glow .singing .sounding {
+  text-shadow: 0 0 0.45em color-mix(in srgb, var(--accent) 50%, transparent);
+  animation: shine 1.8s var(--ease) both;
+}
+.aurisail .blur .lyric-line:not(.near, .singing, :hover, :focus-within) {
+  filter: blur(1.7px);
+}
+.aurisail .lyric-line:not(.singing) .line-text:hover {
+  color: var(--ink);
+}
+.aurisail .timed:not(.single) .singing::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: -6px;
+  height: 1.55em;
+  width: 3px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+.aurisail .lyric-line {
+  position: relative;
+}
+.aurisail .style-focus .singing {
+  transform: translateY(-2px);
+}
+.aurisail .lyrics-viewport.single {
+  height: auto;
+  max-height: 105px;
+  overflow: auto;
+  --lyrics-size: 1.15em;
+}
+.aurisail .single .line-text {
+  text-align: center;
+}
+.aurisail .lyric-gap,
+.aurisail .resume {
+  position: absolute;
+  bottom: 2px;
+  inset-inline: 0;
+  margin-inline: auto;
+  z-index: 2;
+  width: fit-content;
+}
+.aurisail .lyric-gap {
+  width: 100px;
+  height: 7px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--active);
+}
+.aurisail .lyric-gap span {
+  display: block;
+  transform-origin: left center;
+  height: 100%;
+  background: var(--accent);
+}
+.aurisail .compact-text {
+  text-align: center;
+  margin-top: 12px;
+}
+.aurisail .compact-text > .cluster {
+  justify-content: center;
+}
+.aurisail .dialog.full:has(.text-theatre) {
+  background:
+    radial-gradient(
+      ellipse at 30% 15%,
+      color-mix(in srgb, var(--tone) 20%, transparent),
+      transparent 80%
+    ),
+    var(--bg);
+}
+.aurisail .dialog:has(.text-theatre) > .dialog-heading {
+  position: absolute;
+  inset-inline-end: 18px;
+  top: 14px;
+  z-index: 3;
+}
+.aurisail .dialog:has(.text-theatre) > .dialog-heading h2 {
+  position: absolute;
+  clip-path: inset(50%);
+  height: 1px;
+  width: 1px;
+  overflow: hidden;
+}
+.aurisail .text-theatre,
+.aurisail.text-display {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  max-width: 1400px;
+  margin: auto;
+  height: calc(100dvh - 54px);
+}
+.aurisail .theatre-bar {
+  padding-inline-end: 52px;
+  gap: 8px;
+  transition: opacity 0.25s var(--ease);
+}
+.aurisail .theatre-bar small {
+  display: block;
+}
+.aurisail .theatre-controls {
+  justify-content: center;
+  transition: opacity 0.25s var(--ease);
+}
+.aurisail :is(.text-theatre) :is(.lyrics-viewport, .amll-region),
+.aurisail.text-display .lyrics-viewport {
+  --height: calc(100dvh - 207px);
+  --lyrics-size: clamp(1.6rem, 4vw, 5.4rem);
+  width: min(100%, 1150px);
+  margin: auto;
+}
+.aurisail .text-theatre.faded:not(:focus-within) :is(.theatre-bar, .theatre-controls) {
+  opacity: 0.14;
+}
+.aurisail.text-display {
+  padding: 28px;
+  max-width: none;
+  min-height: 100dvh;
+  background: #131a1c;
+}
+.aurisail.text-display[data-theme='light'] {
+  background: var(--bg);
+}
+.aurisail.text-display .lyrics-viewport {
+  --height: calc(100dvh - 140px);
+  --lyrics-size: clamp(1.6rem, 5vw, 5.4rem);
+}
+@keyframes shine {
+  0% {
+    text-shadow: none;
+  }
+}
+@media (max-width: 850px) {
+  .aurisail .text-options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .aurisail .text-tabs .btn {
+    padding-inline: 13px;
+  }
+  .aurisail .text-tabs .icon-button {
+    width: 36px;
+  }
+  .aurisail .text-tabs {
+    margin-bottom: 0;
+  }
+}
+@media (max-width: 480px) {
+  .aurisail .text-tabs .btn {
+    font-size: 0.8em;
+    padding-inline: 12px;
+  }
+  .aurisail .text-tabs .icon-button {
+    width: 33px;
+  }
+  .aurisail .text-tabs .cluster {
+    gap: 3px;
+  }
+  .aurisail .theatre-bar .cover {
+    display: none;
+  }
+  .aurisail .theatre-bar .row {
+    gap: 3px;
+  }
+  .aurisail .theatre-controls .btn {
+    padding-inline: 12px;
+  }
+  .aurisail .lyrics-viewport {
+    --height: 340px;
+  }
+  .aurisail .text-tabs {
+    row-gap: 12px;
+  }
+}
+@media (forced-colors: active) {
+  .aurisail .singing .lyric-part {
+    background: none;
+    color: Highlight;
+  }
+  .aurisail .line-scroll {
+    mask-image: none;
+  }
+}

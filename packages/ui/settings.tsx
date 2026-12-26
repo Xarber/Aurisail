@@ -34,6 +34,7 @@ import {
 } from '../settings/index.ts';
 import { useRoom } from './context.tsx';
 import { Logo, saveFile, message, boundedText, sourceURL } from './assets.tsx';
+import { TextStyle } from '../lyrics-renderer/options.tsx';
 import { languages } from './language.tsx';
 import {
   Section,
@@ -408,6 +409,10 @@ export function Settings() {
           </Button>
         </Field>
       </Section>,
+    ],
+    [
+      'lyrics renderer amll glow text language romanization pronunciation translation karaoke',
+      p.modules.lyrics ? <TextStyle key="lyric-style" /> : null,
     ],
     [
       'about version help onboarding introduction tutorial documentation spicetify spotify',

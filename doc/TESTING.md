@@ -21,3 +21,5 @@ On 2026-12-26 the private source workflow passed actionlint 1.7.12 syntax checks
 `npm run test:browser` runs Playwright against the Vite development server on the loopback interface. The default is an already installed Chrome. Set AURISAIL_BROWSER to a compatible channel when needed. Use a disposable browser context and synthetic, silent WAV input. The Spicetify test page is under tests/fixtures and is never a production entry. Selected axe checks supplement visual review. See [the first room results](reports/01-room.md).
 
 Onboarding tests use the desktop and phone browser viewport, interrupted navigation, keyboard Skip, back and completion, theme persistence, landing return and replay. Capture provenance and maintenance are in the [room guide](features/room.md).
+
+Run `npm run test:browser -- lyrics` to exercise real DOM rendering, clock correction, focus and screen changes against original text, a local silent WAV and a network route intercepted inside the test browser. See [timed text evidence](reports/02-lyrics.md).
