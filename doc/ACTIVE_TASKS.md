@@ -35,3 +35,4 @@
 - AS-04 after 3353da6 — one bounded Wasm ABI, Rust checks, four Node regressions and a real isolated Chrome worklet round-trip passed. Next connect the local-file controls, check activation and then continue macOS-first routing.
 - AS-04 after 91b225d — linked local Sound desk controls and UI, activated real worklet via silent Chrome playback. All 30 browser and 59 TS cases passed. Review [audio checks](reports/04-audio.md). Continue with macOS-first native routing, aggregate analysis and controller. No live system audio used.
 - AS-04 after 3be15a5 — native spectrum and low transient calculations, fixed band split regression in browser and Rust. Continue with OS adapter and lifecycle tests.
+- AS-04 after 2eb64e2 — macOS HAL adapter and synthetic callback tests passed on ARM64. Intel syntax passed. No device permission invoked. Next attach the ownership boundary and other OS adapters.

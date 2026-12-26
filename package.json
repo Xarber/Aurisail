@@ -30,7 +30,8 @@
     "build:extension": "node scripts/extension.mjs",
     "test:browser": "playwright test",
     "capture": "node scripts/capture.mjs",
-    "check:screens": "node scripts/capture.mjs --check"
+    "check:screens": "node scripts/capture.mjs --check",
+    "test:apple": "sh scripts/verify-apple.sh"
   },
   "dependencies": {
     "@applemusic-like-lyrics/core": "0.7.2",

@@ -19,3 +19,4 @@ Original work is AGPL-3.0-only. Distribution and real-client verification are se
 - [Local artwork and edition storage](features/artwork.md)
 - [Visual program syntax and interfaces](features/shaders.md)
 - [Audio engine](features/audio.md) and [generated-signal tests](reports/04-audio.md)
+- [Core Audio routing and consent](platforms/macos.md)

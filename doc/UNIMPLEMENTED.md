@@ -22,6 +22,8 @@ Only missing portions appear below. Explicit historical exclusions stay in the m
 - AU-01, AU-02, AU-03, AU-04, AU-05, AU-15, AU-16, AU-17, AU-18, AU-19, AU-22, AU-25, AU-26 — Native audio routing pending.
 - AU-20, AU-21, AU-23, AU-24 — System default represented by one profile. Endpoint selection is conditional on browser capability.
 - AU-27, AU-36 — Native consent and teardown still require separate evidence.
+- AU-28, AU-29 — Wire shared controller and native picker.
+- AU-30 — Requires installed cable and explicit confirmation of isolated routing.
 - UI-13 · D — Larger Home top picks and DJ player styling
 - UI-25 · D — Save and native download progress affordances
 - UI-27 · DP — Unified background, shader and cover chooser
@@ -38,9 +40,6 @@ Only missing portions appear below. Explicit historical exclusions stay in the m
 - AR-06 · DP — Provider animation or Canvas when available
 - AR-20 · DP — Community artwork and logo sharing
 - FX-22 · D — Native wgpu fallback
-- AU-28 · M — Core Audio process tap
-- AU-29 · M — Private aggregate and Core Audio output
-- AU-30 · M — Optional BlackHole input endpoint
 - AU-31 · W — WASAPI per-app route and render
 - AU-32 · W — Optional virtual endpoints
 - AU-33 · L — PipeWire filter node

@@ -28,3 +28,7 @@ Initial visual review found narrow graph labels wrapping and axe reported access
 ## Analysis after 3be15a5
 
 The 8 kHz test revealed that using Nyquist as the top of a stretched log scale pushed 1 kHz onto the boundary of the treble group. Both browser and Rust paths now hold the bucket boundaries fixed and leave unavailable bins empty. Two Rust tests and seven targeted effect tests passed, including finite silence, 80 Hz transients, 8 kHz treble, narrow-band input, opposite stereo phase, six rates and irregular chunks. Clippy, TypeScript and lint passed. No driver input was used.
+
+## Core Audio after 2eb64e2
+
+2026-12-26 on Apple Silicon. Used SDK 27.3 and Clang with warnings treated as errors for arm64 and x86_64 macOS syntax. Cargo compiled the Apple adapter library on arm64. The separate Objective-C test passed ASan and UBSan with synthetic interleaved and planar buffers, silent cable returns, time discontinuities, null pointers, invalid byte counts and channel counts, a failing processor and disarmed callbacks. No real process enumeration, output, tap, aggregate, driver installation or system permission request. The Intel check is syntax only. Live mute restoration and device lifecycle still require testing with authorized sound.

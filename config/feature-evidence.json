@@ -629,5 +629,31 @@
     ],
     "check": "Verify privacy, lifecycle, missed blocks and timing under sleep and high load for each target.",
     "remaining": "Native consent and teardown still require separate evidence."
+  },
+  {
+    "ids": [
+      "AU-28",
+      "AU-29"
+    ],
+    "scope": "Selected-process private Core Audio tap, HAL aggregate, stereo output and teardown implementation",
+    "paths": [
+      "crates/audio-macos/src/device.m",
+      "tests/probes/hal.m",
+      "doc/platforms/macos.md"
+    ],
+    "check": "Test signed application consent, direct route restoration, sample-rate changes, sleep, plug events and CPU load on macOS ARM64 and Intel.",
+    "remaining": "Wire shared controller and native picker."
+  },
+  {
+    "ids": [
+      "AU-30"
+    ],
+    "scope": "Separate standard BlackHole 2ch virtual input with default-route and feedback guards",
+    "paths": [
+      "crates/audio-macos/src/device.m",
+      "doc/platforms/macos.md"
+    ],
+    "check": "Check an existing dedicated cable, microphone permission, isolation, output order and teardown.",
+    "remaining": "Requires installed cable and explicit confirmation of isolated routing."
   }
 ]
