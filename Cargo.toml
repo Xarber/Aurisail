@@ -8,6 +8,7 @@ members = [
     "crates/audio-macos",
     "crates/audio-io",
     "crates/audio-windows",
+    "crates/audio-linux",
 ]
 
 [workspace.package]

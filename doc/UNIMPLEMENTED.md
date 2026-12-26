@@ -41,9 +41,6 @@ Only missing portions appear below. Explicit historical exclusions stay in the m
 - AR-06 · DP — Provider animation or Canvas when available
 - AR-20 · DP — Community artwork and logo sharing
 - FX-22 · D — Native wgpu fallback
-- AU-33 · L — PipeWire filter node
-- AU-34 · L — WirePlumber routing and teardown
-- AU-35 · L — Optional PulseAudio path
 - SG-01 · D — Real-time voice isolation
 - SG-02 · D — Adjustable lead vocal level
 - SG-03 · D — Instrumental and vocal-only extremes

@@ -19,3 +19,6 @@ aurisail-audio-windows = { path = "../audio-windows" }
 
 [target.'cfg(target_os = "macos")'.dependencies]
 aurisail-audio-macos = { path = "../audio-macos" }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+aurisail-audio-linux = { path = "../audio-linux" }

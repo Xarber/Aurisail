@@ -31,7 +31,8 @@
     "test:browser": "playwright test",
     "capture": "node scripts/capture.mjs",
     "check:screens": "node scripts/capture.mjs --check",
-    "test:apple": "sh scripts/verify-apple.sh"
+    "test:apple": "sh scripts/verify-apple.sh",
+    "test:adapters": "sh scripts/verify-adapters.sh"
   },
   "dependencies": {
     "@applemusic-like-lyrics/core": "0.7.2",

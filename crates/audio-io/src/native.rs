@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Exactly one platform library implements the C ABI in include/aurisail.h.
 use super::{Endpoint, Fault, Result, Role};
+#[cfg(target_os = "linux")]
+pub use aurisail_audio_linux::BACKEND;
 #[cfg(target_os = "macos")]
 pub use aurisail_audio_macos::BACKEND;
 #[cfg(target_os = "windows")]
@@ -23,7 +25,7 @@ pub(crate) struct Driver {
     pub status: unsafe extern "C" fn(*mut c_void) -> i32,
     pub stop: unsafe extern "C" fn(*mut c_void) -> i32,
 }
-#[cfg(any(target_os = "macos", target_os = "windows"))]
+#[cfg(any(target_os = "macos", target_os = "windows", target_os = "linux"))]
 unsafe extern "C" {
     fn aur_list(context: *mut c_void, visit: Visit) -> i32;
     fn aur_start(
@@ -37,16 +39,16 @@ unsafe extern "C" {
     fn aur_status(handle: *mut c_void) -> i32;
     fn aur_stop(handle: *mut c_void) -> i32;
 }
-#[cfg(any(target_os = "macos", target_os = "windows"))]
+#[cfg(any(target_os = "macos", target_os = "windows", target_os = "linux"))]
 pub const PLATFORM: Option<Driver> = Some(Driver {
     list: aur_list,
     start: aur_start,
     status: aur_status,
     stop: aur_stop,
 });
-#[cfg(not(any(target_os = "macos", target_os = "windows")))]
+#[cfg(not(any(target_os = "macos", target_os = "windows", target_os = "linux")))]
 pub const BACKEND: &str = "Unavailable";
-#[cfg(not(any(target_os = "macos", target_os = "windows")))]
+#[cfg(not(any(target_os = "macos", target_os = "windows", target_os = "linux")))]
 pub const PLATFORM: Option<Driver> = None;
 
 unsafe extern "C" fn visit(

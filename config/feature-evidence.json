@@ -670,5 +670,30 @@
     ],
     "check": "Check Windows SDK, virtual cable isolation, session churn, delays, device loss and external manual routing recovery.",
     "remaining": "Requires an installed non-default endpoint. No whole-device capture or automatic Windows policy changes."
+  },
+  {
+    "ids": [
+      "AU-33",
+      "AU-34"
+    ],
+    "scope": "Stereo PipeWire filter, bounded port and link validation, temporary per-stream WirePlumber property and conditional restoration",
+    "paths": [
+      "crates/audio-linux/src/filter.c",
+      "crates/audio-linux/src/topology.h",
+      "tests/probes/topology.c",
+      "doc/platforms/linux.md"
+    ],
+    "check": "Compile on Linux, route an authorized signal, interrupt, move and stop under WirePlumber. Check no residual links or overwritten changes."
+  },
+  {
+    "ids": [
+      "AU-35"
+    ],
+    "scope": "Single-client local PulseAudio fallback for a dedicated pre-existing non-default null sink",
+    "paths": [
+      "crates/audio-linux/src/pulse.c",
+      "doc/platforms/linux.md"
+    ],
+    "check": "Check local server, extra clients, default switch, flow control, stereo, long pauses and manual restoration on Linux."
   }
 ]

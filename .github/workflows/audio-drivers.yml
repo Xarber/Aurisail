@@ -1,0 +1,64 @@
+name: Audio library checks
+on:
+  workflow_dispatch:
+    inputs:
+      linux:
+        description: Check Linux
+        type: boolean
+        default: true
+      windows:
+        description: Check Windows
+        type: boolean
+        default: true
+      arm64:
+        description: Include native ARM64 runners
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: drivers-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  select:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      runners: ${{ steps.targets.outputs.runners }}
+    steps:
+      - id: targets
+        shell: bash
+        env:
+          LINUX: ${{ inputs.linux }}
+          WINDOWS: ${{ inputs.windows }}
+          ARM: ${{ inputs.arm64 }}
+        run: |
+          targets=()
+          if [[ $LINUX == true ]]; then
+            targets+=(ubuntu-24.04)
+            if [[ $ARM == true ]]; then targets+=(ubuntu-24.04-arm); fi
+          fi
+          if [[ $WINDOWS == true ]]; then
+            targets+=(windows-2025)
+            if [[ $ARM == true ]]; then targets+=(windows-11-arm); fi
+          fi
+          if [[ ${#targets[@]} -eq 0 ]]; then exit 1; fi
+          printf 'runners=%s\n' "$(jq -cn '$ARGS.positional' --args "${targets[@]}")" >> "$GITHUB_OUTPUT"
+  drivers:
+    needs: select
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON(needs.select.outputs.runners) }}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libpipewire-0.3-dev libpulse-dev pkg-config
+      - if: runner.os == 'Linux'
+        run: sh scripts/verify-adapters.sh
+      - run: rustc -vV
+      - run: cargo test --locked -p aurisail-audio-io -p aurisail-audio-analysis -p aurisail-dsp

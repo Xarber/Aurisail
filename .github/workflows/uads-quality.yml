@@ -22,6 +22,8 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci --ignore-scripts
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libpipewire-0.3-dev libpulse-dev pkg-config
+      - run: npm run test:adapters
       - run: rustup target add wasm32-unknown-unknown
       - run: npm run check:rust
       - run: npm run dsp:prepare

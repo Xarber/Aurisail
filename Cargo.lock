@@ -16,11 +16,19 @@ name = "aurisail-audio-io"
 version = "0.1.0-dev.1"
 dependencies = [
  "aurisail-audio-analysis",
+ "aurisail-audio-linux",
  "aurisail-audio-macos",
  "aurisail-audio-windows",
  "aurisail-dsp",
  "rtrb",
  "serde",
+]
+
+[[package]]
+name = "aurisail-audio-linux"
+version = "0.1.0-dev.1"
+dependencies = [
+ "cc",
 ]
 
 [[package]]

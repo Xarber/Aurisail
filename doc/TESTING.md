@@ -30,3 +30,5 @@ Run `npm test -- art` and `npm run test:browser -- artwork`. [The first artwork 
 - Run `npm test -- audio` for AutoEq, DDC, shared preset compatibility and driver lifetimes. Run `npm run test:browser -- sound dsp` for live local settings and a zero-output constant test. See [Sound desk](features/audio.md).
 - On macOS, `npm run test:apple` syntax-checks both architectures and runs the actual HAL callback with synthetic memory buffers under ASan and UBSan. No device discovery or tap. See [routing limits](platforms/macos.md).
 - Compile `tests/probes/drift.cpp` with C++17 and run it outside the repository. ASan and UBSan are recommended. This exercises the bounded WASAPI drift adapter without endpoint access. On Windows also run the audio-io ABI tests against MSVC.
+
+- `npm run test:adapters` exercises the portable Linux topology and Windows clock policy under ASan and UBSan. `Audio library checks` is a manual library-only matrix for Windows and Ubuntu, with optional ARM64. It does not start an application, install a virtual endpoint or acquire audio. Keep paid runner use bounded to an approved allowance.

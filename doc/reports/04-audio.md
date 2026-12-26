@@ -40,3 +40,7 @@ Three Rust integration scenarios use a fake C driver with the real DSP callback 
 ## WASAPI source after c83b11d
 
 The portable C++ clock bridge ran with Clang C++17 and ASan/UBSan on macOS ARM64. Generated stereo data preserved distinct channels across 12,000 output blocks with one frame of mismatch every 50 input blocks. Checked initial silence, forced underflow, oversized input and clear. The locked Rust workspace, lint and an ABI link check passed on macOS. This does not compile the Windows-only WASAPI translation unit. Windows SDK execution, hardware cable and process consent checks remain outstanding.
+
+## Linux routing source after d47b543
+
+On macOS ARM64, 2026-12-26, the C17 stereo graph test and C++17 clock test passed under ASan/UBSan. Graph cases remove every port and link, invert direction and channel, lose the hardware device, attach another source, duplicate outputs or leave the original dry path. A separate unrelated stream to the same hardware remains allowed. All 25 default Rust tests passed locally after enabling the Linux ABI and requiring the actual driver on supported builds. The opt-in DSP timing test remains separately reported above. actionlint 1.7.12 passed. Linux-only translation units and Windows SDK integration require their matching runners, with live servers and device tests separate.
