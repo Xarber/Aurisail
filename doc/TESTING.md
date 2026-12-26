@@ -27,3 +27,4 @@ Run `npm run test:browser -- lyrics` to exercise real DOM rendering, clock corre
 Run `npm test -- art` and `npm run test:browser -- artwork`. [The first artwork results](reports/03-visuals.md) separate real browser checks from fixture storage.
 - Run `npm run test:browser -- engine studio` for dual rendering and integration. A missing WebGPU adapter is reported separately. See [visual checks](reports/03-visuals.md).
 - Run `cargo fmt --all --check`, `cargo clippy --locked --workspace --all-targets -- -D warnings` and `cargo test --locked --workspace` on Rust tools. Use library tests and SDK probes before the application build gate. [Generated-signal evidence](reports/04-audio.md).
+- Run `npm test -- audio` for AutoEq, DDC, shared preset compatibility and driver lifetimes. Run `npm run test:browser -- sound dsp` for live local settings and a zero-output constant test. See [Sound desk](features/audio.md).

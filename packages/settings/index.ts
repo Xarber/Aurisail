@@ -8,6 +8,7 @@ export const destinations = [
   'queue',
   'settings',
   'studio',
+  'audio',
 ] as const;
 export type Page = (typeof destinations)[number];
 export const tabIcons = [
@@ -114,6 +115,7 @@ export const settingsSchema = z.strictObject({
       artwork: z.boolean().default(true),
       lyrics: z.boolean().default(true),
       visuals: z.boolean().default(true),
+      audio: z.boolean().default(true),
       podcasts: z.boolean().default(true),
       timer: z.boolean().default(true),
       blocking: z.boolean().default(true),

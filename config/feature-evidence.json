@@ -539,30 +539,35 @@
     "ids": [
       "AU-06",
       "AU-07",
+      "AU-08",
       "AU-09",
+      "AU-10",
+      "AU-11",
       "AU-14"
     ],
-    "scope": "Validated shared Rust bass shelf, 15 bands, parametric curves and rate-specific DDC cascade",
+    "scope": "Rust-designed graphic, parametric, bass and DDC controls with draggable response and guarded AutoEq, GraphicEQ and VDC readers",
     "paths": [
+      "packages/audio/Equalizer.tsx",
+      "packages/audio/import.ts",
       "crates/dsp-core/src/filter.rs",
-      "doc/reports/04-audio.md"
+      "tests/audio.test.ts"
     ],
-    "check": "Verify device routing, original impulses, licensed correction fixtures and displayed response.",
-    "remaining": "Connect parameter UI, text import and output path."
+    "check": "Listen using authorized assets and verify physical routes, dense filter tuning and equivalent vendor curves.",
+    "remaining": "Native route validation. No third-party correction collection bundled."
   },
   {
     "ids": [
       "AU-12",
       "AU-13"
     ],
-    "scope": "Bounded WAV filter reader, sinc conversion, minimum-phase design and stereo partitioned convolution",
+    "scope": "Validated local filter picker, impulse conversion and stereo partitioned convolution with session-only WAV memory",
     "paths": [
+      "packages/audio/provider.tsx",
       "crates/dsp-core/src/impulse.rs",
       "crates/dsp-core/src/convolution.rs",
-      "crates/dsp-core/tests/impulses.rs"
+      "tests/web-dsp.test.mjs"
     ],
-    "check": "Measure real output headroom, long filters and route changes.",
-    "remaining": "Connect filter selection to the processor and UI."
+    "check": "Test actual route stability, long filters and headroom on target hardware."
   },
   {
     "ids": [
@@ -576,36 +581,53 @@
       "AU-17",
       "AU-18",
       "AU-19",
-      "AU-20",
       "AU-22",
       "AU-25",
       "AU-26"
     ],
-    "scope": "Shared live Rust processor with guarded effect sequence, spectral pitch, stereo field and realtime updates",
+    "scope": "Interactive local-file rack connected to shared Rust filters, bounded patch engine, stereo and pitch via Wasm worker, block queue and explicit bypass",
     "paths": [
       "crates/dsp-core/src/rack.rs",
-      "crates/dsp-core/src/space.rs",
-      "crates/dsp-core/src/dynamics.rs",
-      "crates/dsp-core/src/pitch.rs",
       "crates/dsp-core/src/realtime.rs",
-      "crates/dsp-core/tests/processing.rs"
+      "packages/audio/Rack.tsx",
+      "packages/audio/driver.ts",
+      "public/audio/processor.mjs",
+      "tests/browser/sound.spec.ts"
     ],
-    "check": "Check target hardware, transients, driver loss, control changes, voices and gain staging.",
-    "remaining": "Connect local and platform paths with profile UI."
+    "check": "Check device hotplug, glitches, effect quality, gain and perceived timing.",
+    "remaining": "Native audio routing pending."
   },
   {
     "ids": [
+      "AU-20",
+      "AU-21",
       "AU-23",
-      "AU-24",
-      "AU-27"
+      "AU-24"
     ],
-    "scope": "Bounded preset serialization and block meters including algorithmic latency, integrity failures and level",
+    "scope": "Audio preset archive and import/export, balance and per-output assignments using local device keys",
     "paths": [
-      "crates/dsp-core/src/config.rs",
-      "crates/dsp-core/src/rack.rs",
-      "doc/reports/04-audio.md"
+      "packages/audio/Desk.tsx",
+      "packages/audio/model.ts",
+      "packages/audio/provider.tsx",
+      "tests/audio.test.ts"
     ],
-    "check": "Verify device profiles, imports and effective output diagnostics.",
-    "remaining": "Add persistence, UI and route-specific underrun accounting."
+    "check": "Verify distinct physical sinks, selection permissions, route loss, reload and offline behavior.",
+    "remaining": "System default represented by one profile. Endpoint selection is conditional on browser capability."
+  },
+  {
+    "ids": [
+      "AU-27",
+      "AU-36"
+    ],
+    "scope": "Session-local worker and worklet with no recording, explicit activation, block deadlines, peak, invalid frames, overload and algorithm delay reporting",
+    "paths": [
+      "crates/dsp-web/src/lib.rs",
+      "public/audio/worklet.mjs",
+      "public/audio/pipeline.mjs",
+      "packages/audio/driver.ts",
+      "tests/browser/dsp.spec.ts"
+    ],
+    "check": "Verify privacy, lifecycle, missed blocks and timing under sleep and high load for each target.",
+    "remaining": "Native consent and teardown still require separate evidence."
   }
 ]

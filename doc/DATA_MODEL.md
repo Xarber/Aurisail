@@ -13,3 +13,7 @@ Versioned settings `aurisail.timing.v1` hold style, language, ordering, offsets 
 ### Artwork
 
 [Edition metadata](features/artwork.md) is in `art:1:index`. Separate `art:1:<uuid>:thumb`, `:poster`, optional `:original` for editable marks and `:motion` blobs live in the same IndexedDB records store. Changing selection never destroys the prior edition. Assets stay out of preference JSON. Display settings are an additive defaulted `art` block in schema 2.
+
+## Sound desk
+
+`aurisail.audio.v1` stores a [validated shelf](../packages/audio/model.ts) of current parameters, at most 36 named presets and 32 output assignments. Browser-issued output IDs become local SHA-256 keys. They can change with permissions. The default route has its own key. Preset schema 1 exports only a name and settings, limited to 128 KiB. It never includes device assignments, media, impulse bytes or processing consent. When removing a preset, remove its output links in the same write. Session-only impulses are forgotten on close or source change. Use a fresh silent demo for ephemeral checks.

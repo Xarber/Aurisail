@@ -1,0 +1,474 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+.aurisail .sound-desk .page-title {
+  margin: 18px 0 24px;
+}
+.aurisail .sound-desk h1 {
+  font-size: clamp(2em, 3.8vw, 3.15em);
+}
+.aurisail .desk-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.95fr) minmax(295px, 1fr);
+  gap: clamp(20px, 3vw, 48px);
+  align-items: start;
+}
+.aurisail .desk-columns > * {
+  min-width: 0;
+}
+.aurisail .rack-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px 20px;
+  flex-wrap: wrap;
+  border-block: 1px solid var(--border);
+  padding: 15px 0;
+  margin: 0 0 26px;
+}
+.aurisail .rack-banner p {
+  color: var(--muted);
+  font-size: 0.875em;
+  flex: 1 1 200px;
+}
+.aurisail .rack-banner select {
+  background: transparent;
+}
+.aurisail .sound-desk > .alert {
+  margin: 0 0 20px;
+}
+.aurisail .desk-view {
+  animation: enter 0.2s var(--ease) both;
+}
+.aurisail .rack-stack,
+.aurisail .rack-levels {
+  display: grid;
+  min-width: 0;
+  gap: 14px;
+}
+.aurisail .rack-bank {
+  padding: 20px 22px;
+  background: color-mix(in srgb, var(--panel) var(--alpha), var(--bg));
+  border-radius: 22px;
+  box-shadow: inset 0 0 0 1px var(--border);
+  min-width: 0;
+}
+.aurisail .rack-stack .spread,
+.aurisail .correction .spread,
+.aurisail .eq-switch {
+  flex-wrap: wrap;
+}
+.aurisail .rack-bank h2,
+.aurisail .eq-chart h2,
+.aurisail .rack-bank summary {
+  font-size: 1.04em;
+  font-weight: 720;
+  letter-spacing: -0.02em;
+}
+.aurisail .rack-bank summary {
+  cursor: pointer;
+  list-style-type: none;
+  min-height: 28px;
+}
+.aurisail .rack-bank summary::-webkit-details-marker {
+  display: none;
+}
+.aurisail .rack-bank summary > svg {
+  transition: transform 0.18s var(--ease);
+}
+.aurisail .rack-bank[open] summary > svg {
+  transform: rotate(180deg);
+}
+.aurisail .rack-fold {
+  font-size: 0.87em;
+  animation: enter 0.18s var(--ease);
+}
+.aurisail .rack-bank > * + * {
+  margin-top: 14px;
+}
+.aurisail .rack-bank dl {
+  display: grid;
+  gap: 7px;
+  margin: 0 0 14px;
+}
+.aurisail .rack-bank dl > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.aurisail .rack-bank dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.aurisail .rack-bank dt,
+.aurisail .rack-bank small {
+  color: var(--muted);
+}
+.aurisail .rack-bank small {
+  display: block;
+}
+.aurisail .rack-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(158px, 100%), 1fr));
+  gap: 15px 22px;
+}
+.aurisail .band-bank {
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+.aurisail .rack-dial,
+.aurisail .rack-level {
+  font-size: 0.84em;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.aurisail .rack-dial .spread {
+  gap: 4px 8px;
+  min-height: 26px;
+}
+.aurisail .rack-level .spread {
+  margin-bottom: 8px;
+}
+.aurisail .dial-value,
+.aurisail .rack-level .spread span + span {
+  color: var(--muted);
+  font-weight: 550;
+  min-height: 24px;
+}
+.aurisail .dial-value {
+  background: var(--subtle);
+  padding: 2px 9px;
+  border-radius: 7px;
+}
+.aurisail .rack-dial input[type='number'] {
+  padding: 0 6px;
+  max-width: 83px;
+  height: 26px;
+  min-height: 26px;
+}
+.aurisail .rack-meter {
+  height: 7px;
+  border-radius: 3px;
+  background: var(--border);
+  overflow: hidden;
+}
+.aurisail .rack-meter i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: left;
+  transition: transform 0.12s var(--ease);
+}
+.aurisail :is(.rack-room, .rack-picker) {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.aurisail .rack-picker {
+  padding: 4px;
+  background: var(--subtle);
+  border-radius: 28px;
+  margin-bottom: 18px;
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+.aurisail :is(.rack-picker, .rack-room) button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: 1 1 auto;
+  padding: 10px 14px;
+  font-size: 0.875em;
+  line-height: 1.35;
+  font-weight: 700;
+  min-height: 42px;
+  border-radius: 24px;
+  transition:
+    transform 0.16s var(--ease),
+    background 0.18s var(--ease),
+    color 0.18s var(--ease);
+}
+.aurisail .rack-room button {
+  background: var(--subtle);
+  text-transform: capitalize;
+  border-radius: 14px;
+}
+.aurisail :is(.rack-picker, .rack-room) button[aria-pressed='true'] {
+  color: var(--bg);
+  background: var(--ink);
+}
+.aurisail .eq-editor {
+  background: var(--panel);
+  box-shadow: inset 0 0 0 1px var(--border);
+  border-radius: 24px;
+  padding-bottom: 1px;
+  container-type: inline-size;
+}
+.aurisail .eq-chart {
+  background:
+    radial-gradient(ellipse at 68% 115%, #234942, transparent 71%),
+    linear-gradient(125deg, #16252b, #0d181b);
+  border-radius: 24px;
+  border: 1px solid #ffffff1a;
+  position: relative;
+  padding: 20px 24px 36px;
+  color: #f6faf8;
+  font-variant-numeric: tabular-nums;
+}
+.aurisail .eq-chart .spread {
+  flex-wrap: wrap;
+}
+.aurisail .plot-value {
+  color: #c3d7d1;
+  font-size: 0.81em;
+}
+.aurisail .eq-grid {
+  margin: 20px 0 0 35px;
+  position: relative;
+  height: clamp(148px, 27cqw, 208px);
+  font-size: clamp(11px, 0.76em, 17px);
+}
+.aurisail .eq-grid i span {
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+.aurisail .eq-grid i {
+  position: absolute;
+  display: block;
+  font-style: normal;
+  color: #b9c9c6;
+  pointer-events: none;
+}
+.aurisail .eq-horizontal {
+  inset-inline: 0;
+  border-top: 1px solid #dfeffe14;
+}
+.aurisail .eq-horizontal.zero {
+  border-color: #dfeffe50;
+}
+.aurisail .eq-horizontal span {
+  position: absolute;
+  top: 0;
+  right: calc(100% + 10px);
+  transform: translateY(-50%);
+}
+.aurisail .eq-vertical {
+  inset-block: 0;
+  border-left: 1px solid #dfeffe17;
+}
+.aurisail .eq-vertical span {
+  position: absolute;
+  top: calc(100% + 4px);
+  transform: translateX(-50%);
+}
+.aurisail .eq-read {
+  inset-block: 0;
+  width: 1px;
+  background: #aeede487;
+}
+.aurisail .eq-path {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: #96f3d9;
+  pointer-events: none;
+}
+.aurisail .eq-handle {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  touch-action: none;
+  cursor: grab;
+  color: #152527;
+  background: #affae6;
+  font-weight: 760;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid #0d181b;
+  box-shadow: 0 0 0 3px #8eeee530;
+}
+.aurisail .eq-handle[aria-pressed='true'] {
+  background: #ff9862;
+  box-shadow: 0 0 0 4px #ff986230;
+  z-index: 1;
+}
+.aurisail button.eq-handle:active {
+  transform: translate(-50%, -50%);
+  cursor: grabbing;
+}
+.aurisail .eq-message {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #122023de;
+  text-align: center;
+}
+.aurisail .eq-switch {
+  margin: 12px 20px 4px;
+}
+.aurisail .eq-switch .cluster {
+  gap: 0;
+}
+.aurisail .eq-switch button:not(.btn, .icon-button) {
+  font-size: 0.875em;
+  padding: 10px 6px;
+  margin-inline-end: 12px;
+  color: var(--muted);
+  font-weight: 700;
+  border-bottom: 2px solid transparent;
+}
+.aurisail .eq-switch button[aria-pressed='true'] {
+  color: var(--ink);
+  border-color: currentColor;
+}
+.aurisail .eq-faders {
+  padding: 10px 18px 18px;
+  display: grid;
+  grid-template-columns: repeat(15, minmax(0, 1fr));
+  gap: 8px 0;
+  text-align: center;
+  font-size: 0.74em;
+  font-variant-numeric: tabular-nums;
+}
+.aurisail .eq-faders label {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  align-content: center;
+  min-width: 0;
+}
+.aurisail .eq-faders label:has(:disabled) {
+  opacity: 0.6;
+}
+.aurisail .eq-faders label > span:first-child {
+  color: var(--muted);
+}
+.aurisail .fader {
+  height: 130px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  width: 100%;
+}
+.aurisail .fader:before {
+  content: '';
+  position: absolute;
+  inset-block: 7px;
+  width: 5px;
+  border-radius: 8px;
+  background: linear-gradient(to top, var(--ink) var(--gain), var(--border) var(--gain));
+  z-index: -1;
+}
+.aurisail .fader input[type='range'] {
+  appearance: none;
+  writing-mode: vertical-lr;
+  direction: rtl;
+  background: transparent;
+  height: 100%;
+  width: 100%;
+  cursor: pointer;
+  padding: 0;
+  border: 0;
+}
+.aurisail .fader input::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 14px;
+  border-radius: 5px;
+  border: 1px solid var(--panel);
+  background: var(--ink);
+  box-shadow: 0 1px 5px #0005;
+}
+.aurisail .fader input::-moz-range-thumb {
+  width: 18px;
+  height: 14px;
+  border-radius: 5px;
+  border: 1px solid var(--panel);
+  background: var(--ink);
+}
+.aurisail .peq {
+  display: grid;
+  margin: 20px;
+  gap: 18px;
+  font-size: 0.97em;
+}
+.aurisail .correction {
+  margin: 0 22px;
+  padding-block: 18px;
+  border-top: 1px solid var(--border);
+}
+.aurisail .correction h3 {
+  font-size: 0.94em;
+}
+.aurisail .correction span {
+  font-size: 0.82em;
+}
+@container (max-width:565px) {
+  .aurisail .eq-faders {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    row-gap: 20px;
+  }
+  .aurisail .fader {
+    height: 94px;
+  }
+  .aurisail .eq-vertical.minor span {
+    display: none;
+  }
+}
+@container (max-width:378px) {
+  .aurisail .eq-faders {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .aurisail .fader {
+    height: 76px;
+  }
+  .aurisail .eq-chart {
+    padding: 17px 18px 32px;
+  }
+  .aurisail .eq-grid {
+    margin-left: 24px;
+  }
+  .aurisail .eq-switch {
+    margin-inline: 12px;
+  }
+  .aurisail .eq-switch button:not(.btn, .icon-button) {
+    margin-inline-end: 2px;
+  }
+}
+@media (max-width: 990px) {
+  .aurisail .desk-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .aurisail .desk-columns > .rack-stack {
+    grid-template-columns: repeat(auto-fit, minmax(min(295px, 100%), 1fr));
+    align-items: start;
+  }
+}
+@media (max-width: 600px) {
+  .aurisail .rack-picker {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-radius: 20px;
+  }
+  .aurisail .rack-picker button {
+    border-radius: 16px;
+    padding: 8px;
+  }
+  .aurisail .rack-bank {
+    padding: 16px;
+  }
+  .aurisail .rack-banner p {
+    flex-basis: 100%;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .aurisail .rack-picker button[aria-pressed='false']:hover,
+  .aurisail .rack-room button[aria-pressed='false']:hover,
+  .aurisail .dial-value:hover {
+    background: var(--hover);
+  }
+}

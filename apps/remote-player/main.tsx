@@ -9,6 +9,7 @@ import '../../packages/ui/room.css';
 import '../../packages/artwork/artwork.css';
 import '../../packages/lyrics-renderer/lyrics.css';
 import '../../packages/shader-editor/studio.css';
+import '../../packages/audio/desk.css';
 import { Landing } from './Landing.tsx';
 import { read, write } from '../../packages/ui/storage.tsx';
 import { destinations, type Page } from '../../packages/settings/index.ts';

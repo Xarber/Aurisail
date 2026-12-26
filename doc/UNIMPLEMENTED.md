@@ -18,10 +18,10 @@ Only missing portions appear below. Explicit historical exclusions stay in the m
 - PO-01, PO-02, PO-03, PO-04, PO-05, PO-09 — Spicetify has no confirmed public episode rate setter. Local playback has its own source rate.
 - SG-12, SG-13, SG-14 — Spotify upstream rate control remains outside the verified host API.
 - FX-07, FX-08, FX-09 — Cross-device preview requires the paired transport in AS-06.
-- AU-06, AU-07, AU-09, AU-14 — Connect parameter UI, text import and output path.
-- AU-12, AU-13 — Connect filter selection to the processor and UI.
-- AU-01, AU-02, AU-03, AU-04, AU-05, AU-15, AU-16, AU-17, AU-18, AU-19, AU-20, AU-22, AU-25, AU-26 — Connect local and platform paths with profile UI.
-- AU-23, AU-24, AU-27 — Add persistence, UI and route-specific underrun accounting.
+- AU-06, AU-07, AU-08, AU-09, AU-10, AU-11, AU-14 — Native route validation. No third-party correction collection bundled.
+- AU-01, AU-02, AU-03, AU-04, AU-05, AU-15, AU-16, AU-17, AU-18, AU-19, AU-22, AU-25, AU-26 — Native audio routing pending.
+- AU-20, AU-21, AU-23, AU-24 — System default represented by one profile. Endpoint selection is conditional on browser capability.
+- AU-27, AU-36 — Native consent and teardown still require separate evidence.
 - UI-13 · D — Larger Home top picks and DJ player styling
 - UI-25 · D — Save and native download progress affordances
 - UI-27 · DP — Unified background, shader and cover chooser
@@ -38,10 +38,6 @@ Only missing portions appear below. Explicit historical exclusions stay in the m
 - AR-06 · DP — Provider animation or Canvas when available
 - AR-20 · DP — Community artwork and logo sharing
 - FX-22 · D — Native wgpu fallback
-- AU-08 · D — GraphicEQ text import
-- AU-10 · DP — Interactive frequency response and band editing
-- AU-11 · D — AutoEq-compatible headphone corrections
-- AU-21 · D — Distinct output device profiles
 - AU-28 · M — Core Audio process tap
 - AU-29 · M — Private aggregate and Core Audio output
 - AU-30 · M — Optional BlackHole input endpoint
@@ -50,7 +46,6 @@ Only missing portions appear below. Explicit historical exclusions stay in the m
 - AU-33 · L — PipeWire filter node
 - AU-34 · L — WirePlumber routing and teardown
 - AU-35 · L — Optional PulseAudio path
-- AU-36 · D — Local ephemeral audio with fail-safe shutdown
 - SG-01 · D — Real-time voice isolation
 - SG-02 · D — Adjustable lead vocal level
 - SG-03 · D — Instrumental and vocal-only extremes

@@ -364,6 +364,18 @@ export function Settings() {
       </Section>,
     ],
     [
+      'audio sound desk eq equalizer bass compressor volume limiter pitch room AutoEq gain presets headphones convolution spatial',
+      p.modules.audio ? (
+        <Section title="Audio" icon={AudioLines} key="audio">
+          <Field label="Sound desk" hint="Shape local playback and tune headphones.">
+            <Button onClick={() => go('audio')} icon={SlidersHorizontal}>
+              Sound desk
+            </Button>
+          </Field>
+        </Section>
+      ) : null,
+    ],
+    [
       'visual studio shader effect graphics spectrum WGSL audio reactive editor frame graphics performance',
       p.modules.visuals ? (
         <Section title="Visuals" icon={Sparkles} key="visuals">
@@ -376,7 +388,7 @@ export function Settings() {
       ) : null,
     ],
     [
-      'modules timer blocking artist track artwork lyrics podcasts episode visuals',
+      'modules timer blocking artist track artwork lyrics podcasts episode visuals audio',
       <Section title="Modules" icon={SlidersHorizontal} key="modules">
         {(Object.keys(p.modules) as (keyof Preferences['modules'])[]).map((k) => (
           <Switch

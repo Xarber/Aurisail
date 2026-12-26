@@ -34,7 +34,7 @@ for (const row of JSON.parse(read('config/feature-evidence.json'))) {
   assert(scope && check && ids.length && paths.length);
   for (const p of paths)
     assert(
-      /^(apps|packages|crates|tests|doc|scripts|config|\.github)\//.test(p) &&
+      /^(apps|packages|crates|tests|doc|scripts|config|public|\.github)\//.test(p) &&
         !p.includes('..') &&
         existsSync(p),
       p,

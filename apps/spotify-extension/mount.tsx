@@ -10,6 +10,7 @@ import { Shell } from '../../packages/ui/Shell.tsx';
 import artwork from '../../packages/artwork/artwork.css?inline';
 import lyrics from '../../packages/lyrics-renderer/lyrics.css?inline';
 import base from '../../packages/ui/base.css?inline';
+import desk from '../../packages/audio/desk.css?inline';
 import studio from '../../packages/shader-editor/studio.css?inline';
 import room from '../../packages/ui/room.css?inline';
 
@@ -44,7 +45,7 @@ export function register(host: Host) {
     outer.dataset.aurisail = 'player';
     const shadow = outer.attachShadow({ mode: 'open' });
     const css = document.createElement('style');
-    css.textContent = `:host{all:initial}dialog.aurisail-window{padding:0;inset:0;border:0;margin:0;width:100vw;max-width:none;height:100dvh;max-height:none;overflow:hidden;background:#10151d;}${base}${room}${lyrics}${artwork}${studio}`;
+    css.textContent = `:host{all:initial}dialog.aurisail-window{padding:0;inset:0;border:0;margin:0;width:100vw;max-width:none;height:100dvh;max-height:none;overflow:hidden;background:#10151d;}${base}${room}${lyrics}${artwork}${studio}${desk}`;
     const dialog = document.createElement('dialog');
     dialog.className = 'aurisail-window';
     dialog.setAttribute('aria-label', 'Aurisail');

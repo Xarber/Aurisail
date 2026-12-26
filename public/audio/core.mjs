@@ -46,7 +46,9 @@ export class Engine {
     }
     try {
       this.check(
-        apply ? this.api.configure(rate, data.length, len) : this.api.design(rate, data.length),
+        apply || len > 0
+          ? this.api.configure(rate, data.length, len)
+          : this.api.design(rate, data.length),
       );
       return new Float32Array(this.api.memory.buffer, this.curve, 257).slice();
     } finally {

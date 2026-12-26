@@ -35,6 +35,8 @@ import { TextProvider } from '../lyrics-renderer/service.tsx';
 import { Sheets } from './dialogs.tsx';
 import { Startup } from './welcome.tsx';
 import { Settings } from './settings.tsx';
+import { AudioProvider } from '../audio/provider.tsx';
+const SoundDesk = lazy(() => import('../audio/Desk.tsx'));
 const Studio = lazy(() => import('../shader-editor/Studio.tsx'));
 export interface ShellProps {
   runtime: Runtime;
@@ -293,70 +295,76 @@ export function Shell({
         <Prefetch />
         <TextProvider>
           <VisualProvider>
-            <OverlayParent.Provider value={root}>
-              <div
-                className={`aurisail app ${stage ? 'player-open ' : ''}${shown ? 'has-track ' : ''}${demoing ? 'sample ' : ''}${look.gradient ? 'gradients' : ''}`}
-                data-page={route.page}
-                data-source={player.source}
-                lang={preferences.language}
-                dir={preferences.language === 'ar' ? 'rtl' : 'ltr'}
-                data-theme={theme}
-                data-material={look.material}
-                data-reduced={preferences.reduced}
-                ref={root}
-                style={style}
-              >
-                {theme !== 'black' && !look.flat && <Backdrop view={cover} />}
-                <VisualLayer surface={stage ? 'player' : 'navigation'} />
-                <Navigation landing={landing} hidden={preferences.autoHide && tucked && !stage} />
-                <main
-                  className="workspace"
-                  ref={main}
-                  tabIndex={-1}
-                  onScroll={(e) => {
-                    const y = e.currentTarget.scrollTop;
-                    if (y < 40 || y < last.current - 4) hide(false);
-                    else if (y > last.current + 5) hide(true);
-                    last.current = y;
-                  }}
+            <AudioProvider>
+              <OverlayParent.Provider value={root}>
+                <div
+                  className={`aurisail app ${stage ? 'player-open ' : ''}${shown ? 'has-track ' : ''}${demoing ? 'sample ' : ''}${look.gradient ? 'gradients' : ''}`}
+                  data-page={route.page}
+                  data-source={player.source}
+                  lang={preferences.language}
+                  dir={preferences.language === 'ar' ? 'rtl' : 'ltr'}
+                  data-theme={theme}
+                  data-material={look.material}
+                  data-reduced={preferences.reduced}
+                  ref={root}
+                  style={style}
                 >
-                  <div className="page-motion" key={key}>
-                    {route.page === 'home' ? (
-                      <Home />
-                    ) : route.page === 'studio' ? (
-                      <Suspense fallback={<div role="status">Opening studio…</div>}>
-                        <Studio />
-                      </Suspense>
-                    ) : route.page === 'settings' ? (
-                      <Settings />
-                    ) : route.page === 'queue' ? (
-                      <Queue />
-                    ) : stage ? (
-                      <PlayerStage />
-                    ) : (
-                      <Browse />
-                    )}
+                  {theme !== 'black' && !look.flat && <Backdrop view={cover} />}
+                  <VisualLayer surface={stage ? 'player' : 'navigation'} />
+                  <Navigation landing={landing} hidden={preferences.autoHide && tucked && !stage} />
+                  <main
+                    className="workspace"
+                    ref={main}
+                    tabIndex={-1}
+                    onScroll={(e) => {
+                      const y = e.currentTarget.scrollTop;
+                      if (y < 40 || y < last.current - 4) hide(false);
+                      else if (y > last.current + 5) hide(true);
+                      last.current = y;
+                    }}
+                  >
+                    <div className="page-motion" key={key}>
+                      {route.page === 'home' ? (
+                        <Home />
+                      ) : route.page === 'audio' ? (
+                        <Suspense fallback={<div role="status">Opening sound desk…</div>}>
+                          <SoundDesk />
+                        </Suspense>
+                      ) : route.page === 'studio' ? (
+                        <Suspense fallback={<div role="status">Opening studio…</div>}>
+                          <Studio />
+                        </Suspense>
+                      ) : route.page === 'settings' ? (
+                        <Settings />
+                      ) : route.page === 'queue' ? (
+                        <Queue />
+                      ) : stage ? (
+                        <PlayerStage />
+                      ) : (
+                        <Browse />
+                      )}
+                    </div>
+                  </main>
+                  {!stage && shown && <Mini />}
+                  {local?.status().error && (
+                    <div className="play-error" role="alert">
+                      {local.status().error}
+                    </div>
+                  )}
+                  <Startup
+                    theme={theme}
+                    welcome={welcome}
+                    manual={sheet?.type === 'tour'}
+                    close={() => open(null)}
+                  />
+                  {sheet && <Sheets sheet={sheet} />}
+                  {children}
+                  <div role="status" aria-live="polite">
+                    {alert && <div className="notice">{alert}</div>}
                   </div>
-                </main>
-                {!stage && shown && <Mini />}
-                {local?.status().error && (
-                  <div className="play-error" role="alert">
-                    {local.status().error}
-                  </div>
-                )}
-                <Startup
-                  theme={theme}
-                  welcome={welcome}
-                  manual={sheet?.type === 'tour'}
-                  close={() => open(null)}
-                />
-                {sheet && <Sheets sheet={sheet} />}
-                {children}
-                <div role="status" aria-live="polite">
-                  {alert && <div className="notice">{alert}</div>}
                 </div>
-              </div>
-            </OverlayParent.Provider>
+              </OverlayParent.Provider>
+            </AudioProvider>
           </VisualProvider>
         </TextProvider>
       </GalleryContext.Provider>

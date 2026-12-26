@@ -21,6 +21,7 @@ import {
   Save,
   Keyboard,
 } from 'lucide-react';
+import { useAudio } from '../audio/provider.tsx';
 import { ArtEditor } from '../artwork/editor.tsx';
 import { type Sheet, useRoom } from './context.tsx';
 import { Button, IconButton, Pick, Modal, Toggle } from './primitives.tsx';
@@ -341,7 +342,8 @@ export function FileDialog() {
   );
 }
 function Output() {
-  const { local, note, open } = useRoom();
+  const { local, note, open, go, preferences } = useRoom();
+  const audio = useAudio();
   const options = navigator.mediaDevices as
     (MediaDevices & { selectAudioOutput?: () => Promise<MediaDeviceInfo> }) | undefined;
   const [device, set] = useState('System output');
@@ -349,7 +351,7 @@ function Output() {
     if (!local || !options?.selectAudioOutput) return;
     try {
       const next = await options.selectAudioOutput();
-      await local.bus.output(next.deviceId);
+      await audio.output(next.deviceId);
       set(next.label || 'Selected output');
     } catch {
       note('Audio output selection was unavailable or canceled.');
@@ -366,6 +368,11 @@ function Output() {
           <Monitor size={22} />
           {local?.bus.sink ? (device === 'System output' ? 'Selected output' : device) : 'System output'}
         </div>
+        {preferences.modules.audio && (
+          <Button icon={Speaker} onClick={() => go('audio')}>
+            Sound desk{audio.state === 'active' ? ' · Active' : ''}
+          </Button>
+        )}
         {local && 'preservesPitch' in local.audio && (
           <div className="spread">
             <span>Pitch follows speed</span>
@@ -383,7 +390,7 @@ function Output() {
             </Button>
             <Button
               onClick={() =>
-                void local.bus
+                void audio
                   .output('')
                   .then(() => set('System output'))
                   .catch(() => note('System output unavailable.'))
