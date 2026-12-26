@@ -798,5 +798,56 @@
     ],
     "check": "Check device recovery and output behavior under safe test conditions.",
     "remaining": "No Windows/Linux native thermal notifications. No direct thermal measurements on the web."
+  },
+  {
+    "ids": [
+      "OS-02"
+    ],
+    "scope": "Windows thumbnail buttons, hide/restore and process-local click handling.",
+    "paths": [
+      "crates/system-integration/src/taskbar.cpp",
+      "crates/system-integration/src/native.rs"
+    ],
+    "check": "Test normal taskbar, restart Explorer and multi-monitor behavior.",
+    "remaining": "Tray, native host and UI pending."
+  },
+  {
+    "ids": [
+      "OS-03"
+    ],
+    "scope": "Session-only MPRIS state, capability-bound controls and revocation.",
+    "paths": [
+      "crates/system-integration/src/linux.rs",
+      "crates/system-integration/src/media.rs"
+    ],
+    "check": "Test with playerctl and two desktop environments.",
+    "remaining": "Native host and UI pending."
+  },
+  {
+    "ids": [
+      "OS-12",
+      "OS-13",
+      "OS-15"
+    ],
+    "scope": "Opt-in macOS headphone motion, calibrated detector and AppKit control feedback primitives.",
+    "paths": [
+      "crates/system-integration/src/mac.m",
+      "crates/system-integration/src/gesture.rs"
+    ],
+    "check": "Test denied permission, disconnection, false positives and real hardware response.",
+    "remaining": "Native host and user controls pending."
+  },
+  {
+    "ids": [
+      "OS-17"
+    ],
+    "scope": "Browser wake request, native display assertion adapters.",
+    "paths": [
+      "packages/ui/lifecycle.tsx",
+      "crates/system-integration/src/lib.rs",
+      "doc/features/system.md"
+    ],
+    "check": "Check power behavior, user locks and prompt release on each target.",
+    "remaining": "Native binding pending."
   }
 ]

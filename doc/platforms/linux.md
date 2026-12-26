@@ -17,4 +17,4 @@ Data is processed in memory under libpulse flow control. The requested fragment 
 
 ## Verification
 
-Run the portable stereo test with `npm run test:adapters`. The manual Audio library checks workflow links the OS library, including the native ABI. Neither exercises real hardware. For a live check use a disposable session, low volume and your own test signal. Inspect both stereo links, change the route independently, disconnect and verify the user's newer choice survives. Repeat with a server restart, a rejected move and an occupied cable. No live verification has taken place on Linux yet.
+Run the portable stereo test with `npm run test:adapters`. The manual Desktop library checks workflow links the OS library, including the native ABI. Neither exercises real hardware. For a live check use a disposable session, low volume and your own test signal. Inspect both stereo links, change the route independently, disconnect and verify the user's newer choice survives. Repeat with a server restart, a rejected move and an occupied cable. No live verification has taken place on Linux yet.

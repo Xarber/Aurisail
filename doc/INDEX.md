@@ -23,3 +23,4 @@ Original work is AGPL-3.0-only. Distribution and real-client verification are se
 - [Windows per-process route](platforms/windows.md)
 - [Linux PipeWire and PulseAudio](platforms/linux.md)
 - [Sing models and separation](features/sing.md) and [test evidence](reports/05-sing.md)
+- [System controls and sensors](features/system.md) and [platform checks](reports/06-desktop.md)

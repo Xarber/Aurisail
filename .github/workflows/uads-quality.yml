@@ -24,11 +24,12 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci --ignore-scripts
-      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libpipewire-0.3-dev libpulse-dev pkg-config
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libpipewire-0.3-dev libpulse-dev libdbus-1-dev dbus-daemon pkg-config
       - run: npm run test:adapters
       - run: rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --component rustfmt,clippy --target wasm32-unknown-unknown --no-self-update
       - run: rustc -vV
       - run: npm run check:rust
+      - run: dbus-run-session -- cargo test --locked -p aurisail-system-integration isolated_bus -- --ignored
       - run: npm run check:models
       - run: npm run dsp:prepare
       - run: npm run quality

@@ -11,6 +11,7 @@ members = [
     "crates/audio-linux",
     "crates/daemon",
     "crates/vocal-separation",
+    "crates/system-integration",
 ]
 
 [workspace.package]
@@ -21,6 +22,8 @@ license = "AGPL-3.0-only"
 repository = "https://github.com/Xarber/Aurisail"
 
 [workspace.dependencies]
+dbus = "=0.9.12"
+dbus-crossroads = "=0.5.3"
 rusqlite = { version = "=0.44.0", default-features = false, features = ["bundled"] }
 sha2 = { version = "=0.11.3", default-features = false }
 base64 = { version = "=0.23.1", default-features = false, features = ["std"] }
