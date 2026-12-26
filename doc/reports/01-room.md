@@ -7,3 +7,7 @@ Eight browser scenarios passed on the development server. Real browser decoding,
 The first browser batch failed three generous negative margins and a keyboard event sent before the lazy component mounted. Removed the overshoot, and made the scenario wait for a visible song before pressing a key. Axe then identified a visible-label mismatch on the mini player. Removing its overriding accessible name lets assistive technology read its rendered name and artist. A separate visual check corrected an overlaid record label and hover contrast on the active tab.
 
 Automated accessibility scans used WCAG A and AA rules through 2.2 on selected screens. Layout checks covered 320×568, 844×390 and 1440×900. Manually inspected screenshots of desktop web, 390×844 mobile web and a browser host fixture. No screen-reader user test, real mobile installation, real-client behavior, native target, release artifact or verification of every supported language is implied. Remaining checks are in [TO_CHECK](../TO_CHECK.md).
+
+## Hash navigation regression
+
+2026-12-26 Chrome 159 after bca0933. Two Sing scenarios exposed stale in-document fragments and reloading the wrong route. The web entry had only read the initial fragment. Tested browser back and forward, reloading the current page, transitioning from a loaded local queue to preview and back, and the absence of source names and identifiers in history state. All 16 targeted room, tour and Sound desk scenarios passed after the routing change.

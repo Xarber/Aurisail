@@ -45,3 +45,5 @@
 - AS-09 and AS-04 — public source access verified, policy alignment 4eab779. Audio driver library checks for 1e347df passed in four native jobs. Details in reports/04-audio.md. Continue AS-05.
 - AS-05 after 0022591 — authored and trained two original masks. ORT shape, fixed-grid, bounds and digest checks passed. Continue streaming spectral processing.
 - AS-05 after 6d18911 — center extraction integrated into the shared audio library. Synthetic separation, reset and timing checks passed after correcting the initial timing comparison. Next wire controls and model transfers.
+
+- AS-01 and AS-06 during AS-05 — addressed browser history before continuing the Sing interface because links could display the wrong data source. See reports/01-room.md.

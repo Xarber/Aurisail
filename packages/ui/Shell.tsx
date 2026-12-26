@@ -44,6 +44,8 @@ export interface ShellProps {
   source?: Player;
   active?: boolean;
   initialPage?: Page;
+  // New identity requests navigation without remounting an active playback source.
+  requestedRoute?: Route;
   sample?: boolean;
   landing?: () => void;
   close?: () => void;
@@ -68,6 +70,7 @@ export function Shell({
   active = true,
   welcome = true,
   initialPage = 'home',
+  requestedRoute,
   landing,
   close,
   stock,
@@ -218,7 +221,7 @@ export function Shell({
       note(before ? 'Removed from local favorites.' : 'Saved to local favorites.');
   }
   const demo = useCallback(
-    (turnOn: boolean) => {
+    (turnOn: boolean, fromLocation = false) => {
       if (turnOn === demoing) return;
       timer.cancel();
       if (turnOn) {
@@ -227,16 +230,29 @@ export function Shell({
         setPlayer(preview(collection));
       } else setPlayer(provided);
       history.current = [];
-      onSample?.(turnOn);
-      show({ page: turnOn ? 'player' : 'home' });
+      if (fromLocation) {
+        open(null);
+        hide(false);
+        set({ page: turnOn ? 'player' : 'home' });
+      } else {
+        onSample?.(turnOn);
+        show({ page: turnOn ? 'player' : 'home' });
+      }
     },
     [timer, provided, onSample, show, saved, demoing],
   );
   const previousSample = useRef(sample);
-  useEffect(() => {
-    if (previousSample.current !== sample) demo(sample);
+  useLayoutEffect(() => {
+    if (previousSample.current !== sample) demo(sample, true);
     previousSample.current = sample;
   }, [sample, demo]);
+  useLayoutEffect(() => {
+    if (!requestedRoute) return;
+    open(null);
+    hide(false);
+    history.current = [];
+    set(requestedRoute);
+  }, [requestedRoute]);
   const room: Room = {
     runtime,
     active,

@@ -167,3 +167,28 @@ for (const [w, h] of [
     }
   });
 }
+
+test('web history navigates in place and switches data sources on hash links', async ({ page }) => {
+  await page.goto('/#home');
+  await page
+    .locator('.empty-player input[type=file]')
+    .first()
+    .setInputFiles(audioFile('Sensitive Artist - Hidden track.wav'));
+  await button(page, 'Settings').click();
+  await expect(page).toHaveURL(/#settings$/);
+  await page.goBack();
+  await expect(page.locator('.tracks .track-row')).toHaveCount(1);
+  await page.goForward();
+  await expect(page.getByRole('heading', { name: 'Settings', exact: true })).toBeVisible();
+  await page.goto('/#preview');
+  await expect(page.locator('.app')).toHaveAttribute('data-source', 'preview');
+  await expect(page.getByText('Hidden track', { exact: true })).toHaveCount(0);
+  await page.goto('/#library');
+  await expect(page.locator('.app')).toHaveAttribute('data-source', 'local');
+  await expect(page.locator('.tracks .track-row').first()).toContainText('Hidden track');
+  expect(await page.evaluate(() => location.hash + JSON.stringify(history.state))).not.toMatch(
+    /Sensitive|Hidden|file:/,
+  );
+  await page.reload();
+  await expect(page.getByRole('heading', { name: 'Library', exact: true })).toBeVisible();
+});
