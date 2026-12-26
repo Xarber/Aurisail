@@ -9,6 +9,8 @@ Check each named target independently. Passing automated tests alone does not cl
 - [ ] UI-50, UI-51, UI-52 — Bounded, opt-in block policy and wall-clock sleep timer logic ([packages/player-core/player.ts](../packages/player-core/player.ts), [tests/player.test.ts](../tests/player.test.ts)). Verify explicit lists and pause timing on a compatible desktop and on resume.
 - [ ] RP-11, RP-12 — Typed metadata-only packets with expiry, revocation and replay checks ([packages/protocol/index.ts](../packages/protocol/index.ts), [tests/protocol.test.ts](../tests/protocol.test.ts)). Inspect the network traffic on a paired test client, revoke and reconnect.
 - [ ] MT-24 — Manifest schema, traceability, source, coverage and dependency gates ([scripts/validate-uads.mjs](../scripts/validate-uads.mjs), [.github/workflows/uads-quality.yml](../.github/workflows/uads-quality.yml)). Review remote source checks for the final candidate.
+- [ ] MT-09 — Strict versioned preferences, legacy migration and fallback on malformed imports ([packages/settings/index.ts](../packages/settings/index.ts), [tests/settings.test.ts](../tests/settings.test.ts)). Test browser storage denial, imported and older preferences through the shared UI.
+- [ ] PO-04 — Local media rate with optional pitch link and isolated episode preview controls ([packages/player-core/local.ts](../packages/player-core/local.ts), [tests/local.test.ts](../tests/local.test.ts)). Test browser codecs, rate range and pitch preservation on desktop. Spotify episode speed is controlled by its own client.
 
 ## Verified scope
 

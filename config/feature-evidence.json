@@ -65,5 +65,28 @@
     ],
     "check": "Review remote source checks for the final candidate.",
     "remaining": "Add target builds, artifact integrity and release receipts."
+  },
+  {
+    "ids": [
+      "MT-09"
+    ],
+    "scope": "Strict versioned preferences, legacy migration and fallback on malformed imports",
+    "paths": [
+      "packages/settings/index.ts",
+      "tests/settings.test.ts"
+    ],
+    "check": "Test browser storage denial, imported and older preferences through the shared UI."
+  },
+  {
+    "ids": [
+      "PO-04"
+    ],
+    "scope": "Local media rate with optional pitch link and isolated episode preview controls",
+    "paths": [
+      "packages/player-core/local.ts",
+      "tests/local.test.ts"
+    ],
+    "check": "Test browser codecs, rate range and pitch preservation on desktop. Spotify episode speed is controlled by its own client.",
+    "remaining": "An authorized Spotify episode speed setter remains unavailable."
   }
 ]

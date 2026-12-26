@@ -9,6 +9,7 @@ Only missing portions appear below. Explicit historical exclusions stay in the m
 - UI-50, UI-51, UI-52 — Integrate the policy and timer into user controls.
 - RP-11, RP-12 — Connect session checks to authenticated sockets and test end to end.
 - MT-24 — Add target builds, artifact integrity and release receipts.
+- PO-04 — An authorized Spotify episode speed setter remains unavailable.
 - UI-01 · DP — Optional glass appearance with a native-look fallback
 - UI-02 · DP — Separate design settings for legacy and customized views
 - UI-03 · DP — True-black AMOLED surfaces
@@ -219,7 +220,6 @@ Only missing portions appear below. Explicit historical exclusions stay in the m
 - PO-01 · DP — Show page
 - PO-02 · DP — Episode page
 - PO-03 · DP — Dedicated player
-- PO-04 · DP — Episode speed selection
 - PO-05 · DP — Fifteen-second skips
 - PO-06 · DP — Episode sleep timer
 - PO-07 · DP — Chapter navigation
@@ -270,7 +270,6 @@ Only missing portions appear below. Explicit historical exclusions stay in the m
 - MT-05 · DP — Startup update checks and changelog
 - MT-06 · DP — Once-per-version update summary
 - MT-08 · DP — Individual module toggles
-- MT-09 · DP — Schema migrations and safe fallback
 - MT-10 · DP — Optional crash context with user review
 - MT-11 · DP — Consent-based screenshot and attachment preview
 - MT-12 · DP — Bounded silent screen recording
