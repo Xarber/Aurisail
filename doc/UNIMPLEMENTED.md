@@ -14,6 +14,7 @@ Only missing portions appear below. Explicit historical exclusions stay in the m
 - PO-01, PO-02, PO-03, PO-04, PO-05, PO-09 — Host speed setter and richer per-episode details are outstanding.
 - MT-08, MT-18 — Wire module switches to each new capability as it lands.
 - MT-22 — Connect to a validated release feed, offline shell and install lifecycle.
+- MT-21 — Native captures need a native candidate. In-app screenshot rendering and export still need developer controls.
 - UI-13 · D — Larger Home top picks and DJ player styling
 - UI-25 · D — Save and native download progress affordances
 - UI-27 · DP — Unified background, shader and cover chooser
@@ -218,7 +219,6 @@ Only missing portions appear below. Explicit historical exclusions stay in the m
 - ST-09 · DP — Optional per-device settings backups
 - ST-10 · DP — Account-scoped sync and conflict management
 - ST-11 · DP — Optional self-hosted backend
-- MT-01 · DP — Replayable introduction and appearance choice
 - MT-04 · DP — Stable and beta discovery
 - MT-05 · DP — Startup update checks and changelog
 - MT-06 · DP — Once-per-version update summary
@@ -232,5 +232,4 @@ Only missing portions appear below. Explicit historical exclusions stay in the m
 - MT-17 · DP — Usage and unknown content diagnostics
 - MT-19 · DP — Developer Options expiry, version and commit
 - MT-20 · DP — Portable developer ideas and history
-- MT-21 · DP — Sample isolation and genuine capture workflow
 - MT-23 · DP — Sensitive server override isolation

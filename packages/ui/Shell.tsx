@@ -27,9 +27,11 @@ import { Navigation } from './navigation.tsx';
 import { Browse, Home, Queue } from './browse.tsx';
 import { PlayerStage, Mini } from './transport.tsx';
 import { Sheets } from './dialogs.tsx';
+import { Startup } from './welcome.tsx';
 import { Settings } from './settings.tsx';
 export interface ShellProps {
   runtime: Runtime;
+  welcome?: boolean;
   source?: Player;
   active?: boolean;
   initialPage?: Page;
@@ -55,6 +57,7 @@ export function Shell({
   runtime,
   source,
   active = true,
+  welcome = true,
   initialPage = 'home',
   landing,
   close,
@@ -325,6 +328,12 @@ export function Shell({
               {local.status().error}
             </div>
           )}
+          <Startup
+            theme={theme}
+            welcome={welcome}
+            manual={sheet?.type === 'tour'}
+            close={() => open(null)}
+          />
           {sheet && <Sheets sheet={sheet} />}
           {children}
           <div role="status" aria-live="polite">

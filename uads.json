@@ -41,7 +41,7 @@
     },
     "onboarding": {
       "required": true,
-      "state": "pending"
+      "state": "implemented"
     },
     "developerOptions": {
       "required": true,
@@ -53,7 +53,7 @@
     },
     "screenshotRendering": {
       "required": true,
-      "state": "pending"
+      "state": "partial"
     },
     "sampleData": {
       "required": true,

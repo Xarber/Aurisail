@@ -13,6 +13,7 @@ import {
   Upload,
   LockKeyhole,
   Settings2,
+  BookOpen,
   Ban,
   SunMoon,
   Grid2X2,
@@ -413,6 +414,11 @@ export function Settings() {
       <Section title="About" icon={Info} key="about">
         <Field label="Aurisail" hint={`${runtime} · ${__AS_CHANNEL__}`}>
           <span>v{__AS_VERSION__}</span>
+        </Field>
+        <Field label="Introduction">
+          <Button icon={BookOpen} onClick={() => open({ type: 'tour' })}>
+            Replay introduction
+          </Button>
         </Field>
         {close && (
           <Field label="Spotify appearance">

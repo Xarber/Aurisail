@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { attach } from '../../apps/spotify-extension/mount.tsx';
 import type { Host } from '../../packages/spotify-adapter/index.ts';
+localStorage.setItem('aurisail.welcome', '1');
 const events = new EventTarget();
 let count = 0,
   calls = 0,

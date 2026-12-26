@@ -5,8 +5,8 @@
 | ID | State | Implementation and evidence | Next runnable action or blocker |
 |---|---|---|---|
 | AS-00 | Verified | 35f6061, 8699df2 and [probe results](reports/00-foundations.md) | Public survey and bounded experiments complete. Private 1.3.0 delta unknown. |
-| AS-01 | In Progress | Quality gates bc2adc2, adapter ece4602, appearance 4a11b49, player c2217c7 and [room checks](reports/01-room.md) | Capture onboarding fixtures and continue target validation. Spotify 1.3.14 exceeds Spicetify 2.46.7’s published macOS ceiling 1.3.9. |
-| AS-02 | Queued | No implementation yet | Test parser and renderer with original text. |
+| AS-01 | In Progress | Quality gates bc2adc2, adapter ece4602, appearance 4a11b49, player c2217c7 and [room checks](reports/01-room.md) | Continue target verification when compatible. Spotify 1.3.14 exceeds Spicetify 2.46.7’s published macOS ceiling 1.3.9. |
+| AS-02 | In Progress | Timing API, isolated preview and provider rights reviewed | Test parser and renderer with original text. |
 | AS-03 | Queued | No implementation yet | Establish trusted asset and shader boundaries. |
 | AS-04 | Queued | Minimal Rust approved and installed | Prove generated-signal processing without recording. |
 | AS-05 | Queued | No model or weights supplied | Verify licensing and source-rate limitations first. |
@@ -22,3 +22,4 @@
 - AS-01 after bc2adc2 — installer and restricted host adapter tested with 19 tooling tests and 12 TypeScript tests. TypeScript coverage included 236/238 changed lines and 251/258 outcomes. Read-only doctor confirmed unsupported local host. Next integrate the shared UI and artwork.
 - AS-01 after ece4602 — platform icons inspected and local queue, settings and library logic passed 19 tooling and 18 TypeScript tests. Measured 485/490 TS lines and 393/408 branch outcomes. Type checking and dependency audit passed. Corrected the lint fallback on out-of-type scopes.
 - AS-01 after c2217c7 — shared overlay, web entry and adaptive room. Eight Playwright cases passed after margin, timing and labeling fixes. See reports/01-room.md. Live host test remains blocked by installed version, so continue with isolated sample capture and lyrics.
+- AS-01 after ef4f439 — 16 verified web assets, desktop and narrow-view onboarding passed after scoping a duplicate landing entry test. AS-02 now proceeds against the shared clock, independent of live client compatibility.

@@ -1,0 +1,37 @@
+[
+  {
+    "id": "0.1.0-dev.1",
+    "version": "0.1.0-dev.1",
+    "channel": "testing",
+    "date": "2026-12-26",
+    "compatibility": "Development · compatible Spicetify hosts and web browsers",
+    "highlights": [
+      {
+        "icon": "disc",
+        "title": "A listening room of your own",
+        "text": "Choose a theme and arrange your navigation and mini player.",
+        "commit": "ef4f439"
+      },
+      {
+        "icon": "library",
+        "title": "Local listening",
+        "text": "Open audio and podcast files without uploading them.",
+        "commit": "c2217c7"
+      },
+      {
+        "icon": "controls",
+        "title": "Spotify controls",
+        "text": "Use an optional overlay on compatible Spicetify installations.",
+        "commit": "ef4f439"
+      }
+    ],
+    "changes": [
+      "Try the silent demo before choosing files.",
+      "Save local favorites, playlists and file details.",
+      "Switch between the full player, compact controls and the queue.",
+      "Adjust local playback speed, jump 15 seconds and set a sleep timer.",
+      "Restore the stock interface by closing the optional overlay.",
+      "Check client compatibility before installation."
+    ]
+  }
+]

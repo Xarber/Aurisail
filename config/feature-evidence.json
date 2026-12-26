@@ -217,5 +217,29 @@
     ],
     "check": "Verify Add to Home Screen and installed-mode behavior.",
     "remaining": "Connect to a validated release feed, offline shell and install lifecycle."
+  },
+  {
+    "ids": [
+      "MT-01"
+    ],
+    "scope": "Skippable three-step introduction, integrated appearance choice, return visits and manual replay",
+    "paths": [
+      "packages/ui/welcome.tsx",
+      "tests/browser/onboarding.spec.ts"
+    ],
+    "check": "Test alternate presentation, saved preferences, short screens and assistive navigation on every native target."
+  },
+  {
+    "ids": [
+      "MT-21"
+    ],
+    "scope": "Silent demo, isolated preference and library state, repeatable capture of real browser layouts in both themes",
+    "paths": [
+      "scripts/capture.mjs",
+      "config/screenshots.json",
+      "tests/browser/room.spec.ts"
+    ],
+    "check": "Review all captures for each release, and confirm sampling never initiates real effects.",
+    "remaining": "Native captures need a native candidate. In-app screenshot rendering and export still need developer controls."
   }
 ]

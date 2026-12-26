@@ -1,0 +1,154 @@
+{
+  "schema": 1,
+  "version": "0.1.0-dev.1",
+  "commit": "ef4f439a0a271f29148cf4dfc4d4b3b0cc78e829",
+  "captured": "2026-12-26T07:20:04.923Z",
+  "runtime": "Chrome 159.0.8154.113 · browser viewport emulation",
+  "provenance": "Isolated silent demo. No native device claims.",
+  "images": [
+    {
+      "device": "desktop",
+      "theme": "dark",
+      "feature": "player",
+      "path": "screens/web/desktop/player-dark.webp",
+      "platform": "web",
+      "scale": 1,
+      "sha256": "1479e1b1e32579585d87a1a063a2eceeb690913e0b97ff11fbb921b08ad33f7b"
+    },
+    {
+      "device": "desktop",
+      "theme": "dark",
+      "feature": "home",
+      "path": "screens/web/desktop/home-dark.webp",
+      "platform": "web",
+      "scale": 1,
+      "sha256": "6fd9363599c7d0337afa9d90f26f7e64ad8bc4844ecf5ef92a4adcb77d44de9f"
+    },
+    {
+      "device": "desktop",
+      "theme": "dark",
+      "feature": "settings",
+      "path": "screens/web/desktop/settings-dark.webp",
+      "platform": "web",
+      "scale": 1,
+      "sha256": "81edd2666d322f664e0fa0c6d0b629d3dfe9115b30d74642595d67c3ad5c36f3"
+    },
+    {
+      "device": "desktop",
+      "theme": "dark",
+      "feature": "library",
+      "path": "screens/web/desktop/library-dark.webp",
+      "platform": "web",
+      "scale": 1,
+      "sha256": "0d0fe8867f8b7740c9dbe936834d056f15a2d2d81e69447f9433202d66a7af71"
+    },
+    {
+      "device": "desktop",
+      "theme": "light",
+      "feature": "player",
+      "path": "screens/web/desktop/player-light.webp",
+      "platform": "web",
+      "scale": 1,
+      "sha256": "4d2b24dd45dfa9ef26a0fa3144e9e682cd2484c79e84685a3830cc930e91e0f6"
+    },
+    {
+      "device": "desktop",
+      "theme": "light",
+      "feature": "home",
+      "path": "screens/web/desktop/home-light.webp",
+      "platform": "web",
+      "scale": 1,
+      "sha256": "33fcd055c915523980de3080123e5b2922653bc93a61a4b36d9a6aed07a63365"
+    },
+    {
+      "device": "desktop",
+      "theme": "light",
+      "feature": "settings",
+      "path": "screens/web/desktop/settings-light.webp",
+      "platform": "web",
+      "scale": 1,
+      "sha256": "528e71bb2bb6cfcd1996ea81835a3a79c6bef554924e181066f44c5cd106153d"
+    },
+    {
+      "device": "desktop",
+      "theme": "light",
+      "feature": "library",
+      "path": "screens/web/desktop/library-light.webp",
+      "platform": "web",
+      "scale": 1,
+      "sha256": "6aa1982d63f8b0ce62344ab74ada346b54f15a7750e054a02286d271928c4134"
+    },
+    {
+      "device": "mobile",
+      "theme": "dark",
+      "feature": "player",
+      "path": "screens/web/mobile/player-dark.webp",
+      "platform": "web",
+      "scale": 2,
+      "sha256": "2d362471d649268fe85c7672edf7bb1268d719dbc28a912b23fcb3e802cdc2c9"
+    },
+    {
+      "device": "mobile",
+      "theme": "dark",
+      "feature": "home",
+      "path": "screens/web/mobile/home-dark.webp",
+      "platform": "web",
+      "scale": 2,
+      "sha256": "18ae458511bc4a04b47b70676ff293ca25788f9945d26cd4654cb903223f72bc"
+    },
+    {
+      "device": "mobile",
+      "theme": "dark",
+      "feature": "settings",
+      "path": "screens/web/mobile/settings-dark.webp",
+      "platform": "web",
+      "scale": 2,
+      "sha256": "ab7335d2cb8bac84d84675447653c1b5763c99b889dba42c02e5a3fc238afe70"
+    },
+    {
+      "device": "mobile",
+      "theme": "dark",
+      "feature": "library",
+      "path": "screens/web/mobile/library-dark.webp",
+      "platform": "web",
+      "scale": 2,
+      "sha256": "066e5fa61fb8df0b56b4af38110b041c59855e1679b70bd833292e740d4d7d92"
+    },
+    {
+      "device": "mobile",
+      "theme": "light",
+      "feature": "player",
+      "path": "screens/web/mobile/player-light.webp",
+      "platform": "web",
+      "scale": 2,
+      "sha256": "591432b352545c485a814d4febb349302c85cb37fa62e887fc917effad71ed32"
+    },
+    {
+      "device": "mobile",
+      "theme": "light",
+      "feature": "home",
+      "path": "screens/web/mobile/home-light.webp",
+      "platform": "web",
+      "scale": 2,
+      "sha256": "41e8bcab472a8fbc91b6954892a01a31e2cfe01cd867505adaf46dd2f4f92d4b"
+    },
+    {
+      "device": "mobile",
+      "theme": "light",
+      "feature": "settings",
+      "path": "screens/web/mobile/settings-light.webp",
+      "platform": "web",
+      "scale": 2,
+      "sha256": "a729ef34c3d13661bd841e399ae1af0753c2733768ebdcece3ddf759c5856323"
+    },
+    {
+      "device": "mobile",
+      "theme": "light",
+      "feature": "library",
+      "path": "screens/web/mobile/library-light.webp",
+      "platform": "web",
+      "scale": 2,
+      "sha256": "d39b64595dd70f0bf03509adce6f7e1ff504b628a306899c5e5fbc1d3c247840"
+    }
+  ]
+}

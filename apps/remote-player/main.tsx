@@ -57,6 +57,7 @@ function Website() {
               active={!landing}
               landing={about}
               initialPage={initialPage}
+              welcome={!initialPage && !sample}
               sample={sample}
               onSample={(v) => {
                 demo(v);

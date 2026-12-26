@@ -26,7 +26,9 @@
     "icons": "node scripts/icons.mjs",
     "dev": "vite --host 127.0.0.1 --port 5183 --strictPort",
     "build:extension": "node scripts/extension.mjs",
-    "test:browser": "playwright test"
+    "test:browser": "playwright test",
+    "capture": "node scripts/capture.mjs",
+    "check:screens": "node scripts/capture.mjs --check"
   },
   "dependencies": {
     "@applemusic-like-lyrics/core": "0.7.2",

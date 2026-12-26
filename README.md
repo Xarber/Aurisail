@@ -10,6 +10,8 @@ Start with the [project index](doc/INDEX.md) and [implementation queue](doc/IMPL
 
 With Node 24.14 or newer in the supported range, run `npm ci` and `npm run dev`. Open [the local app](http://127.0.0.1:5183) or use its [silent demo](http://127.0.0.1:5183/#preview). Select files you have permission to play. No account is needed. The web UI cannot control an unpaired Spotify client.
 
+![Aurisail using the silent demo in a desktop browser](public/screens/web/desktop/player-dark.webp)
+
 See the [user guide](doc/features/room.md), [Spicetify compatibility notes](doc/INSTALLATION.md), [test procedures](doc/TESTING.md), [privacy boundaries](doc/SECURITY.md) and [implementation evidence](doc/TO_CHECK.md).
 
 Do not redistribute the Spotify client or use any third-party customization without the appropriate permissions. This project excludes audio extraction, recording, ad manipulation and entitlement changes.
