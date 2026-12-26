@@ -16,6 +16,17 @@ const schema = z.strictObject({
   version: z.string().regex(/^(0|[1-9]\d{0,5})\.(0|[1-9]\d{0,5})\.(0|[1-9]\d{0,5})$/),
   name: shortLabel,
   author: shortLabel,
+  credits: z
+    .array(
+      z.strictObject({
+        id: identifier,
+        name: shortLabel,
+        author: shortLabel,
+        license: z.enum(licenses),
+      }),
+    )
+    .max(12)
+    .optional(),
   license: z.enum(licenses),
   surfaces: z
     .array(z.enum(surfaces))
@@ -204,6 +215,8 @@ export function readManifest(data: unknown) {
   const result = schema.safeParse(data);
   if (!result.success)
     throw Error('Invalid visual manifest. Check version, license, labels and control ranges.');
+  if (new TextEncoder().encode(JSON.stringify(result.data)).length > 16384)
+    throw Error('Shader packages must fit within 16 KiB.');
   validateBody(result.data.source);
   return result.data;
 }

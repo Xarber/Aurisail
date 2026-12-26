@@ -1,17 +1,17 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { useEffect, useState } from 'react';
-export function useMotionAllowed(reduced: boolean) {
+export function useMotionAllowed(reduced: boolean, owner: Document = document) {
   const [allowed, set] = useState(false);
   useEffect(() => {
     const rule = matchMedia('(prefers-reduced-motion: reduce)');
-    const refresh = () => set(!reduced && !rule.matches && !document.hidden);
+    const refresh = () => set(!reduced && !rule.matches && !owner.hidden);
     refresh();
     rule.addEventListener('change', refresh);
-    document.addEventListener('visibilitychange', refresh);
+    owner.addEventListener('visibilitychange', refresh);
     return () => {
       rule.removeEventListener('change', refresh);
-      document.removeEventListener('visibilitychange', refresh);
+      owner.removeEventListener('visibilitychange', refresh);
     };
-  }, [reduced]);
+  }, [owner, reduced]);
   return !reduced && allowed;
 }

@@ -2,6 +2,7 @@
 import { useState, type ReactNode } from 'react';
 import {
   Palette,
+  Sparkles,
   Search,
   SlidersHorizontal,
   EyeOff,
@@ -110,7 +111,19 @@ function Switch({
   );
 }
 export function Settings() {
-  const { preferences: p, edit, open, temporary, note, player, t, close, items, runtime } = useRoom();
+  const {
+    preferences: p,
+    edit,
+    open,
+    temporary,
+    note,
+    player,
+    t,
+    close,
+    items,
+    runtime,
+    go,
+  } = useRoom();
   const [search, query] = useState('');
   const [replacement, propose] = useState<Preferences>();
   const a = p.appearance;
@@ -349,6 +362,18 @@ export function Settings() {
           </Field>
         ))}
       </Section>,
+    ],
+    [
+      'visual studio shader effect graphics spectrum WGSL audio reactive editor frame graphics performance',
+      p.modules.visuals ? (
+        <Section title="Visuals" icon={Sparkles} key="visuals">
+          <Field label="Visual studio" hint="Design backgrounds for the player, lyrics and navigation.">
+            <Button onClick={() => go('studio')} icon={Sparkles}>
+              Open studio
+            </Button>
+          </Field>
+        </Section>
+      ) : null,
     ],
     [
       'modules timer blocking artist track artwork lyrics podcasts episode visuals',

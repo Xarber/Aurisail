@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
+import { OutputBus } from './graph.ts';
 import { canRun, Events, idle, type Player } from './player.ts';
 import { trackSchema, type Control, type Frame, type Track } from '../protocol/index.ts';
 
@@ -57,6 +58,7 @@ export async function inspect(file: File, episode = false, duration = audioDurat
 }
 export class LocalPlayer implements Player {
   readonly source = 'local';
+  readonly bus: OutputBus;
   private list: Clip[] = [];
   private index = 0;
   private src?: string;
@@ -85,6 +87,7 @@ export class LocalPlayer implements Player {
     readonly audio: HTMLAudioElement = new Audio(),
     private readonly scan = inspect,
   ) {
+    this.bus = new OutputBus(audio);
     for (const name of this.watched) audio.addEventListener(name, this.events.notify);
     audio.addEventListener('ended', this.ended);
     audio.addEventListener('error', this.failed);
@@ -100,6 +103,7 @@ export class LocalPlayer implements Player {
   };
   private release() {
     this.audio.pause();
+    this.bus.reset();
     if (this.src) {
       this.audio.removeAttribute('src');
       this.audio.load();
@@ -295,6 +299,7 @@ export class LocalPlayer implements Player {
   dispose() {
     this.disposed = true;
     this.events.clear();
+    this.bus.dispose();
     for (const name of this.watched) this.audio.removeEventListener(name, this.events.notify);
     this.audio.removeEventListener('ended', this.ended);
     this.audio.removeEventListener('error', this.failed);

@@ -1,6 +1,14 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { z } from 'zod';
-export const destinations = ['home', 'search', 'library', 'player', 'queue', 'settings'] as const;
+export const destinations = [
+  'home',
+  'search',
+  'library',
+  'player',
+  'queue',
+  'settings',
+  'studio',
+] as const;
 export type Page = (typeof destinations)[number];
 export const tabIcons = [
   'home',

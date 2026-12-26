@@ -349,7 +349,7 @@ function Output() {
     if (!local || !options?.selectAudioOutput) return;
     try {
       const next = await options.selectAudioOutput();
-      await local.audio.setSinkId(next.deviceId);
+      await local.bus.output(next.deviceId);
       set(next.label || 'Selected output');
     } catch {
       note('Audio output selection was unavailable or canceled.');
@@ -364,11 +364,7 @@ function Output() {
       <div className="stack">
         <div className="row">
           <Monitor size={22} />
-          {local?.audio.sinkId
-            ? device === 'System output'
-              ? 'Selected output'
-              : device
-            : 'System output'}
+          {local?.bus.sink ? (device === 'System output' ? 'Selected output' : device) : 'System output'}
         </div>
         {local && 'preservesPitch' in local.audio && (
           <div className="spread">
@@ -387,8 +383,8 @@ function Output() {
             </Button>
             <Button
               onClick={() =>
-                void local.audio
-                  .setSinkId('')
+                void local.bus
+                  .output('')
                   .then(() => set('System output'))
                   .catch(() => note('System output unavailable.'))
               }
@@ -408,7 +404,7 @@ function Tabs() {
   const [tabs, set] = useState<Tab[]>(preferences.tabs);
   const change = (index: number, patch: Partial<Tab>) =>
     set(tabs.map((tab, i) => (i === index ? { ...tab, ...patch } : tab)));
-  const extra = destinations.find((d) => !tabs.some((x) => x.page === d));
+  const extra = tabs.length < 6 && destinations.find((d) => !tabs.some((x) => x.page === d));
   const close = () => open(null);
   return (
     <Modal

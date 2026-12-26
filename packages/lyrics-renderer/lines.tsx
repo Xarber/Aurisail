@@ -8,6 +8,7 @@ import { IconButton, Button, Modal } from '../ui/primitives.tsx';
 import { useRoom } from '../ui/context.tsx';
 import type { Styles } from '../ui/assets.tsx';
 import { useLyrics, useLyricTime } from './service.tsx';
+import { useVisuals } from '../shader-editor/provider.tsx';
 const LyricClock = createContext(0);
 interface LineProps {
   cue: Cue;
@@ -142,6 +143,7 @@ export function LyricsLines({
   owner?: Document;
 }) {
   const { prefs, seek } = useLyrics();
+  const { settings } = useVisuals();
   const { preferences, frame } = useRoom();
   const at = useLyricTime(owner);
   const locate = useMemo(() => timeline(doc), [doc]);
@@ -189,7 +191,7 @@ export function LyricsLines({
   const enabled = frame.controls.includes('seek');
   return (
     <div
-      className={`lyrics-viewport style-${prefs.style}${prefs.glow && !reduce ? ' glow' : ''}${prefs.blur && !manual && timed ? ' blur' : ''}${compact ? ' single' : ''}${timed ? ' timed' : ''}`}
+      className={`lyrics-viewport style-${prefs.style}${settings.kinetic && preferences.modules.visuals && !reduce ? ' kinetic' : ''}${prefs.glow && !reduce ? ' glow' : ''}${prefs.blur && !manual && timed ? ' blur' : ''}${compact ? ' single' : ''}${timed ? ' timed' : ''}`}
       style={{ '--lyric-scale': prefs.size } as Styles}
     >
       <LyricClock.Provider value={at}>

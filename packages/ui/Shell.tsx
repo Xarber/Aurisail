@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import {
+  Suspense,
+  lazy,
   useCallback,
   useEffect,
   useLayoutEffect,
@@ -24,6 +26,8 @@ import { translate } from './language.tsx';
 import { blobRecord, loadLocalFont } from './blobs.tsx';
 import { OverlayParent } from './primitives.tsx';
 import { useStored, usePreferences, type Edit } from './storage.tsx';
+import { VisualProvider } from '../shader-editor/provider.tsx';
+import { VisualLayer } from '../shader-editor/Canvas.tsx';
 import { Navigation } from './navigation.tsx';
 import { Browse, Home, Queue } from './browse.tsx';
 import { PlayerStage, Mini } from './transport.tsx';
@@ -31,6 +35,7 @@ import { TextProvider } from '../lyrics-renderer/service.tsx';
 import { Sheets } from './dialogs.tsx';
 import { Startup } from './welcome.tsx';
 import { Settings } from './settings.tsx';
+const Studio = lazy(() => import('../shader-editor/Studio.tsx'));
 export interface ShellProps {
   runtime: Runtime;
   welcome?: boolean;
@@ -287,65 +292,72 @@ export function Shell({
       <GalleryContext.Provider value={gallery}>
         <Prefetch />
         <TextProvider>
-          <OverlayParent.Provider value={root}>
-            <div
-              className={`aurisail app ${stage ? 'player-open ' : ''}${shown ? 'has-track ' : ''}${demoing ? 'sample ' : ''}${look.gradient ? 'gradients' : ''}`}
-              data-page={route.page}
-              data-source={player.source}
-              lang={preferences.language}
-              dir={preferences.language === 'ar' ? 'rtl' : 'ltr'}
-              data-theme={theme}
-              data-material={look.material}
-              data-reduced={preferences.reduced}
-              ref={root}
-              style={style}
-            >
-              {theme !== 'black' && !look.flat && <Backdrop view={cover} />}
-              <Navigation landing={landing} hidden={preferences.autoHide && tucked && !stage} />
-              <main
-                className="workspace"
-                ref={main}
-                tabIndex={-1}
-                onScroll={(e) => {
-                  const y = e.currentTarget.scrollTop;
-                  if (y < 40 || y < last.current - 4) hide(false);
-                  else if (y > last.current + 5) hide(true);
-                  last.current = y;
-                }}
+          <VisualProvider>
+            <OverlayParent.Provider value={root}>
+              <div
+                className={`aurisail app ${stage ? 'player-open ' : ''}${shown ? 'has-track ' : ''}${demoing ? 'sample ' : ''}${look.gradient ? 'gradients' : ''}`}
+                data-page={route.page}
+                data-source={player.source}
+                lang={preferences.language}
+                dir={preferences.language === 'ar' ? 'rtl' : 'ltr'}
+                data-theme={theme}
+                data-material={look.material}
+                data-reduced={preferences.reduced}
+                ref={root}
+                style={style}
               >
-                <div className="page-motion" key={key}>
-                  {route.page === 'home' ? (
-                    <Home />
-                  ) : route.page === 'settings' ? (
-                    <Settings />
-                  ) : route.page === 'queue' ? (
-                    <Queue />
-                  ) : stage ? (
-                    <PlayerStage />
-                  ) : (
-                    <Browse />
-                  )}
+                {theme !== 'black' && !look.flat && <Backdrop view={cover} />}
+                <VisualLayer surface={stage ? 'player' : 'navigation'} />
+                <Navigation landing={landing} hidden={preferences.autoHide && tucked && !stage} />
+                <main
+                  className="workspace"
+                  ref={main}
+                  tabIndex={-1}
+                  onScroll={(e) => {
+                    const y = e.currentTarget.scrollTop;
+                    if (y < 40 || y < last.current - 4) hide(false);
+                    else if (y > last.current + 5) hide(true);
+                    last.current = y;
+                  }}
+                >
+                  <div className="page-motion" key={key}>
+                    {route.page === 'home' ? (
+                      <Home />
+                    ) : route.page === 'studio' ? (
+                      <Suspense fallback={<div role="status">Opening studio…</div>}>
+                        <Studio />
+                      </Suspense>
+                    ) : route.page === 'settings' ? (
+                      <Settings />
+                    ) : route.page === 'queue' ? (
+                      <Queue />
+                    ) : stage ? (
+                      <PlayerStage />
+                    ) : (
+                      <Browse />
+                    )}
+                  </div>
+                </main>
+                {!stage && shown && <Mini />}
+                {local?.status().error && (
+                  <div className="play-error" role="alert">
+                    {local.status().error}
+                  </div>
+                )}
+                <Startup
+                  theme={theme}
+                  welcome={welcome}
+                  manual={sheet?.type === 'tour'}
+                  close={() => open(null)}
+                />
+                {sheet && <Sheets sheet={sheet} />}
+                {children}
+                <div role="status" aria-live="polite">
+                  {alert && <div className="notice">{alert}</div>}
                 </div>
-              </main>
-              {!stage && shown && <Mini />}
-              {local?.status().error && (
-                <div className="play-error" role="alert">
-                  {local.status().error}
-                </div>
-              )}
-              <Startup
-                theme={theme}
-                welcome={welcome}
-                manual={sheet?.type === 'tour'}
-                close={() => open(null)}
-              />
-              {sheet && <Sheets sheet={sheet} />}
-              {children}
-              <div role="status" aria-live="polite">
-                {alert && <div className="notice">{alert}</div>}
               </div>
-            </div>
-          </OverlayParent.Provider>
+            </OverlayParent.Provider>
+          </VisualProvider>
         </TextProvider>
       </GalleryContext.Provider>
     </RoomContext.Provider>

@@ -18,6 +18,8 @@ import { quality } from '../lyrics-core/model.ts';
 import { LyricsLines } from './lines.tsx';
 import { TextImport, TextOptions } from './options.tsx';
 import { useLyrics } from './service.tsx';
+import { VisualLayer } from '../shader-editor/Canvas.tsx';
+import effects from '../shader-editor/studio.css?inline';
 import base from '../ui/base.css?inline';
 import css from './lyrics.css?inline';
 const Animated = lazy(() => import('./Amll.tsx'));
@@ -89,7 +91,8 @@ function Popout({ win, hide }: { win: Window; hide: () => void }) {
         data-theme={preferences.appearance.theme}
         data-reduced={preferences.reduced}
       >
-        <style>{base + css}</style>
+        <style>{base + css + effects}</style>
+        <VisualLayer surface="lyrics" />
         <div className="spread">
           <div className="grow clip">
             <h2 className="clip">{frame.track?.title}</h2>
@@ -138,6 +141,7 @@ function Theatre({ close, options }: { close: () => void; options: () => void })
         onPointerMove={awake}
         aria-label="Lyrics display"
       >
+        <VisualLayer surface="lyrics" />
         <div className="theatre-bar spread">
           <button type="button" className="row" onClick={close} title="Return to player">
             <ArrowLeft size={18} />
@@ -233,6 +237,7 @@ export function TextPanel({ queue, compact = false }: { queue?: ReactNode; compa
         </div>
       ) : (
         <div className="text-panel">
+          {!showingQueue && !full && <VisualLayer surface="lyrics" />}
           <div className="spread text-tabs">
             <div className="cluster">
               <Button

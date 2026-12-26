@@ -7,8 +7,8 @@
 | AS-00 | Verified | 35f6061, 8699df2 and [probe results](reports/00-foundations.md) | Public survey and bounded experiments complete. Private 1.3.0 delta unknown. |
 | AS-01 | In Progress | Quality gates bc2adc2, adapter ece4602, appearance 4a11b49, player c2217c7 and [room checks](reports/01-room.md) | Continue target verification when compatible. Spotify 1.3.14 exceeds Spicetify 2.46.7’s published macOS ceiling 1.3.9. |
 | AS-02 | In Progress | Timed core d56cf61, providers, renderer and [Chrome checks](reports/02-lyrics.md) | Live text grants, screen reader and supported hosts unavailable. Continue related AS-06 chapters and AS-03 shaders. |
-| AS-03 | In Progress | Browser graphics probes complete | Validate user-supplied media before decode, control animation budgets, then integrate the GPU editor. |
-| AS-04 | Queued | Minimal Rust approved and installed | Prove generated-signal processing without recording. |
+| AS-03 | In Progress | dc1541b, 3257bdf, ff3b331 and [visual checks](reports/03-visuals.md) | Integrate native fallback and paired preview with AS-06. Check host drivers and physical inputs. |
+| AS-04 | In Progress | Minimal Rust approved and installed | Prove generated-signal processing without recording. |
 | AS-05 | Queued | No model or weights supplied | Verify licensing and source-rate limitations first. |
 | AS-06 | In Progress | Episode controls, chapters and local rate in [player](features/player.md) | Define role-limited ephemeral synchronization. |
 | AS-07 | Queued | No implementation yet | Validate package and data boundaries. |
@@ -29,3 +29,4 @@
 - AS-03 after f81eafc — five artwork tests and strict checks passed. Fixed the handler test to address the actual MP4 handler field, independent of encoder metadata. Continue browser decode, edition choices and animation budget integration.
 - AS-03 after dc1541b — animated and still editions, marks and disc interactions checked in Chrome. Source gates passed with 41 TS tests. See reports/03-visuals.md. Continue browser WGSL, WebGL and frame timing.
 - AS-03 after 3257bdf — GPU backend validation in reports/03-visuals.md. Eight targeted unit tests and both Chrome renderer checks passed. Continue live editing and opt-in local analysis.
+- AS-03 after ff3b331 — Visual studio, local analysis and second-window preview integrated. Source checks and 26 Chrome cases passed. Cross-device preview depends on AS-06 pairing. Group the native wgpu surface with the native shell. Continue independent AS-04 DSP math and real-time transport.

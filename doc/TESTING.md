@@ -25,3 +25,4 @@ Onboarding tests use the desktop and phone browser viewport, interrupted navigat
 Run `npm run test:browser -- lyrics` to exercise real DOM rendering, clock correction, focus and screen changes against original text, a local silent WAV and a network route intercepted inside the test browser. See [timed text evidence](reports/02-lyrics.md).
 
 Run `npm test -- art` and `npm run test:browser -- artwork`. [The first artwork results](reports/03-visuals.md) separate real browser checks from fixture storage.
+- Run `npm run test:browser -- engine studio` for dual rendering and integration. A missing WebGPU adapter is reported separately. See [visual checks](reports/03-visuals.md).

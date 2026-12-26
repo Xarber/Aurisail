@@ -479,21 +479,60 @@
   },
   {
     "ids": [
+      "FX-01",
+      "FX-02",
+      "FX-03",
+      "FX-04",
+      "FX-05",
+      "FX-06"
+    ],
+    "scope": "Independent player, lyrics and navigation selections with stable per-track shuffling, parameters, timed words and kinetic highlighting",
+    "paths": [
+      "packages/shader-editor/settings.ts",
+      "packages/shader-editor/Canvas.tsx",
+      "packages/ui/Shell.tsx",
+      "packages/lyrics-renderer/panel.tsx",
+      "tests/browser/studio.spec.ts"
+    ],
+    "check": "Check real drivers, light, dark and low-motion appearance on supported desktop hosts."
+  },
+  {
+    "ids": [
+      "FX-07",
+      "FX-08",
+      "FX-09"
+    ],
+    "scope": "Bounded WGSL text editor, compilation feedback, second-window preview and uniform inspection",
+    "paths": [
+      "packages/shader-editor/Studio.tsx",
+      "packages/shader-editor/Editor.tsx",
+      "packages/shader-editor/Inspector.tsx",
+      "tests/browser/studio.spec.ts"
+    ],
+    "check": "Verify second-window permissions and diagnostics across operating systems.",
+    "remaining": "Cross-device preview requires the paired transport in AS-06."
+  },
+  {
+    "ids": [
       "FX-10",
       "FX-11",
+      "FX-12",
+      "FX-13",
       "FX-14",
       "FX-15",
       "FX-16",
       "FX-17",
       "FX-18"
     ],
-    "scope": "Frame packing, local spectrum processing, timestamp queries, adaptive scaling and texture API",
+    "scope": "Frame packing, local permission-based spectrum analysis, pointer and optional orientation input, WebGPU timing, dynamic scaling and poster textures",
     "paths": [
       "packages/shader-engine/frame.ts",
       "packages/shader-engine/audio.ts",
-      "packages/shader-engine/webgpu.ts"
+      "packages/shader-engine/webgpu.ts",
+      "packages/player-core/graph.ts",
+      "packages/shader-editor/Canvas.tsx",
+      "tests/visual-settings.test.ts"
     ],
-    "check": "Test measured inputs, pixel and power budgets on target machines.",
-    "remaining": "Connect editor controls to local playback and browser surfaces."
+    "check": "Measure non-silent local input, orientation hardware, GPU availability, battery and long-session behavior on target webviews."
   }
 ]

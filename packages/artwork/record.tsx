@@ -1,6 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { useState, useRef, type PointerEvent } from 'react';
-import { Disc3, DiscAlbum, GalleryVerticalEnd, ArrowRightLeft, MinusCircle } from 'lucide-react';
+import {
+  Sparkles,
+  Disc3,
+  DiscAlbum,
+  GalleryVerticalEnd,
+  ArrowRightLeft,
+  MinusCircle,
+} from 'lucide-react';
 import type { Track } from '../protocol/index.ts';
 import { time } from '../player-core/player.ts';
 import { useRoom } from '../ui/context.tsx';
@@ -16,7 +23,7 @@ export const displays = [
   ['disc', 'Compact disc'],
 ] as const;
 export function ArtMenu() {
-  const { preferences, edit, open, frame, player } = useRoom();
+  const { preferences, edit, open, frame, player, go } = useRoom();
   const [show, set] = useState(false);
   const { art } = preferences;
   if (!preferences.modules.artwork) return null;
@@ -56,6 +63,11 @@ export function ArtMenu() {
                 change={(background) => edit({ art: { ...art, background } })}
               />
             </div>
+            {preferences.modules.visuals && (
+              <Button icon={Sparkles} onClick={() => go('studio')}>
+                Visual studio
+              </Button>
+            )}
             <small className="muted">
               Open the sleeve or case, then turn the disc to seek. One turn moves 30 seconds. The arrow
               keys move one second.

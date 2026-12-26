@@ -32,6 +32,7 @@ export const pageLabels: Record<Page, string> = {
   queue: 'Queue',
   player: 'Now playing',
   settings: 'Settings',
+  studio: 'Visual studio',
 };
 export const icons = {
   home: House,
@@ -54,6 +55,7 @@ const allIcons = {
   player: Disc3,
   queue: ListMusic,
   settings: Settings,
+  studio: Sparkles,
 };
 function NavItem({ tab }: { tab: Tab }) {
   const { t, route, preferences, go } = useRoom();
