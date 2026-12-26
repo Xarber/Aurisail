@@ -8,7 +8,7 @@
 | AS-01 | In Progress | Quality gates bc2adc2, adapter ece4602, appearance 4a11b49, player c2217c7 and [room checks](reports/01-room.md) | Continue target verification when compatible. Spotify 1.3.14 exceeds Spicetify 2.46.7’s published macOS ceiling 1.3.9. |
 | AS-02 | In Progress | Timed core d56cf61, providers, renderer and [Chrome checks](reports/02-lyrics.md) | Live text grants, screen reader and supported hosts unavailable. Continue related AS-06 chapters and AS-03 shaders. |
 | AS-03 | In Progress | dc1541b, 3257bdf, ff3b331 and [visual checks](reports/03-visuals.md) | Integrate native fallback and paired preview with AS-06. Check host drivers and physical inputs. |
-| AS-04 | In Progress | Rust abf257f, 3353da6 and [signal checks](reports/04-audio.md) | Integrate live local controls and OS adapters. |
+| AS-04 | In Progress | Rust abf257f, 3353da6 and [signal checks](reports/04-audio.md) | c843f3e controller and 1e347df frontend tested separately. Bind in AS-06, verify live devices when supplied. |
 | AS-05 | In Progress | No model or weights supplied. Source-rate limits in [limitations](LIMITATIONS.md) | Verify original spectral models and timing using generated diagnostics. |
 | AS-06 | In Progress | Episode controls, chapters and local rate in [player](features/player.md) | Define role-limited ephemeral synchronization. |
 | AS-07 | Queued | No implementation yet | Validate package and data boundaries. |
@@ -42,3 +42,4 @@
 - AS-04 after d47b543 — Linux adapters and sanitizer tests. See reports/04-audio.md. Continue native controller and SQLite profiles while waiting for the platform test allowance.
 - AS-04 after f98411b — controller, SQLite profile association, expires-on-disconnect ownership and consent boundary passed seven synthetic Rust cases. Continue frontend integration, then link the real desktop shell alongside AS-06.
 - AS-04 after c843f3e — desktop control components tested via an isolated injected port. Native command binding and prompt require the Tauri host in AS-06. Continue SG model review and AS-05 implementation independently.
+- AS-09 and AS-04 — public source access verified, policy alignment 4eab779. Audio driver library checks for 1e347df passed in four native jobs. Details in reports/04-audio.md. Continue AS-05.

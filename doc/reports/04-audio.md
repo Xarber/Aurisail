@@ -52,3 +52,14 @@ On 2026-12-26, macOS ARM64, 32 Rust tests passed. Seven new controller cases use
 ## Device picker after c843f3e
 
 On 2026-12-26 the private UI contract, updated diagnostics, simulation and arrow-key changes passed five TypeScript tests and two isolated Chrome flows. Verified a cable isolation acknowledgment, permission resets, output rate mismatch, profile save/forget, disabling analysis, reset, Stop from another tab, 355 × 600 layout and no native controls in web or demo. Reviewed desktop screenshots and fixed a wrapping disclosure icon, spacing, duplicate controls and a missing fixture favicon. The nine targeted audio and studio browser tests passed with automated accessibility scans after the fixes. `npm run quality` passed including 23 Node cases, 64 Vitest cases, 2,219/2,316 changed lines and 1,797/1,987 branch outcomes from the repository root. npm audit reported zero known advisories. This uses a simulated native port and measures the frontend, not device behavior. No device discovery or recording was requested.
+
+## Platform CI, 1e347df
+
+[Audio library run 51929533133](https://github.com/Xarber/Aurisail/actions/runs/51929533133) succeeded on 2026-12-26. Inspected job conclusions and logs. All four native targets reported 24 passing tests in DSP, signal analysis and audio-io, plus the intentionally separate opt-in timing benchmark. The ABI test requires all four driver symbols. The two Linux jobs also passed the sanitizer topology and clock tests. Standard runners only. The daemon, application UI, real drivers in operation, physical routing behavior, long playback and installation are outside this run.
+
+| Job | Native rustc host |
+| --- | --- |
+| [Linux x64](https://github.com/Xarber/Aurisail/actions/runs/51929533133/job/160555232031) | x86_64-unknown-linux-gnu |
+| [Linux ARM64](https://github.com/Xarber/Aurisail/actions/runs/51929533133/job/160555232027) | aarch64-unknown-linux-gnu |
+| [Windows x64](https://github.com/Xarber/Aurisail/actions/runs/51929533133/job/160555232050) | x86_64-pc-windows-msvc |
+| [Windows ARM64](https://github.com/Xarber/Aurisail/actions/runs/51929533133/job/160555232034) | aarch64-pc-windows-msvc |
