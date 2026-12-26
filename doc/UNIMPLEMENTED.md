@@ -24,6 +24,7 @@ Only missing portions appear below. Explicit historical exclusions stay in the m
 - AU-27, AU-36 — Native consent and teardown still require separate evidence.
 - AU-28, AU-29 — Wire shared controller and native picker.
 - AU-30 — Requires installed cable and explicit confirmation of isolated routing.
+- AU-31, AU-32 — Requires an installed non-default endpoint. No whole-device capture or automatic Windows policy changes.
 - UI-13 · D — Larger Home top picks and DJ player styling
 - UI-25 · D — Save and native download progress affordances
 - UI-27 · DP — Unified background, shader and cover chooser
@@ -40,8 +41,6 @@ Only missing portions appear below. Explicit historical exclusions stay in the m
 - AR-06 · DP — Provider animation or Canvas when available
 - AR-20 · DP — Community artwork and logo sharing
 - FX-22 · D — Native wgpu fallback
-- AU-31 · W — WASAPI per-app route and render
-- AU-32 · W — Optional virtual endpoints
 - AU-33 · L — PipeWire filter node
 - AU-34 · L — WirePlumber routing and teardown
 - AU-35 · L — Optional PulseAudio path

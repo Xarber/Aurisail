@@ -186,3 +186,15 @@ fn slow_control_poll_drops_readings_without_blocking_and_device_loss_ends_route(
     ERROR.set(0);
     assert_eq!(route.poll().unwrap_err(), STOPPED);
 }
+
+#[test]
+#[cfg(any(target_os = "macos", target_os = "windows", target_os = "linux"))]
+fn link_platform_abi_without_device_access() {
+    let driver = std::hint::black_box(PLATFORM);
+    if let Some(api) = driver {
+        std::hint::black_box((api.start, api.stop, api.list, api.status));
+        assert_ne!(BACKEND, "Unavailable");
+    } else {
+        assert_eq!(BACKEND, "Unavailable");
+    }
+}

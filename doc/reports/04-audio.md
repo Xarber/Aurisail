@@ -36,3 +36,7 @@ The 8 kHz test revealed that using Nyquist as the top of a stretched log scale p
 ## Controller after 625293e
 
 Three Rust integration scenarios use a fake C driver with the real DSP callback on arm64 macOS. Verified bounded endpoint enumeration, stale or duplicate entries, rate and isolation failures, incomplete starts, stereo processing, bypass, updates, reset, revocation even after immediate reenable, bounded reporting under backpressure, transient stop failure followed by disarm and retry, and endpoint loss. Clippy passed including documented unsafe operations at the FFI boundary. The fake driver does not access the actual HAL.
+
+## WASAPI source after c83b11d
+
+The portable C++ clock bridge ran with Clang C++17 and ASan/UBSan on macOS ARM64. Generated stereo data preserved distinct channels across 12,000 output blocks with one frame of mismatch every 50 input blocks. Checked initial silence, forced underflow, oversized input and clear. The locked Rust workspace, lint and an ABI link check passed on macOS. This does not compile the Windows-only WASAPI translation unit. Windows SDK execution, hardware cable and process consent checks remain outstanding.

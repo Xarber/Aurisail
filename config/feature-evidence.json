@@ -655,5 +655,20 @@
     ],
     "check": "Check an existing dedicated cable, microphone permission, isolation, output order and teardown.",
     "remaining": "Requires installed cable and explicit confirmation of isolated routing."
+  },
+  {
+    "ids": [
+      "AU-31",
+      "AU-32"
+    ],
+    "scope": "WASAPI process tree activation, dedicated virtual route checks, bounded endpoint clock bridge, event-driven output and shutdown",
+    "paths": [
+      "crates/audio-windows/src/device.cpp",
+      "crates/audio-windows/src/drift.hpp",
+      "tests/probes/drift.cpp",
+      "doc/platforms/windows.md"
+    ],
+    "check": "Check Windows SDK, virtual cable isolation, session churn, delays, device loss and external manual routing recovery.",
+    "remaining": "Requires an installed non-default endpoint. No whole-device capture or automatic Windows policy changes."
   }
 ]

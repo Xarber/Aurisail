@@ -3,6 +3,8 @@
 use super::{Endpoint, Fault, Result, Role};
 #[cfg(target_os = "macos")]
 pub use aurisail_audio_macos::BACKEND;
+#[cfg(target_os = "windows")]
+pub use aurisail_audio_windows::BACKEND;
 use std::ffi::{CStr, c_char, c_void};
 type Visit = unsafe extern "C" fn(*mut c_void, i32, *const c_char, *const c_char, u32);
 type Process = unsafe extern "C" fn(*mut c_void, *mut f32, u32, u32) -> i32;
@@ -21,7 +23,7 @@ pub(crate) struct Driver {
     pub status: unsafe extern "C" fn(*mut c_void) -> i32,
     pub stop: unsafe extern "C" fn(*mut c_void) -> i32,
 }
-#[cfg(target_os = "macos")]
+#[cfg(any(target_os = "macos", target_os = "windows"))]
 unsafe extern "C" {
     fn aur_list(context: *mut c_void, visit: Visit) -> i32;
     fn aur_start(
@@ -35,16 +37,16 @@ unsafe extern "C" {
     fn aur_status(handle: *mut c_void) -> i32;
     fn aur_stop(handle: *mut c_void) -> i32;
 }
-#[cfg(target_os = "macos")]
+#[cfg(any(target_os = "macos", target_os = "windows"))]
 pub const PLATFORM: Option<Driver> = Some(Driver {
     list: aur_list,
     start: aur_start,
     status: aur_status,
     stop: aur_stop,
 });
-#[cfg(not(target_os = "macos"))]
+#[cfg(not(any(target_os = "macos", target_os = "windows")))]
 pub const BACKEND: &str = "Unavailable";
-#[cfg(not(target_os = "macos"))]
+#[cfg(not(any(target_os = "macos", target_os = "windows")))]
 pub const PLATFORM: Option<Driver> = None;
 
 unsafe extern "C" fn visit(

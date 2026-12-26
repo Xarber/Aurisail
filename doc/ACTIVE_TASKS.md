@@ -37,3 +37,4 @@
 - AS-04 after 3be15a5 — native spectrum and low transient calculations, fixed band split regression in browser and Rust. Continue with OS adapter and lifecycle tests.
 - AS-04 after 2eb64e2 — macOS HAL adapter and synthetic callback tests passed on ARM64. Intel syntax passed. No device permission invoked. Next attach the ownership boundary and other OS adapters.
 - AS-04 after 625293e — shared native callback, control and cleanup tested with a synthetic driver. Cross-platform verification dependency under UADS §8 — GitHub Actions enabled, no self-hosted runner, account allowance query returned 404 with missing user scope. No token change. Requested a private runner cost limit while continuing adapter work.
+- AS-04 after c83b11d — Windows WASAPI source and tested portable clock bridge. Intel/ARM64 Windows SDK checks and real virtual endpoints remain unverified. Next PipeWire.
