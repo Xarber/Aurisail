@@ -1,0 +1,6 @@
+# Shared audio checks
+
+2026-12-26 on macOS ARM64, stable Rust 1.101.0, development after 024edb6. Tests generate signals in memory. No real device, capture permission, live music, provider or private data used.
+
+- Filter and impulse slice — Clippy with warnings denied and eight Rust tests passed. Checked every fixed center, Bass, generated opposite-channel tones against analytical responses at four frequencies for all six curves within 0.005 dB, sample-rate-specific DDC signs and stability, interpolation and excessive boosts. Compared direct convolution to partitioned responses for 12,345 stereo frames across head, partition and tail boundaries within 1e-5. Reset yielded silence. The minimum-phase response matched six design points within 0.08 dB. Checked truncation, invalid channel counts and data, energy limits, four WAV encodings, byte mutations and centered-impulse conversion at three other sample rates.
+- Initial Clippy denied an approximate shelf Q constant and item location. Used the platform constant and placed tests after the implementation. The tests exercise generated coefficients and a small set of frequency samples. No claim of compatibility with an entire third-party catalog.

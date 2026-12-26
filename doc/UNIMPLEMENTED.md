@@ -18,6 +18,8 @@ Only missing portions appear below. Explicit historical exclusions stay in the m
 - PO-01, PO-02, PO-03, PO-04, PO-05, PO-09 — Spicetify has no confirmed public episode rate setter. Local playback has its own source rate.
 - SG-12, SG-13, SG-14 — Spotify upstream rate control remains outside the verified host API.
 - FX-07, FX-08, FX-09 — Cross-device preview requires the paired transport in AS-06.
+- AU-06, AU-07, AU-09, AU-14 — Connect parameter UI, text import and output path.
+- AU-12, AU-13 — Connect filter selection to the processor and UI.
 - UI-13 · D — Larger Home top picks and DJ player styling
 - UI-25 · D — Save and native download progress affordances
 - UI-27 · DP — Unified background, shader and cover chooser
@@ -39,15 +41,9 @@ Only missing portions appear below. Explicit historical exclusions stay in the m
 - AU-03 · D — Output limiter
 - AU-04 · D — Compressor
 - AU-05 · D — Multiband compander
-- AU-06 · D — Bass boost
-- AU-07 · D — Fifteen-band equalizer
 - AU-08 · D — GraphicEQ text import
-- AU-09 · D — Parametric bands
 - AU-10 · DP — Interactive frequency response and band editing
 - AU-11 · D — AutoEq-compatible headphone corrections
-- AU-12 · D — Convolution
-- AU-13 · D — Impulse response import and validation
-- AU-14 · D — ViPER DDC preset compatibility
 - AU-15 · D — Programmable effects
 - AU-16 · D — Room and reverb controls
 - AU-17 · D — Stereo widening

@@ -534,5 +534,34 @@
       "tests/visual-settings.test.ts"
     ],
     "check": "Measure non-silent local input, orientation hardware, GPU availability, battery and long-session behavior on target webviews."
+  },
+  {
+    "ids": [
+      "AU-06",
+      "AU-07",
+      "AU-09",
+      "AU-14"
+    ],
+    "scope": "Validated shared Rust bass shelf, 15 bands, parametric curves and rate-specific DDC cascade",
+    "paths": [
+      "crates/dsp-core/src/filter.rs",
+      "doc/reports/04-audio.md"
+    ],
+    "check": "Verify device routing, original impulses, licensed correction fixtures and displayed response.",
+    "remaining": "Connect parameter UI, text import and output path."
+  },
+  {
+    "ids": [
+      "AU-12",
+      "AU-13"
+    ],
+    "scope": "Bounded WAV filter reader, sinc conversion, minimum-phase design and stereo partitioned convolution",
+    "paths": [
+      "crates/dsp-core/src/impulse.rs",
+      "crates/dsp-core/src/convolution.rs",
+      "crates/dsp-core/tests/impulses.rs"
+    ],
+    "check": "Measure real output headroom, long filters and route changes.",
+    "remaining": "Connect filter selection to the processor and UI."
   }
 ]

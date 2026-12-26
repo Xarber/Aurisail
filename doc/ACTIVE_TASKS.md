@@ -30,3 +30,4 @@
 - AS-03 after dc1541b — animated and still editions, marks and disc interactions checked in Chrome. Source gates passed with 41 TS tests. See reports/03-visuals.md. Continue browser WGSL, WebGL and frame timing.
 - AS-03 after 3257bdf — GPU backend validation in reports/03-visuals.md. Eight targeted unit tests and both Chrome renderer checks passed. Continue live editing and opt-in local analysis.
 - AS-03 after ff3b331 — Visual studio, local analysis and second-window preview integrated. Source checks and 26 Chrome cases passed. Cross-device preview depends on AS-06 pairing. Group the native wgpu surface with the native shell. Continue independent AS-04 DSP math and real-time transport.
+- AS-04 after 024edb6 — eight Rust tests and strict Clippy passed for filters and convolution. See reports/04-audio.md. Continue dynamics, spatial processing, pitch and realtime handoff.

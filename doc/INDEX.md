@@ -18,3 +18,4 @@ Original work is AGPL-3.0-only. Distribution and real-client verification are se
 - [Timed text and language layers](features/lyrics.md)
 - [Local artwork and edition storage](features/artwork.md)
 - [Visual program syntax and interfaces](features/shaders.md)
+- [Audio engine](features/audio.md) and [generated-signal tests](reports/04-audio.md)

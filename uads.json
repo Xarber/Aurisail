@@ -85,7 +85,7 @@
     },
     "dsp": {
       "required": true,
-      "state": "pending"
+      "state": "partial"
     },
     "statistics": {
       "required": true,
