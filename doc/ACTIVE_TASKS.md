@@ -4,8 +4,8 @@
 
 | ID | State | Implementation and evidence | Next runnable action or blocker |
 |---|---|---|---|
-| AS-00 | In Progress | Empty workspace inspected. No prior code, Git or queue. Public release and license inventory started. | Finish historical mapping, record boundaries and prototype risks. Full 1.3.0 source unavailable. |
-| AS-01 | Queued | New private repo, testing branch | Establish validated shell and isolated host. Installed Spotify 1.3.14 exceeds Spicetify 2.46.7’s published macOS ceiling 1.3.9. |
+| AS-00 | Verified | 35f6061, 8699df2 and [probe results](reports/00-foundations.md) | Public survey and bounded experiments complete. Private 1.3.0 delta unknown. |
+| AS-01 | In Progress | New private repo and typed protocol | Add compliance gates, host adapter and isolated shell. Spotify 1.3.14 exceeds Spicetify 2.46.7’s published macOS ceiling 1.3.9. |
 | AS-02 | Queued | No implementation yet | Test parser and renderer with original text. |
 | AS-03 | Queued | No implementation yet | Establish trusted asset and shader boundaries. |
 | AS-04 | Queued | Minimal Rust approved and installed | Prove generated-signal processing without recording. |

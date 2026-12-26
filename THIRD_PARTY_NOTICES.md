@@ -1,0 +1,11 @@
+# Third-party notices
+
+Aurisail is independent and unaffiliated with Spotify AB, Spicetify and Chroma. Trademarks identify compatibility and references only. Original source is under [AGPL-3.0-only](LICENSE).
+
+The [reference and license register](doc/DEPENDENCIES.md) identifies design research separately from shipped components. No Chroma code, brand, shader, Workshop item, stylesheet, cover, logo or customer data is included. Spotify and Spicetify must be independently acquired where authorized. No JamesDSP code, preset database, model weights, media catalog or commercial audio is distributed.
+
+Before shipping, regenerate third-party attributions from the locked dependency graph and include the corresponding license texts, any required notices and source access alongside the artifact.
+
+## JavaScript and typography
+
+The lockfile is authoritative for versions. Direct frontend dependencies include React and React DOM (MIT), Base UI (MIT), Zod (MIT), idb (ISC), Lucide React (ISC with retained Feather notices), AMLL core (AGPL-3.0-only), QRCode (MIT), SimpleWebAuthn (MIT), ws (MIT) and Tauri API (MIT or Apache-2.0). Manrope and Newsreader variable fonts via Fontsource are SIL OFL 1.1. Keep the upstream license files with the fonts. No trademarks or names confer endorsement.

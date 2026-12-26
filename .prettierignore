@@ -1,0 +1,9 @@
+dist/
+coverage/
+target/
+node_modules/
+package-lock.json
+*.md
+config/
+*.svg
+apps/companion/src-tauri/gen/
