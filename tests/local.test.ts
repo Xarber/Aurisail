@@ -83,7 +83,15 @@ it('selects, shuffles, restores, rates and tears down media without autoplay', a
     volume: 0.32,
     rate: 1.75,
   });
+  expect(p.holdSpeed(second)).toBeUndefined();
+  const finish = p.holdSpeed(first);
+  expect(media.playbackRate).toBe(2);
+  finish?.();
+  expect(media.playbackRate).toBe(1.75);
+  const later = p.holdSpeed(first);
   expect(await p.run({ action: 'next' }, first)).toBe(true);
+  later?.();
+  expect(media.playbackRate).toBe(1.75);
   expect(p.read().track?.id).toBe(second);
   await p.run({ action: 'shuffle' }, second);
   expect(p.read().shuffle).toBe(true);

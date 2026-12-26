@@ -176,24 +176,6 @@
   },
   {
     "ids": [
-      "PO-01",
-      "PO-02",
-      "PO-03",
-      "PO-04",
-      "PO-05",
-      "PO-09"
-    ],
-    "scope": "Local episode and show groups, dedicated transport, previews, local speed, skips and queue",
-    "paths": [
-      "packages/ui/browse.tsx",
-      "packages/ui/transport.tsx",
-      "packages/player-core/local.ts"
-    ],
-    "check": "Play multiple authorized episodes and verify browser codecs, durations, queue integrity and host restrictions.",
-    "remaining": "Host speed setter and richer per-episode details are outstanding."
-  },
-  {
-    "ids": [
       "MT-08",
       "MT-18"
     ],
@@ -361,5 +343,55 @@
       "tests/browser/lyrics.spec.ts"
     ],
     "check": "Check real authorized exports from multiple editors including unsupported nested timing and quota failures."
+  },
+  {
+    "ids": [
+      "PO-07"
+    ],
+    "scope": "Episode marker selection, bookmarks, import, export and conflict-aware persistence",
+    "paths": [
+      "packages/player-core/chapters.ts",
+      "packages/ui/chapters.tsx",
+      "tests/chapters.test.ts",
+      "tests/browser/episode.spec.ts"
+    ],
+    "check": "Test multi-window conflicts and real Podcasting 2.0 and WebVTT exports."
+  },
+  {
+    "ids": [
+      "PO-01",
+      "PO-02",
+      "PO-03",
+      "PO-04",
+      "PO-05",
+      "PO-09"
+    ],
+    "scope": "Show browser, episode summary, queue, speed, 15-second controls and episode details",
+    "paths": [
+      "packages/ui/browse.tsx",
+      "packages/ui/transport.tsx",
+      "packages/ui/chapters.tsx",
+      "packages/player-core/local.ts",
+      "tests/browser/episode.spec.ts"
+    ],
+    "check": "Check real controlled queue changes, codec support and host metadata.",
+    "remaining": "Spicetify has no confirmed public episode rate setter. Local playback has its own source rate."
+  },
+  {
+    "ids": [
+      "SG-12",
+      "SG-13",
+      "SG-14"
+    ],
+    "scope": "Sustained local media rate selection, native pitch preservation toggle and temporary hold-to-accelerate",
+    "paths": [
+      "packages/player-core/local.ts",
+      "packages/ui/transport.tsx",
+      "packages/ui/dialogs.tsx",
+      "tests/local.test.ts",
+      "tests/browser/episode.spec.ts"
+    ],
+    "check": "Measure actual pitch and tempo with authorized signals in each browser and native webview.",
+    "remaining": "Spotify upstream rate control remains outside the verified host API."
   }
 ]

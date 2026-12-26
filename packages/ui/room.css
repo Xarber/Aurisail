@@ -1,4 +1,48 @@
 /* SPDX-License-Identifier: AGPL-3.0-only */
+.aurisail .chapter-list {
+  display: grid;
+  border-block: 1px solid var(--border);
+}
+.aurisail .chapter-list > .row + .row {
+  border-top: 1px solid var(--border);
+}
+.aurisail .chapter-mark {
+  border-radius: 10px;
+  text-align: start;
+  min-height: 50px;
+  padding: 14px;
+  align-items: start;
+  gap: 16px;
+}
+.aurisail .chapter-mark[aria-current] {
+  background: var(--active);
+  font-weight: 700;
+}
+.aurisail .chapter-mark small {
+  color: var(--muted);
+  line-height: 1.75;
+  min-width: 5ch;
+}
+.aurisail .chapter-mark:disabled {
+  opacity: 1;
+  cursor: default;
+}
+@media (hover: hover) and (pointer: fine) {
+  .aurisail .chapter-mark:enabled:hover {
+    background: var(--hover);
+  }
+}
+.aurisail .episode-summary {
+  white-space: pre-line;
+  max-width: 76ch;
+  font-size: 1.1em;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+.aurisail .episode-page .block-title {
+  margin: 34px 0 16px;
+}
+
 .aurisail.app {
   position: relative;
   display: flex;

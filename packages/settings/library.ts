@@ -14,6 +14,7 @@ export const metadata = z.strictObject({
   artist: text.optional(),
   album: text.optional(),
   date: z.iso.date().optional(),
+  summary: z.string().trim().min(1).max(4000).optional(),
   releaseAt: z.iso.datetime().optional(),
 });
 export const librarySchema = z.strictObject({
@@ -68,7 +69,7 @@ export function filterTracks(
       case 'likes':
         return lib.likes.includes(t.id);
       case 'episode':
-        return t.kind === 'episode';
+        return t.kind === 'episode' && (!scope.value || scope.value === t.id);
       case 'track':
         return t.kind !== 'episode';
       default:

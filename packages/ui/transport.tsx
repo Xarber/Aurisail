@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-import { useEffect, useRef, useState, type PointerEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'react';
 import {
   Pause,
   Play,
@@ -26,6 +26,7 @@ import type { Gesture } from '../settings/index.ts';
 import type { Track } from '../protocol/index.ts';
 import { useRoom } from './context.tsx';
 import { IconButton, Button, Slider, Pick } from './primitives.tsx';
+import { ChapterControl } from './chapters.tsx';
 import { UnderCover } from '../lyrics-renderer/panel.tsx';
 import { TextPanel } from '../lyrics-renderer/panel.tsx';
 import { Cover, Like, More, TrackList, Empty } from './parts.tsx';
@@ -211,13 +212,40 @@ export function useGesture() {
   };
 }
 function Surface({ item }: { item: Track }) {
-  const { preferences, back } = useRoom();
+  const { preferences, back, local, frame } = useRoom();
   const gesture = useGesture();
   const [feedback, show] = useState('');
   const last = useRef({ at: 0, zone: '' });
+  const held = useRef<(() => void) | undefined>(undefined);
+  const wait = useRef(0);
+  const cancel = useCallback(() => {
+    clearTimeout(wait.current);
+    const restore = held.current;
+    held.current = undefined;
+    if (restore) {
+      restore();
+      show('');
+      last.current = { at: 0, zone: '' };
+    }
+    return Boolean(restore);
+  }, []);
+  const eligible = local && frame.playing && preferences.holdSpeed ? item.id : null;
+  useEffect(() => {
+    if (!eligible) return;
+    const blur = () => {
+      cancel();
+    };
+    window.addEventListener('blur', blur);
+    document.addEventListener('visibilitychange', blur);
+    return () => {
+      window.removeEventListener('blur', blur);
+      document.removeEventListener('visibilitychange', blur);
+      cancel();
+    };
+  }, [eligible, cancel]);
   const down = useRef<{ x: number; y: number; id: number } | undefined>(undefined);
   useEffect(() => {
-    if (!feedback) return;
+    if (!feedback || held.current) return;
     const timeout = window.setTimeout(() => show(''), 800);
     return () => clearTimeout(timeout);
   }, [feedback]);
@@ -225,6 +253,7 @@ function Surface({ item }: { item: Track }) {
     const origin = down.current;
     if (!origin || origin.id !== e.pointerId) return;
     down.current = undefined;
+    if (cancel()) return;
     const dx = e.clientX - origin.x,
       dy = e.clientY - origin.y;
     if (Math.abs(dy) > 72 && Math.abs(dy) > Math.abs(dx)) {
@@ -266,10 +295,26 @@ function Surface({ item }: { item: Track }) {
       }}
       onPointerDown={(e) => {
         if (!e.isPrimary || e.button !== 0) return;
+        cancel();
+        if (eligible && local)
+          wait.current = window.setTimeout(() => {
+            held.current = local.holdSpeed(eligible);
+            if (held.current) show(`${local.audio.playbackRate}×`);
+          }, 480);
         down.current = { x: e.clientX, y: e.clientY, id: e.pointerId };
         e.currentTarget.setPointerCapture(e.pointerId);
       }}
+      onPointerMove={(e) => {
+        const origin = down.current;
+        if (origin && !held.current && Math.hypot(e.clientX - origin.x, e.clientY - origin.y) > 14)
+          clearTimeout(wait.current);
+      }}
+      onLostPointerCapture={() => {
+        cancel();
+        down.current = undefined;
+      }}
       onPointerCancel={() => {
+        cancel();
         down.current = undefined;
       }}
       onPointerUp={end}
@@ -360,6 +405,7 @@ export function Transport() {
         )}
       </div>
       <div className="cluster secondary-controls">
+        {p.modules.podcasts && episode && <ChapterControl key={item.id} item={item} />}
         {p.modules.timer && <TimerButton />}
         {f.controls.includes('rate') && (
           <Pick
@@ -402,7 +448,7 @@ export function PlayerStage() {
       </div>
       <div className="stage-grid">
         <div className="record-column">
-          <Surface item={item} />
+          <Surface item={item} key={item.id} />
           {p.layout === 'split' && <UnderCover />}
           <Transport />
           {p.layout !== 'split' && <TextPanel compact />}

@@ -21,7 +21,7 @@ import {
   Keyboard,
 } from 'lucide-react';
 import { type Sheet, useRoom } from './context.tsx';
-import { Button, IconButton, Pick, Modal } from './primitives.tsx';
+import { Button, IconButton, Pick, Modal, Toggle } from './primitives.tsx';
 import { Cover, ImportAudio, Mark } from './parts.tsx';
 import { time } from '../player-core/player.ts';
 import type { Track } from '../protocol/index.ts';
@@ -49,6 +49,7 @@ export function Details({ item }: { item: Track }) {
             title: form.get('title'),
             artist: form.get('artist') || undefined,
             album: form.get('album') || undefined,
+            summary: form.get('summary') || undefined,
             date: form.get('date') || undefined,
             releaseAt: release ? new Date(String(release)).toISOString() : undefined,
           });
@@ -71,6 +72,12 @@ export function Details({ item }: { item: Track }) {
           Album or show
           <input name="album" defaultValue={item.album} maxLength={240} />
         </label>
+        {item.kind === 'episode' && (
+          <label className="stack">
+            Episode summary
+            <textarea name="summary" defaultValue={existing?.summary} rows={4} maxLength={4000} />
+          </label>
+        )}
         <label className="stack">
           Release date
           <input type="date" name="date" defaultValue={existing?.date} />
@@ -135,6 +142,11 @@ function ContextMenu({ item }: { item: Track }) {
         >
           {pinned ? 'Unpin from Home' : 'Pin to Home'}
         </Button>
+        {p.modules.podcasts && item.kind === 'episode' && (
+          <Button icon={BookOpen} onClick={() => go('library', { by: 'episode', value: item.id })}>
+            Episode details
+          </Button>
+        )}
         {artist && (
           <Button icon={UserRound} onClick={() => go('library', { by: 'artist', value: artist })}>
             View {artist}
@@ -351,6 +363,16 @@ function Output() {
               : device
             : 'System output'}
         </div>
+        {local && 'preservesPitch' in local.audio && (
+          <div className="spread">
+            <span>Pitch follows speed</span>
+            <Toggle
+              label="Pitch follows speed"
+              checked={local.status().linked}
+              change={(v) => local.linkPitch(v)}
+            />
+          </div>
+        )}
         {options?.selectAudioOutput && local && 'setSinkId' in local.audio ? (
           <div className="cluster">
             <Button icon={Speaker} primary onClick={choose}>

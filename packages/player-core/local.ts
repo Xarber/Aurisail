@@ -139,6 +139,19 @@ export class LocalPlayer implements Player {
   status() {
     return { error: this.error, importing: this.importing, linked: this.pitchLinked };
   }
+  holdSpeed(id: string) {
+    const current = this.read();
+    if (current.track?.id !== id || !current.playing || current.rate >= 3) return;
+    const generation = this.generation;
+    const fast = current.rate >= 2 ? 3 : 2;
+    this.audio.playbackRate = fast;
+    this.events.notify();
+    return () => {
+      if (this.generation !== generation || this.disposed || this.audio.playbackRate !== fast) return;
+      this.audio.playbackRate = this.originalRate;
+      this.events.notify();
+    };
+  }
   linkPitch(linked: boolean) {
     this.pitchLinked = linked;
     this.audio.preservesPitch = !linked;

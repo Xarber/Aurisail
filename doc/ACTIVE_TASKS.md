@@ -7,10 +7,10 @@
 | AS-00 | Verified | 35f6061, 8699df2 and [probe results](reports/00-foundations.md) | Public survey and bounded experiments complete. Private 1.3.0 delta unknown. |
 | AS-01 | In Progress | Quality gates bc2adc2, adapter ece4602, appearance 4a11b49, player c2217c7 and [room checks](reports/01-room.md) | Continue target verification when compatible. Spotify 1.3.14 exceeds Spicetify 2.46.7’s published macOS ceiling 1.3.9. |
 | AS-02 | In Progress | Timed core d56cf61, providers, renderer and [Chrome checks](reports/02-lyrics.md) | Live text grants, screen reader and supported hosts unavailable. Continue related AS-06 chapters and AS-03 shaders. |
-| AS-03 | Queued | No implementation yet | Establish trusted asset and shader boundaries. |
+| AS-03 | In Progress | Browser graphics probes complete | Validate user-supplied media before decode, control animation budgets, then integrate the GPU editor. |
 | AS-04 | Queued | Minimal Rust approved and installed | Prove generated-signal processing without recording. |
 | AS-05 | Queued | No model or weights supplied | Verify licensing and source-rate limitations first. |
-| AS-06 | Queued | No implementation yet | Define role-limited ephemeral synchronization. |
+| AS-06 | In Progress | Episode controls, chapters and local rate in [player](features/player.md) | Define role-limited ephemeral synchronization. |
 | AS-07 | Queued | No implementation yet | Validate package and data boundaries. |
 | AS-08 | Queued | No release requested | Reconcile queue before any application build. |
 
@@ -25,3 +25,4 @@
 - AS-01 after ef4f439 — 16 verified web assets, desktop and narrow-view onboarding passed after scoping a duplicate landing entry test. AS-02 now proceeds against the shared clock, independent of live client compatibility.
 - AS-02 after aef0494 — 25 TypeScript cases passed, including seven new checks with original multilingual text. Next add storage, source selection and real rendering.
 - AS-02 after d56cf61 — five browser interactions passed individually. Disabled AMLL pre-roll after detecting a 500 ms mismatch. Next run the complete room suite, then chapter markers alongside AS-06 transcript support.
+- AS-06 and AS-05 prerequisites after eaf41a1 — grouped local file rate and podcast chapters with timed text. Chapter parsing and local source cases passed. Corrected an ambiguous Transcript option vs button test. Two Chrome cases passed including a real temporary rate change on a silent WAV, chapter seeks and editing. Next continue AS-03.

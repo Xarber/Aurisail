@@ -21,6 +21,7 @@ import type { Track } from '../protocol/index.ts';
 import { filterTracks, type Scope, type Order } from '../settings/library.ts';
 import { toggle } from '../settings/index.ts';
 import { covers } from '../player-core/fixtures.ts';
+import { Episode } from './chapters.tsx';
 import { useRoom } from './context.tsx';
 import type { Styles } from './assets.tsx';
 import { Button, IconButton, Pick } from './primitives.tsx';
@@ -271,6 +272,8 @@ export function Browse() {
     ['show', 'Shows', Podcast],
   ] as const;
   const unfiltered = entity ? filterTracks(items, library, scope) : [];
+  if (p.modules.podcasts && scope.by === 'episode' && scope.value && unfiltered[0])
+    return <Episode item={unfiltered[0]} key={unfiltered[0].id} />;
   const title = isSearch ? t('Search') : t('Library');
   return (
     <div className="content browse">

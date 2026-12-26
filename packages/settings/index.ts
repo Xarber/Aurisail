@@ -83,6 +83,7 @@ export const settingsSchema = z.strictObject({
   language: z.enum(['en', 'it', 'de', 'es', 'fr', 'pt', 'nl', 'ja', 'ko', 'zh', 'ar']).default('en'),
   keyboard: z.boolean().default(true),
   gestures: gestures.prefault({}),
+  holdSpeed: z.boolean().default(true),
   layout: z.enum(['split', 'cinema', 'compact']).default('split'),
   reduced: z.boolean().default(false),
   scale: z.number().min(0.85).max(1.6).default(1),

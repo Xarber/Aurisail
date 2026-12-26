@@ -11,12 +11,13 @@ Only missing portions appear below. Explicit historical exclusions stay in the m
 - UI-12, UI-14, UI-15, UI-16, UI-17, UI-18, UI-19, UI-20, UI-21, UI-22, UI-23, UI-24 — Catalog-wide access, DJ and native Mix, provider popularity and host write actions require an authorized source. Producer and artist pictures depend on user assets.
 - UI-26, UI-28, UI-29, UI-30, UI-31, UI-33, UI-34, UI-35, UI-36, UI-41 — Queue selection is limited to controllable sources. Device switching for Spotify stays in the client. Improve shared-element transitions and touch expand/dismiss.
 - UI-37, UI-38, UI-39, UI-40, UI-42, UI-43, UI-44, UI-45, UI-46, UI-47, UI-48, UI-49, UI-53, UI-54 — Translation coverage outside navigation and playback is incomplete. Collapse on scroll is desktop-only. New-option badges and finer per-page controls remain.
-- PO-01, PO-02, PO-03, PO-04, PO-05, PO-09 — Host speed setter and richer per-episode details are outstanding.
 - MT-08, MT-18 — Wire module switches to each new capability as it lands.
 - MT-22 — Connect to a validated release feed, offline shell and install lifecycle.
 - MT-21 — Native captures need a native candidate. In-app screenshot rendering and export still need developer controls.
 - LY-17 — A standalone live Genius integration needs authorized access and terms review.
 - LY-30 — Look-ahead for cover assets.
+- PO-01, PO-02, PO-03, PO-04, PO-05, PO-09 — Spicetify has no confirmed public episode rate setter. Local playback has its own source rate.
+- SG-12, SG-13, SG-14 — Spotify upstream rate control remains outside the verified host API.
 - UI-13 · D — Larger Home top picks and DJ player styling
 - UI-25 · D — Save and native download progress affordances
 - UI-27 · DP — Unified background, shader and cover chooser
@@ -121,9 +122,6 @@ Only missing portions appear below. Explicit historical exclusions stay in the m
 - SG-09 · D — Thermal and memory pressure handling
 - SG-10 · D — Latency alignment between dry path, stems and UI
 - SG-11 · D — ONNX Runtime session
-- SG-12 · D — Sustained tempo change with stable key
-- SG-13 · D — Pitch coupled to source speed
-- SG-14 · D — Temporary faster play while holding artwork
 - SG-15 · D — AutoMix with native transition fallback
 - OS-01 · M — macOS menu bar transport
 - OS-02 · W — Windows tray and taskbar controls
@@ -144,7 +142,6 @@ Only missing portions appear below. Explicit historical exclusions stay in the m
 - OS-17 · DP — Prevent sleep while reading lyrics
 - OS-18 · DP — Second monitor full-screen output
 - OS-19 · D — Preserve Connect discovery and handoff
-- PO-07 · DP — Chapter navigation
 - RP-01 · DP — Laptop player
 - RP-02 · DP — TV and full-screen layouts
 - RP-03 · DP — Mobile layouts and installable PWA

@@ -323,6 +323,11 @@ export function Settings() {
           checked={p.keyboard}
           change={(keyboard) => edit({ keyboard })}
         />
+        <Switch
+          label="Hold cover to speed up local files"
+          checked={p.holdSpeed}
+          change={(holdSpeed) => edit({ holdSpeed })}
+        />
         <Field label="Keys" hint="Long press the Home tab to open Settings.">
           <Button icon={Keyboard} onClick={() => open({ type: 'shortcuts' })}>
             View shortcuts
