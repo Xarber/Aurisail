@@ -13,7 +13,7 @@ const label = z
   .trim()
   .min(1)
   .max(240)
-  .regex(/^[^\x00-\x1F\x7F]+$/u);
+  .regex(/^[^\p{Cc}]+$/u);
 const itemId = z.string().regex(/^[a-zA-Z0-9._:-]{1,112}$/);
 export const trackSchema = z.strictObject({
   id: itemId,

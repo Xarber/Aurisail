@@ -1,0 +1,5 @@
+# Service checks
+
+No hosted instance or active alert subscription. For an authorized private service, the operator owns availability. Check process liveness, readiness, the expected revision and a real disposable viewer handshake before directing traffic to a stage. Collect aggregate latency, status class, socket count and memory only. Do not log track labels, raw IP addresses, query strings, bearer data, request bodies or device names.
+
+Investigate after three consecutive failed probes, over 1% failed requests during five minutes, less than 10% disk free, certificate expiry in 14 days or a missed backup. A dead process is distinct from an unhealthy backing store. Escalate according to [the playbook](INCIDENTS.md). X-Center is the intended host only if later authorized. Stage isolated services and private configuration behind the existing proxy with the previous version recoverable. Verify TLS, WebSocket upgrade, origin rejection and access revocation before switching. Revert that route only on failed smoke tests.

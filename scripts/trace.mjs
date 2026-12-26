@@ -43,20 +43,20 @@ for (const row of JSON.parse(read('config/feature-evidence.json'))) {
     assert(inventory.has(id) && inventory.get(id).origin !== 'Boundary' && !found.has(id), id);
     found.set(id, row);
   }
-  const link = paths.map((p) => '[' + p + '](../' + p + ')').join(', ');
-  const info = ids.join(', ') + ' — ' + scope + ' (' + link + '). ';
+  const link = paths.map((p) => `[${p}](../${p})`).join(', ');
+  const info = `${ids.join(', ')} — ${scope} (${link}). `;
   if (verifiedBy) {
     assert(
       verifiedBy.startsWith('doc/reports/') && !verifiedBy.includes('..') && existsSync(verifiedBy),
     );
-    verified.push('- ' + info + '[Evidence](../' + verifiedBy + ')');
-  } else checked.push('- [ ] ' + info + check);
-  if (remaining) pending.push('- ' + ids.join(', ') + ' — ' + remaining);
+    verified.push(`- ${info}[Evidence](../${verifiedBy})`);
+  } else checked.push(`- [ ] ${info}${check}`);
+  if (remaining) pending.push(`- ${ids.join(', ')} — ${remaining}`);
 }
 let n = 0;
 for (const [id, f] of inventory)
   if (!found.has(id) && f.origin !== 'Boundary') {
-    pending.push('- ' + id + ' · ' + f.platform + ' — ' + f.title);
+    pending.push(`- ${id} · ${f.platform} — ${f.title}`);
     n++;
   }
 const intro =
@@ -65,8 +65,8 @@ const intro =
     '\x60node scripts/trace.mjs\x60',
   );
 const generate = (path, body) => {
-  const out = body.trimEnd() + '\n';
-  if (process.argv.includes('--check')) assert(read(path) === out, path + ' is stale');
+  const out = `${body.trimEnd()}\n`;
+  if (process.argv.includes('--check')) assert(read(path) === out, `${path} is stale`);
   else writeFileSync(path, out);
 };
 generate(

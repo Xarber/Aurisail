@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "coverage": {
+    "changedLines": 80,
+    "changedBranches": 70
+  },
+  "web": {
+    "lcpMs": 2500,
+    "inpMs": 200,
+    "cls": 0.1,
+    "initialGzipJsBytes": 480000
+  },
+  "visuals": {
+    "defaultFps": 30,
+    "maxFps": 60,
+    "maxPixels": 2073600
+  },
+  "native": {
+    "startupMs": 2500,
+    "callbackP99Fraction": 0.7,
+    "underrunsPerMinute": 0
+  },
+  "server": {
+    "loopbackP95Ms": 120,
+    "errorRatePercent": 1
+  }
+}

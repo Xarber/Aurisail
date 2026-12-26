@@ -1,0 +1,530 @@
+{
+  "uadsVersion": "UADS-0-52",
+  "manifestVersion": 1,
+  "project": {
+    "name": "Aurisail",
+    "repository": "Xarber/Aurisail",
+    "profiles": [
+      "desktop-app",
+      "web-app",
+      "web-service",
+      "cli-tool",
+      "library"
+    ],
+    "framework": [
+      "React",
+      "TypeScript",
+      "Tauri 2",
+      "Rust",
+      "Node.js",
+      "Spicetify"
+    ],
+    "platforms": [
+      "macos-arm64",
+      "macos-x64",
+      "windows-x64",
+      "windows-arm64",
+      "linux-x64",
+      "linux-arm64",
+      "web"
+    ],
+    "hosting": "Local LAN by default. X-Center only for authorized self-hosting."
+  },
+  "features": {
+    "pwa": {
+      "required": true,
+      "state": "pending"
+    },
+    "landingPage": {
+      "required": true,
+      "state": "pending"
+    },
+    "onboarding": {
+      "required": true,
+      "state": "pending"
+    },
+    "developerOptions": {
+      "required": true,
+      "state": "pending"
+    },
+    "ideas": {
+      "required": true,
+      "state": "pending"
+    },
+    "screenshotRendering": {
+      "required": true,
+      "state": "pending"
+    },
+    "sampleData": {
+      "required": true,
+      "state": "pending"
+    },
+    "animations": {
+      "required": true,
+      "state": "pending"
+    },
+    "plugins": {
+      "required": true,
+      "state": "pending"
+    },
+    "peerToPeer": {
+      "required": true,
+      "state": "pending"
+    },
+    "lyrics": {
+      "required": true,
+      "state": "pending"
+    },
+    "shaders": {
+      "required": true,
+      "state": "pending"
+    },
+    "artwork": {
+      "required": true,
+      "state": "pending"
+    },
+    "dsp": {
+      "required": true,
+      "state": "pending"
+    },
+    "statistics": {
+      "required": true,
+      "state": "pending"
+    },
+    "optionalPasskeys": {
+      "required": true,
+      "state": "pending"
+    },
+    "remotePlayer": {
+      "required": true,
+      "state": "pending"
+    },
+    "updates": {
+      "required": true,
+      "state": "pending"
+    }
+  },
+  "distribution": {
+    "visibility": "private",
+    "branches": [
+      "testing",
+      "beta",
+      "main"
+    ],
+    "publicChannels": [],
+    "formats": [
+      "macOS app",
+      "Windows executable",
+      "Linux executable",
+      "Spicetify extension",
+      "PWA"
+    ]
+  },
+  "quality": {
+    "budgets": "config/performance-budgets.json",
+    "registry": "config/uads-requirements.json",
+    "release": "config/release-metadata.json",
+    "commands": [
+      "quality",
+      "coverage",
+      "probe",
+      "check:trace",
+      "check:uads"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "UADS-ARCH-001",
+      "applicability": "required",
+      "status": "pending",
+      "evidence": [
+        "doc/ARCHITECTURE.md"
+      ]
+    },
+    {
+      "id": "UADS-ARCH-002",
+      "applicability": "required",
+      "status": "pending",
+      "evidence": [
+        "doc/SECURITY.md"
+      ]
+    },
+    {
+      "id": "UADS-ARCH-003",
+      "applicability": "required",
+      "status": "pending",
+      "evidence": [
+        "AGENTS.md"
+      ]
+    },
+    {
+      "id": "UADS-GIT-001",
+      "applicability": "required",
+      "status": "pending",
+      "evidence": [
+        "doc/ACTIVE_TASKS.md"
+      ]
+    },
+    {
+      "id": "UADS-GIT-002",
+      "applicability": "required",
+      "status": "pending",
+      "evidence": [
+        "THIRD_PARTY_NOTICES.md"
+      ]
+    },
+    {
+      "id": "UADS-CI-001",
+      "applicability": "required",
+      "status": "pending",
+      "evidence": [
+        ".github/workflows/uads-quality.yml"
+      ]
+    },
+    {
+      "id": "UADS-CI-002",
+      "applicability": "not-applicable",
+      "status": "not-applicable",
+      "reason": "The PWA is the phone target. There are no native mobile binaries.",
+      "evidence": [
+        "doc/RELEASES.md"
+      ]
+    },
+    {
+      "id": "UADS-CI-003",
+      "applicability": "required",
+      "status": "pending",
+      "evidence": [
+        "doc/RELEASES.md"
+      ]
+    },
+    {
+      "id": "UADS-PLAT-001",
+      "applicability": "required",
+      "status": "pending",
+      "evidence": [
+        "doc/TESTING.md"
+      ]
+    },
+    {
+      "id": "UADS-PLAT-002",
+      "applicability": "required",
+      "status": "pending",
+      "evidence": [
+        "doc/TESTING.md"
+      ]
+    },
+    {
+      "id": "UADS-PLAT-003",
+      "applicability": "required",
+      "status": "pending",
+      "evidence": [
+        "doc/TESTING.md"
+      ]
+    },
+    {
+      "id": "UADS-PLAT-004",
+      "applicability": "required",
+      "status": "pending",
+      "evidence": [
+        "doc/TESTING.md"
+      ]
+    },
+    {
+      "id": "UADS-PLAT-005",
+      "applicability": "required",
+      "status": "pending",
+      "evidence": [
+        "doc/SECURITY.md"
+      ]
+    },
+    {
+      "id": "UADS-UI-001",
+      "applicability": "required",
+      "status": "pending",
+      "evidence": [
+        "doc/TESTING.md"
+      ]
+    },
+    {
+      "id": "UADS-UI-002",
+      "applicability": "required",
+      "status": "pending",
+      "evidence": [
+        "doc/TESTING.md"
+      ]
+    },
+    {
+      "id": "UADS-UI-003",
+      "applicability": "required",
+      "status": "pending",
+      "evidence": [
+        "doc/BRANDING.md"
+      ]
+    },
+    {
+      "id": "UADS-UI-004",
+      "applicability": "required",
+      "status": "pending",
+      "evidence": [
+        "doc/TESTING.md"
+      ]
+    },
+    {
+      "id": "UADS-UI-005",
+      "applicability": "required",
+      "status": "pending",
+      "evidence": [
+        "doc/RELEASES.md"
+      ]
+    },
+    {
+      "id": "UADS-UI-006",
+      "applicability": "required",
+      "status": "pending",
+      "evidence": [
+        "doc/TESTING.md"
+      ]
+    },
+    {
+      "id": "UADS-DEV-001",
+      "applicability": "required",
+      "status": "pending",
+      "evidence": [
+        "doc/TESTING.md"
+      ]
+    },
+    {
+      "id": "UADS-DEV-002",
+      "applicability": "required",
+      "status": "pending",
+      "evidence": [
+        "doc/IDEAS.json"
+      ]
+    },
+    {
+      "id": "UADS-DEV-003",
+      "applicability": "required",
+      "status": "pending",
+      "evidence": [
+        "doc/TESTING.md"
+      ]
+    },
+    {
+      "id": "UADS-DOC-001",
+      "applicability": "required",
+      "status": "pending",
+      "evidence": [
+        "doc/INDEX.md"
+      ]
+    },
+    {
+      "id": "UADS-DOC-002",
+      "applicability": "required",
+      "status": "pending",
+      "evidence": [
+        "doc/ACTIVE_TASKS.md"
+      ]
+    },
+    {
+      "id": "UADS-SEC-001",
+      "applicability": "required",
+      "status": "pending",
+      "evidence": [
+        "doc/SECURITY.md"
+      ]
+    },
+    {
+      "id": "UADS-SEC-002",
+      "applicability": "conditional",
+      "status": "pending",
+      "reason": "Account service",
+      "evidence": [
+        "doc/SECURITY.md"
+      ]
+    },
+    {
+      "id": "UADS-SEC-003",
+      "applicability": "required",
+      "status": "pending",
+      "evidence": [
+        "doc/SECURITY.md"
+      ]
+    },
+    {
+      "id": "UADS-SEC-004",
+      "applicability": "required",
+      "status": "pending",
+      "evidence": [
+        "doc/DEPENDENCIES.md"
+      ]
+    },
+    {
+      "id": "UADS-SEC-005",
+      "applicability": "required",
+      "status": "pending",
+      "evidence": [
+        "doc/SECURITY.md"
+      ]
+    },
+    {
+      "id": "UADS-SEC-006",
+      "applicability": "required",
+      "status": "pending",
+      "evidence": [
+        "doc/LIMITATIONS.md"
+      ]
+    },
+    {
+      "id": "UADS-QA-001",
+      "applicability": "required",
+      "status": "pending",
+      "evidence": [
+        "doc/TESTING.md"
+      ]
+    },
+    {
+      "id": "UADS-QA-002",
+      "applicability": "required",
+      "status": "pending",
+      "evidence": [
+        "doc/TESTING.md"
+      ]
+    },
+    {
+      "id": "UADS-QA-003",
+      "applicability": "required",
+      "status": "pending",
+      "evidence": [
+        "config/performance-budgets.json"
+      ]
+    },
+    {
+      "id": "UADS-QA-004",
+      "applicability": "required",
+      "status": "pending",
+      "evidence": [
+        "config/performance-budgets.json"
+      ]
+    },
+    {
+      "id": "UADS-QA-005",
+      "applicability": "required",
+      "status": "pending",
+      "evidence": [
+        "doc/UADS_REQUIREMENTS.md"
+      ]
+    },
+    {
+      "id": "UADS-QA-006",
+      "applicability": "required",
+      "status": "pending",
+      "evidence": [
+        "doc/ACTIVE_TASKS.md"
+      ]
+    },
+    {
+      "id": "UADS-REL-001",
+      "applicability": "required",
+      "status": "pending",
+      "evidence": [
+        "config/release-metadata.json"
+      ]
+    },
+    {
+      "id": "UADS-REL-002",
+      "applicability": "required",
+      "status": "pending",
+      "evidence": [
+        "doc/RELEASES.md"
+      ]
+    },
+    {
+      "id": "UADS-REL-003",
+      "applicability": "required",
+      "status": "pending",
+      "evidence": [
+        "doc/RELEASES.md"
+      ]
+    },
+    {
+      "id": "UADS-DIST-001",
+      "applicability": "conditional",
+      "status": "pending",
+      "reason": "Authorized publication",
+      "evidence": [
+        "doc/RELEASES.md"
+      ]
+    },
+    {
+      "id": "UADS-DIST-002",
+      "applicability": "not-applicable",
+      "status": "not-applicable",
+      "reason": "The PWA is the phone target. There are no native mobile binaries.",
+      "evidence": [
+        "doc/RELEASES.md"
+      ]
+    },
+    {
+      "id": "UADS-OPS-001",
+      "applicability": "conditional",
+      "status": "pending",
+      "reason": "Self-hosted service",
+      "evidence": [
+        "doc/operations/MONITORING.md"
+      ]
+    },
+    {
+      "id": "UADS-OPS-002",
+      "applicability": "conditional",
+      "status": "pending",
+      "reason": "Self-hosted service",
+      "evidence": [
+        "doc/operations/MONITORING.md"
+      ]
+    },
+    {
+      "id": "UADS-OPS-003",
+      "applicability": "conditional",
+      "status": "pending",
+      "reason": "Self-hosted service",
+      "evidence": [
+        "doc/operations/INCIDENTS.md"
+      ]
+    },
+    {
+      "id": "UADS-OPS-004",
+      "applicability": "conditional",
+      "status": "pending",
+      "reason": "Self-hosted service",
+      "evidence": [
+        "doc/operations/DISASTER_RECOVERY.md"
+      ]
+    },
+    {
+      "id": "UADS-DATA-001",
+      "applicability": "required",
+      "status": "pending",
+      "evidence": [
+        "doc/TESTING.md"
+      ]
+    },
+    {
+      "id": "UADS-DATA-002",
+      "applicability": "required",
+      "status": "pending",
+      "evidence": [
+        "doc/SECURITY.md"
+      ]
+    },
+    {
+      "id": "UADS-DATA-003",
+      "applicability": "required",
+      "status": "pending",
+      "evidence": [
+        "doc/TESTING.md"
+      ]
+    }
+  ],
+  "exceptions": []
+}

@@ -1,0 +1,1033 @@
+{
+  "version": 1,
+  "requirements": [
+    {
+      "id": "UADS-ARCH-001",
+      "title": "Ownership boundaries and regressions",
+      "sections": [
+        2,
+        3
+      ],
+      "description": "Ownership boundaries and regressions. Inspect module contracts and run regression tests.",
+      "condition": "All applicable builds",
+      "priority": "required",
+      "verification": "Inspect module contracts and run regression tests",
+      "evidence": [
+        "doc/ARCHITECTURE.md"
+      ],
+      "gate": "PR",
+      "checks": [
+        "quality"
+      ],
+      "exceptionPolicy": "Written scoped authorization",
+      "dependencies": []
+    },
+    {
+      "id": "UADS-ARCH-002",
+      "title": "Isolated extension boundary and storage",
+      "sections": [
+        13,
+        14
+      ],
+      "description": "Isolated extension boundary and storage. Exercise permission denial and package validation.",
+      "condition": "All applicable builds",
+      "priority": "required",
+      "verification": "Exercise permission denial and package validation",
+      "evidence": [
+        "doc/SECURITY.md"
+      ],
+      "gate": "Security",
+      "checks": [
+        "check:uads"
+      ],
+      "exceptionPolicy": "Written scoped authorization",
+      "dependencies": []
+    },
+    {
+      "id": "UADS-ARCH-003",
+      "title": "Approval and project-specific precedence",
+      "sections": [
+        30
+      ],
+      "description": "Approval and project-specific precedence. Compare requested scope, ledger and authorization.",
+      "condition": "All applicable builds",
+      "priority": "required",
+      "verification": "Compare requested scope, ledger and authorization",
+      "evidence": [
+        "AGENTS.md"
+      ],
+      "gate": "Review",
+      "checks": [
+        "check:uads"
+      ],
+      "exceptionPolicy": "Written scoped authorization",
+      "dependencies": []
+    },
+    {
+      "id": "UADS-GIT-001",
+      "title": "Private branches, linear promotion and signing",
+      "sections": [
+        6,
+        7,
+        34,
+        36
+      ],
+      "description": "Private branches, linear promotion and signing. Inspect branch heads, Conventional Commits and signing result.",
+      "condition": "All applicable builds",
+      "priority": "required",
+      "verification": "Inspect branch heads, Conventional Commits and signing result",
+      "evidence": [
+        "doc/ACTIVE_TASKS.md"
+      ],
+      "gate": "Review",
+      "checks": [
+        "check:uads"
+      ],
+      "exceptionPolicy": "Written scoped authorization",
+      "dependencies": []
+    },
+    {
+      "id": "UADS-GIT-002",
+      "title": "AGPL terms and third-party rights",
+      "sections": [
+        1
+      ],
+      "description": "AGPL terms and third-party rights. Inspect locked licenses, source offer and distributed notices.",
+      "condition": "All applicable builds",
+      "priority": "required",
+      "verification": "Inspect locked licenses, source offer and distributed notices",
+      "evidence": [
+        "THIRD_PARTY_NOTICES.md"
+      ],
+      "gate": "Release",
+      "checks": [
+        "check:uads"
+      ],
+      "exceptionPolicy": "Written scoped authorization",
+      "dependencies": []
+    },
+    {
+      "id": "UADS-CI-001",
+      "title": "Static checks without automatic testing builds",
+      "sections": [
+        8,
+        49
+      ],
+      "description": "Static checks without automatic testing builds. Validate workflow triggers and execute referenced checks.",
+      "condition": "All applicable builds",
+      "priority": "required",
+      "verification": "Validate workflow triggers and execute referenced checks",
+      "evidence": [
+        ".github/workflows/uads-quality.yml"
+      ],
+      "gate": "PR",
+      "checks": [
+        "quality"
+      ],
+      "exceptionPolicy": "Written scoped authorization",
+      "dependencies": [
+        "UADS-QA-001"
+      ]
+    },
+    {
+      "id": "UADS-CI-002",
+      "title": "Mobile build matrix",
+      "sections": [
+        9
+      ],
+      "description": "Mobile build matrix. Reassess if native mobile targets enter scope.",
+      "condition": "Native mobile targets",
+      "priority": "required",
+      "verification": "Reassess if native mobile targets enter scope",
+      "evidence": [
+        "doc/RELEASES.md"
+      ],
+      "gate": "Release",
+      "checks": [
+        "check:uads"
+      ],
+      "exceptionPolicy": "Written scoped authorization",
+      "dependencies": []
+    },
+    {
+      "id": "UADS-CI-003",
+      "title": "Build gate and artifact identity",
+      "sections": [
+        8,
+        51
+      ],
+      "description": "Build gate and artifact identity. Reconcile ledger before starting jobs and verify SHA.",
+      "condition": "All applicable builds",
+      "priority": "required",
+      "verification": "Reconcile ledger before starting jobs and verify SHA",
+      "evidence": [
+        "doc/RELEASES.md"
+      ],
+      "gate": "Release",
+      "checks": [
+        "check:uads"
+      ],
+      "exceptionPolicy": "Written scoped authorization",
+      "dependencies": []
+    },
+    {
+      "id": "UADS-PLAT-001",
+      "title": "Desktop portability and browser companion",
+      "sections": [
+        10,
+        36
+      ],
+      "description": "Desktop portability and browser companion. Run platform smoke checks on the target architecture.",
+      "condition": "All applicable builds",
+      "priority": "required",
+      "verification": "Run platform smoke checks on the target architecture",
+      "evidence": [
+        "doc/TESTING.md"
+      ],
+      "gate": "Runtime",
+      "checks": [
+        "check:uads"
+      ],
+      "exceptionPolicy": "Written scoped authorization",
+      "dependencies": []
+    },
+    {
+      "id": "UADS-PLAT-002",
+      "title": "Platform integrations and fallback",
+      "sections": [
+        11
+      ],
+      "description": "Platform integrations and fallback. Exercise tray, controls, permission denial and disconnect.",
+      "condition": "All applicable builds",
+      "priority": "required",
+      "verification": "Exercise tray, controls, permission denial and disconnect",
+      "evidence": [
+        "doc/TESTING.md"
+      ],
+      "gate": "Runtime",
+      "checks": [
+        "check:uads"
+      ],
+      "exceptionPolicy": "Written scoped authorization",
+      "dependencies": []
+    },
+    {
+      "id": "UADS-PLAT-003",
+      "title": "Installable PWA and offline shell",
+      "sections": [
+        32
+      ],
+      "description": "Installable PWA and offline shell. Exercise install metadata, cold offline navigation and cache upgrade.",
+      "condition": "All applicable builds",
+      "priority": "required",
+      "verification": "Exercise install metadata, cold offline navigation and cache upgrade",
+      "evidence": [
+        "doc/TESTING.md"
+      ],
+      "gate": "Browser",
+      "checks": [
+        "check:uads"
+      ],
+      "exceptionPolicy": "Written scoped authorization",
+      "dependencies": []
+    },
+    {
+      "id": "UADS-PLAT-004",
+      "title": "Root landing and return behavior",
+      "sections": [
+        36,
+        39
+      ],
+      "description": "Root landing and return behavior. Test first entry, reload, direct routes and return.",
+      "condition": "All applicable builds",
+      "priority": "required",
+      "verification": "Test first entry, reload, direct routes and return",
+      "evidence": [
+        "doc/TESTING.md"
+      ],
+      "gate": "Browser",
+      "checks": [
+        "check:uads"
+      ],
+      "exceptionPolicy": "Written scoped authorization",
+      "dependencies": []
+    },
+    {
+      "id": "UADS-PLAT-005",
+      "title": "Deployment defaults and developer overrides",
+      "sections": [
+        38
+      ],
+      "description": "Deployment defaults and developer overrides. Test origin scoping and invalid configuration.",
+      "condition": "All applicable builds",
+      "priority": "required",
+      "verification": "Test origin scoping and invalid configuration",
+      "evidence": [
+        "doc/SECURITY.md"
+      ],
+      "gate": "Security",
+      "checks": [
+        "check:uads"
+      ],
+      "exceptionPolicy": "Written scoped authorization",
+      "dependencies": []
+    },
+    {
+      "id": "UADS-UI-001",
+      "title": "Keyboard, focus, contrast and readable layout",
+      "sections": [
+        17,
+        18,
+        36,
+        42
+      ],
+      "description": "Keyboard, focus, contrast and readable layout. Run axe, keyboard checks and manual screen reader review.",
+      "condition": "All applicable builds",
+      "priority": "required",
+      "verification": "Run axe, keyboard checks and manual screen reader review",
+      "evidence": [
+        "doc/TESTING.md"
+      ],
+      "gate": "Browser",
+      "checks": [
+        "check:uads"
+      ],
+      "exceptionPolicy": "Written scoped authorization",
+      "dependencies": []
+    },
+    {
+      "id": "UADS-UI-002",
+      "title": "Motion, interruption and reduced motion",
+      "sections": [
+        18,
+        36
+      ],
+      "description": "Motion, interruption and reduced motion. Exercise media preference, resize and pointer changes.",
+      "condition": "All applicable builds",
+      "priority": "required",
+      "verification": "Exercise media preference, resize and pointer changes",
+      "evidence": [
+        "doc/TESTING.md"
+      ],
+      "gate": "Browser",
+      "checks": [
+        "check:uads"
+      ],
+      "exceptionPolicy": "Written scoped authorization",
+      "dependencies": []
+    },
+    {
+      "id": "UADS-UI-003",
+      "title": "Independent identity and editable icons",
+      "sections": [
+        33
+      ],
+      "description": "Independent identity and editable icons. Check SVG, platform exports and brand licenses.",
+      "condition": "All applicable builds",
+      "priority": "required",
+      "verification": "Check SVG, platform exports and brand licenses",
+      "evidence": [
+        "doc/BRANDING.md"
+      ],
+      "gate": "PR",
+      "checks": [
+        "quality"
+      ],
+      "exceptionPolicy": "Written scoped authorization",
+      "dependencies": []
+    },
+    {
+      "id": "UADS-UI-004",
+      "title": "Onboarding and replay",
+      "sections": [
+        37
+      ],
+      "description": "Onboarding and replay. Verify skip, back, return, small screens and acknowledgment.",
+      "condition": "All applicable builds",
+      "priority": "required",
+      "verification": "Verify skip, back, return, small screens and acknowledgment",
+      "evidence": [
+        "doc/TESTING.md"
+      ],
+      "gate": "Browser",
+      "checks": [
+        "check:uads"
+      ],
+      "exceptionPolicy": "Written scoped authorization",
+      "dependencies": []
+    },
+    {
+      "id": "UADS-UI-005",
+      "title": "Authentic screenshots and device provenance",
+      "sections": [
+        37,
+        40
+      ],
+      "description": "Authentic screenshots and device provenance. Check manifest, dimensions, commit and refreshed features.",
+      "condition": "All applicable builds",
+      "priority": "required",
+      "verification": "Check manifest, dimensions, commit and refreshed features",
+      "evidence": [
+        "doc/RELEASES.md"
+      ],
+      "gate": "Release",
+      "checks": [
+        "check:uads"
+      ],
+      "exceptionPolicy": "Written scoped authorization",
+      "dependencies": [
+        "UADS-DEV-003"
+      ]
+    },
+    {
+      "id": "UADS-UI-006",
+      "title": "Concise controls and safety disclosure",
+      "sections": [
+        17
+      ],
+      "description": "Concise controls and safety disclosure. Inspect primary tasks, icon labels and visible consent.",
+      "condition": "All applicable builds",
+      "priority": "required",
+      "verification": "Inspect primary tasks, icon labels and visible consent",
+      "evidence": [
+        "doc/TESTING.md"
+      ],
+      "gate": "Review",
+      "checks": [
+        "check:uads"
+      ],
+      "exceptionPolicy": "Written scoped authorization",
+      "dependencies": []
+    },
+    {
+      "id": "UADS-DEV-001",
+      "title": "Developer Options activation and expiry",
+      "sections": [
+        15
+      ],
+      "description": "Developer Options activation and expiry. Triple tap then test inactivity and tab exit.",
+      "condition": "All applicable builds",
+      "priority": "required",
+      "verification": "Triple tap then test inactivity and tab exit",
+      "evidence": [
+        "doc/TESTING.md"
+      ],
+      "gate": "Browser",
+      "checks": [
+        "check:uads"
+      ],
+      "exceptionPolicy": "Written scoped authorization",
+      "dependencies": []
+    },
+    {
+      "id": "UADS-DEV-002",
+      "title": "Offline developer ideas and import conflicts",
+      "sections": [
+        35
+      ],
+      "description": "Offline developer ideas and import conflicts. Round-trip records and deny silent replacement.",
+      "condition": "All applicable builds",
+      "priority": "required",
+      "verification": "Round-trip records and deny silent replacement",
+      "evidence": [
+        "doc/IDEAS.json"
+      ],
+      "gate": "PR",
+      "checks": [
+        "quality"
+      ],
+      "exceptionPolicy": "Written scoped authorization",
+      "dependencies": [
+        "UADS-DEV-001"
+      ]
+    },
+    {
+      "id": "UADS-DEV-003",
+      "title": "Isolated sample mode and capture",
+      "sections": [
+        37
+      ],
+      "description": "Isolated sample mode and capture. Confirm fixture reset and no side effects.",
+      "condition": "All applicable builds",
+      "priority": "required",
+      "verification": "Confirm fixture reset and no side effects",
+      "evidence": [
+        "doc/TESTING.md"
+      ],
+      "gate": "Runtime",
+      "checks": [
+        "check:uads"
+      ],
+      "exceptionPolicy": "Written scoped authorization",
+      "dependencies": [
+        "UADS-DEV-001"
+      ]
+    },
+    {
+      "id": "UADS-DOC-001",
+      "title": "Navigable project context",
+      "sections": [
+        4
+      ],
+      "description": "Navigable project context. Check Markdown references and review paths.",
+      "condition": "All applicable builds",
+      "priority": "required",
+      "verification": "Check Markdown references and review paths",
+      "evidence": [
+        "doc/INDEX.md"
+      ],
+      "gate": "PR",
+      "checks": [
+        "quality"
+      ],
+      "exceptionPolicy": "Written scoped authorization",
+      "dependencies": []
+    },
+    {
+      "id": "UADS-DOC-002",
+      "title": "Ordered queue and recoverable checkpoints",
+      "sections": [
+        0,
+        52
+      ],
+      "description": "Ordered queue and recoverable checkpoints. Reconcile matrix, evidence and pending work.",
+      "condition": "All applicable builds",
+      "priority": "required",
+      "verification": "Reconcile matrix, evidence and pending work",
+      "evidence": [
+        "doc/ACTIVE_TASKS.md"
+      ],
+      "gate": "Review",
+      "checks": [
+        "check:uads"
+      ],
+      "exceptionPolicy": "Written scoped authorization",
+      "dependencies": []
+    },
+    {
+      "id": "UADS-SEC-001",
+      "title": "Authorization and untrusted data",
+      "sections": [
+        21,
+        43
+      ],
+      "description": "Authorization and untrusted data. Exercise role, replay, validation and revocation.",
+      "condition": "All applicable builds",
+      "priority": "critical",
+      "verification": "Exercise role, replay, validation and revocation",
+      "evidence": [
+        "doc/SECURITY.md"
+      ],
+      "gate": "Security",
+      "checks": [
+        "check:uads"
+      ],
+      "exceptionPolicy": "No security bypass",
+      "dependencies": []
+    },
+    {
+      "id": "UADS-SEC-002",
+      "title": "Passwordless optional identity",
+      "sections": [
+        43
+      ],
+      "description": "Passwordless optional identity. Test WebAuthn origin, recovery, external key and revocation.",
+      "condition": "Account service",
+      "priority": "critical",
+      "verification": "Test WebAuthn origin, recovery, external key and revocation",
+      "evidence": [
+        "doc/SECURITY.md"
+      ],
+      "gate": "Security",
+      "checks": [
+        "check:uads"
+      ],
+      "exceptionPolicy": "No security bypass",
+      "dependencies": [
+        "UADS-SEC-001"
+      ]
+    },
+    {
+      "id": "UADS-SEC-003",
+      "title": "Credential isolation and secret scanning",
+      "sections": [
+        21,
+        43
+      ],
+      "description": "Credential isolation and secret scanning. Check tracked files and credential handling.",
+      "condition": "All applicable builds",
+      "priority": "critical",
+      "verification": "Check tracked files and credential handling",
+      "evidence": [
+        "doc/SECURITY.md"
+      ],
+      "gate": "PR",
+      "checks": [
+        "quality"
+      ],
+      "exceptionPolicy": "No security bypass",
+      "dependencies": []
+    },
+    {
+      "id": "UADS-SEC-004",
+      "title": "Dependency integrity and vulnerability response",
+      "sections": [
+        5,
+        21,
+        43,
+        48
+      ],
+      "description": "Dependency integrity and vulnerability response. Run lockfile, advisory and static checks.",
+      "condition": "All applicable builds",
+      "priority": "critical",
+      "verification": "Run lockfile, advisory and static checks",
+      "evidence": [
+        "doc/DEPENDENCIES.md"
+      ],
+      "gate": "PR",
+      "checks": [
+        "quality"
+      ],
+      "exceptionPolicy": "No security bypass",
+      "dependencies": []
+    },
+    {
+      "id": "UADS-SEC-005",
+      "title": "Privacy and consent",
+      "sections": [
+        43
+      ],
+      "description": "Privacy and consent. Verify local defaults, consent, data export and erasure.",
+      "condition": "All applicable builds",
+      "priority": "critical",
+      "verification": "Verify local defaults, consent, data export and erasure",
+      "evidence": [
+        "doc/SECURITY.md"
+      ],
+      "gate": "Security",
+      "checks": [
+        "check:uads"
+      ],
+      "exceptionPolicy": "No security bypass",
+      "dependencies": []
+    },
+    {
+      "id": "UADS-SEC-006",
+      "title": "Ephemeral audio and rights",
+      "sections": [
+        43
+      ],
+      "description": "Ephemeral audio and rights. Inspect route isolation, no persistence and teardown.",
+      "condition": "All applicable builds",
+      "priority": "critical",
+      "verification": "Inspect route isolation, no persistence and teardown",
+      "evidence": [
+        "doc/LIMITATIONS.md"
+      ],
+      "gate": "Security",
+      "checks": [
+        "check:uads"
+      ],
+      "exceptionPolicy": "No security bypass",
+      "dependencies": []
+    },
+    {
+      "id": "UADS-QA-001",
+      "title": "Required source gates",
+      "sections": [
+        23,
+        42,
+        49
+      ],
+      "description": "Required source gates. Run type checks, lint, tests and manifest validation.",
+      "condition": "All applicable builds",
+      "priority": "required",
+      "verification": "Run type checks, lint, tests and manifest validation",
+      "evidence": [
+        "doc/TESTING.md"
+      ],
+      "gate": "PR",
+      "checks": [
+        "quality"
+      ],
+      "exceptionPolicy": "Written scoped authorization",
+      "dependencies": []
+    },
+    {
+      "id": "UADS-QA-002",
+      "title": "Real target evidence",
+      "sections": [
+        22,
+        51
+      ],
+      "description": "Real target evidence. Identify actual OS, browser and hardware.",
+      "condition": "All applicable builds",
+      "priority": "required",
+      "verification": "Identify actual OS, browser and hardware",
+      "evidence": [
+        "doc/TESTING.md"
+      ],
+      "gate": "Runtime",
+      "checks": [
+        "check:uads"
+      ],
+      "exceptionPolicy": "Written scoped authorization",
+      "dependencies": []
+    },
+    {
+      "id": "UADS-QA-003",
+      "title": "Changed business logic coverage",
+      "sections": [
+        42,
+        48
+      ],
+      "description": "Changed business logic coverage. Measure changed statements and condition outcomes.",
+      "condition": "All applicable builds",
+      "priority": "required",
+      "verification": "Measure changed statements and condition outcomes",
+      "evidence": [
+        "config/performance-budgets.json"
+      ],
+      "gate": "PR",
+      "checks": [
+        "quality"
+      ],
+      "exceptionPolicy": "Written scoped authorization",
+      "dependencies": []
+    },
+    {
+      "id": "UADS-QA-004",
+      "title": "Performance budgets",
+      "sections": [
+        42
+      ],
+      "description": "Performance budgets. Measure initial transfer, frame timing and callback cost.",
+      "condition": "All applicable builds",
+      "priority": "required",
+      "verification": "Measure initial transfer, frame timing and callback cost",
+      "evidence": [
+        "config/performance-budgets.json"
+      ],
+      "gate": "Release",
+      "checks": [
+        "check:uads"
+      ],
+      "exceptionPolicy": "Written scoped authorization",
+      "dependencies": []
+    },
+    {
+      "id": "UADS-QA-005",
+      "title": "Manifest, applicability and evidence validity",
+      "sections": [
+        41,
+        46,
+        47,
+        48,
+        50
+      ],
+      "description": "Manifest, applicability and evidence validity. Run schema and adversarial validator tests.",
+      "condition": "All applicable builds",
+      "priority": "required",
+      "verification": "Run schema and adversarial validator tests",
+      "evidence": [
+        "doc/UADS_REQUIREMENTS.md"
+      ],
+      "gate": "PR",
+      "checks": [
+        "quality"
+      ],
+      "exceptionPolicy": "Written scoped authorization",
+      "dependencies": []
+    },
+    {
+      "id": "UADS-QA-006",
+      "title": "Completion and honest evidence",
+      "sections": [
+        26,
+        27,
+        28,
+        29
+      ],
+      "description": "Completion and honest evidence. Compare results to acceptance criteria and failure ledger.",
+      "condition": "All applicable builds",
+      "priority": "required",
+      "verification": "Compare results to acceptance criteria and failure ledger",
+      "evidence": [
+        "doc/ACTIVE_TASKS.md"
+      ],
+      "gate": "Review",
+      "checks": [
+        "check:uads"
+      ],
+      "exceptionPolicy": "Written scoped authorization",
+      "dependencies": []
+    },
+    {
+      "id": "UADS-REL-001",
+      "title": "Version and release transaction",
+      "sections": [
+        8,
+        40,
+        44
+      ],
+      "description": "Version and release transaction. Check version, channel, revision, receipt and rollback.",
+      "condition": "All applicable builds",
+      "priority": "critical",
+      "verification": "Check version, channel, revision, receipt and rollback",
+      "evidence": [
+        "config/release-metadata.json"
+      ],
+      "gate": "Release",
+      "checks": [
+        "check:uads"
+      ],
+      "exceptionPolicy": "Written scoped authorization",
+      "dependencies": [
+        "UADS-QA-001",
+        "UADS-QA-004",
+        "UADS-SEC-004",
+        "UADS-UI-005"
+      ]
+    },
+    {
+      "id": "UADS-REL-002",
+      "title": "Changelog, announcement and history",
+      "sections": [
+        16,
+        40
+      ],
+      "description": "Changelog, announcement and history. Verify meaningful identity and technical-route gating.",
+      "condition": "All applicable builds",
+      "priority": "required",
+      "verification": "Verify meaningful identity and technical-route gating",
+      "evidence": [
+        "doc/RELEASES.md"
+      ],
+      "gate": "Browser",
+      "checks": [
+        "check:uads"
+      ],
+      "exceptionPolicy": "Written scoped authorization",
+      "dependencies": []
+    },
+    {
+      "id": "UADS-REL-003",
+      "title": "Safe compatible update checks",
+      "sections": [
+        31
+      ],
+      "description": "Safe compatible update checks. Test channel matching, drafts, downgrade, metadata and offline state.",
+      "condition": "All applicable builds",
+      "priority": "required",
+      "verification": "Test channel matching, drafts, downgrade, metadata and offline state",
+      "evidence": [
+        "doc/RELEASES.md"
+      ],
+      "gate": "Release",
+      "checks": [
+        "check:uads"
+      ],
+      "exceptionPolicy": "Written scoped authorization",
+      "dependencies": [
+        "UADS-REL-001"
+      ]
+    },
+    {
+      "id": "UADS-DIST-001",
+      "title": "Distribution synchronization",
+      "sections": [
+        25,
+        39,
+        40
+      ],
+      "description": "Distribution synchronization. Check authorized desktop downloads, hashes and source offer.",
+      "condition": "Authorized publication",
+      "priority": "required",
+      "verification": "Check authorized desktop downloads, hashes and source offer",
+      "evidence": [
+        "doc/RELEASES.md"
+      ],
+      "gate": "Release",
+      "checks": [
+        "check:uads"
+      ],
+      "exceptionPolicy": "Written scoped authorization",
+      "dependencies": [
+        "UADS-REL-001"
+      ]
+    },
+    {
+      "id": "UADS-DIST-002",
+      "title": "IPA, APK and alternative mobile stores",
+      "sections": [
+        14,
+        25,
+        31
+      ],
+      "description": "IPA, APK and alternative mobile stores. Reassess on native mobile distribution.",
+      "condition": "Native mobile targets",
+      "priority": "required",
+      "verification": "Reassess on native mobile distribution",
+      "evidence": [
+        "doc/RELEASES.md"
+      ],
+      "gate": "Release",
+      "checks": [
+        "check:uads"
+      ],
+      "exceptionPolicy": "Written scoped authorization",
+      "dependencies": []
+    },
+    {
+      "id": "UADS-OPS-001",
+      "title": "Service health and readiness",
+      "sections": [
+        24,
+        45
+      ],
+      "description": "Service health and readiness. Exercise health, dependency and failure responses.",
+      "condition": "Self-hosted service",
+      "priority": "required",
+      "verification": "Exercise health, dependency and failure responses",
+      "evidence": [
+        "doc/operations/MONITORING.md"
+      ],
+      "gate": "Deployment",
+      "checks": [
+        "check:uads"
+      ],
+      "exceptionPolicy": "Written scoped authorization",
+      "dependencies": []
+    },
+    {
+      "id": "UADS-OPS-002",
+      "title": "X-Center stage, verify and roll back",
+      "sections": [
+        24,
+        36,
+        45
+      ],
+      "description": "X-Center stage, verify and roll back. Record running commit and tested rollback target.",
+      "condition": "Self-hosted service",
+      "priority": "required",
+      "verification": "Record running commit and tested rollback target",
+      "evidence": [
+        "doc/operations/MONITORING.md"
+      ],
+      "gate": "Deployment",
+      "checks": [
+        "check:uads"
+      ],
+      "exceptionPolicy": "Written scoped authorization",
+      "dependencies": [
+        "UADS-OPS-001",
+        "UADS-OPS-004"
+      ]
+    },
+    {
+      "id": "UADS-OPS-003",
+      "title": "Incident management",
+      "sections": [
+        45
+      ],
+      "description": "Incident management. Verify triage, containment and remediation record.",
+      "condition": "Self-hosted service",
+      "priority": "required",
+      "verification": "Verify triage, containment and remediation record",
+      "evidence": [
+        "doc/operations/INCIDENTS.md"
+      ],
+      "gate": "Deployment",
+      "checks": [
+        "check:uads"
+      ],
+      "exceptionPolicy": "Written scoped authorization",
+      "dependencies": []
+    },
+    {
+      "id": "UADS-OPS-004",
+      "title": "Backup, restore and recovery objectives",
+      "sections": [
+        45
+      ],
+      "description": "Backup, restore and recovery objectives. Restore to isolated location and measure loss and duration.",
+      "condition": "Self-hosted service",
+      "priority": "required",
+      "verification": "Restore to isolated location and measure loss and duration",
+      "evidence": [
+        "doc/operations/DISASTER_RECOVERY.md"
+      ],
+      "gate": "Deployment",
+      "checks": [
+        "check:uads"
+      ],
+      "exceptionPolicy": "Written scoped authorization",
+      "dependencies": []
+    },
+    {
+      "id": "UADS-DATA-001",
+      "title": "Provenance and sample segregation",
+      "sections": [
+        19,
+        20
+      ],
+      "description": "Provenance and sample segregation. Check stale, inferred, missing and simulated data.",
+      "condition": "All applicable builds",
+      "priority": "critical",
+      "verification": "Check stale, inferred, missing and simulated data",
+      "evidence": [
+        "doc/TESTING.md"
+      ],
+      "gate": "PR",
+      "checks": [
+        "quality"
+      ],
+      "exceptionPolicy": "Written scoped authorization",
+      "dependencies": []
+    },
+    {
+      "id": "UADS-DATA-002",
+      "title": "Local-first operation and peer sync",
+      "sections": [
+        12,
+        43
+      ],
+      "description": "Local-first operation and peer sync. Exercise connection consent, offline use and conflict resolution.",
+      "condition": "All applicable builds",
+      "priority": "critical",
+      "verification": "Exercise connection consent, offline use and conflict resolution",
+      "evidence": [
+        "doc/SECURITY.md"
+      ],
+      "gate": "Security",
+      "checks": [
+        "check:uads"
+      ],
+      "exceptionPolicy": "Written scoped authorization",
+      "dependencies": [
+        "UADS-SEC-001"
+      ]
+    },
+    {
+      "id": "UADS-DATA-003",
+      "title": "Migration and safe import",
+      "sections": [
+        21,
+        35
+      ],
+      "description": "Migration and safe import. Test invalid and future schemas, conflicts and preservation.",
+      "condition": "All applicable builds",
+      "priority": "critical",
+      "verification": "Test invalid and future schemas, conflicts and preservation",
+      "evidence": [
+        "doc/TESTING.md"
+      ],
+      "gate": "PR",
+      "checks": [
+        "quality"
+      ],
+      "exceptionPolicy": "Written scoped authorization",
+      "dependencies": []
+    }
+  ]
+}

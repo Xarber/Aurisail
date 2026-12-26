@@ -9,3 +9,9 @@ Builds follow UADS §8. Wait until independent implementation and preparation ar
 ## Foundation
 
 Install locked developer dependencies with Node 24.14 or later in the supported range and npm ci (lifecycle scripts disabled). The main commands are `npm run probe` (Rust, macOS SDK when available and installed Chrome), `npm run typecheck`, `npm test`, `npm run coverage`, `npm audit` and `npm run check:trace`. [Initial evidence and failures](reports/00-foundations.md) are scoped to that revision.
+
+## Quality gate
+
+Run `npm run quality` before promotion. On pull requests the comparison base is the target revision. Manual checks compare to the initial Git root unless COVERAGE_BASE contains an explicit full ancestor SHA. Changed TypeScript lines use Istanbul statement starts per source line and changed branch outcomes from the V8 JSON report. Tests, scripts, declaration files, React rendering (.tsx), Rust and platform glue are outside that metric. Exercise them separately using validator mutation tests, browser checks, Rust tests and target-specific evidence. A zero denominator has no percentage. Run `npm run format` to normalize sources. Keep dependencies pinned. The lockfile and direct dependency inventory are reviewed at installation, with lifecycle scripts disabled.
+
+On 2026-12-26 the private source workflow passed actionlint 1.7.12 syntax checks. The initial local quality run after correcting strict schema and §5 mapping passed 14 validator cases, type checks, formatting, lint, four Vitest cases, the protocol-only changed coverage gate and npm audit. This describes the foundation revision ae9db5a with the quality checks added. No remote or application validation is implied.

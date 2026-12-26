@@ -1,0 +1,390 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Xarber/Aurisail/config/uads-schema.json",
+  "type": "object",
+  "properties": {
+    "uadsVersion": {
+      "const": "UADS-0-52"
+    },
+    "manifestVersion": {
+      "const": 1
+    },
+    "project": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "const": "Aurisail"
+        },
+        "repository": {
+          "const": "Xarber/Aurisail"
+        },
+        "profiles": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "desktop-app",
+              "web-app",
+              "web-service",
+              "cli-tool",
+              "library"
+            ]
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "platforms": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "macos-arm64",
+              "macos-x64",
+              "windows-x64",
+              "windows-arm64",
+              "linux-x64",
+              "linux-arm64",
+              "web"
+            ]
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "framework": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "hosting": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "name",
+        "repository",
+        "profiles",
+        "platforms",
+        "framework",
+        "hosting"
+      ],
+      "additionalProperties": false
+    },
+    "features": {
+      "type": "object",
+      "required": [
+        "pwa",
+        "landingPage",
+        "onboarding",
+        "developerOptions",
+        "ideas",
+        "screenshotRendering",
+        "sampleData",
+        "animations",
+        "plugins",
+        "peerToPeer",
+        "lyrics",
+        "shaders",
+        "artwork",
+        "dsp",
+        "statistics",
+        "optionalPasskeys",
+        "remotePlayer",
+        "updates"
+      ],
+      "additionalProperties": {
+        "$ref": "#/$defs/feature"
+      },
+      "properties": {
+        "pwa": {
+          "$ref": "#/$defs/feature"
+        },
+        "landingPage": {
+          "$ref": "#/$defs/feature"
+        },
+        "onboarding": {
+          "$ref": "#/$defs/feature"
+        },
+        "developerOptions": {
+          "$ref": "#/$defs/feature"
+        },
+        "ideas": {
+          "$ref": "#/$defs/feature"
+        },
+        "screenshotRendering": {
+          "$ref": "#/$defs/feature"
+        },
+        "sampleData": {
+          "$ref": "#/$defs/feature"
+        },
+        "animations": {
+          "$ref": "#/$defs/feature"
+        },
+        "plugins": {
+          "$ref": "#/$defs/feature"
+        },
+        "peerToPeer": {
+          "$ref": "#/$defs/feature"
+        },
+        "lyrics": {
+          "$ref": "#/$defs/feature"
+        },
+        "shaders": {
+          "$ref": "#/$defs/feature"
+        },
+        "artwork": {
+          "$ref": "#/$defs/feature"
+        },
+        "dsp": {
+          "$ref": "#/$defs/feature"
+        },
+        "statistics": {
+          "$ref": "#/$defs/feature"
+        },
+        "optionalPasskeys": {
+          "$ref": "#/$defs/feature"
+        },
+        "remotePlayer": {
+          "$ref": "#/$defs/feature"
+        },
+        "updates": {
+          "$ref": "#/$defs/feature"
+        }
+      }
+    },
+    "distribution": {
+      "type": "object",
+      "properties": {
+        "visibility": {
+          "enum": [
+            "private",
+            "public"
+          ]
+        },
+        "branches": {
+          "const": [
+            "testing",
+            "beta",
+            "main"
+          ]
+        },
+        "publicChannels": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true,
+          "minItems": 0
+        },
+        "formats": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        }
+      },
+      "required": [
+        "visibility",
+        "branches",
+        "publicChannels",
+        "formats"
+      ],
+      "additionalProperties": false
+    },
+    "quality": {
+      "type": "object",
+      "properties": {
+        "budgets": {
+          "type": "string",
+          "minLength": 1
+        },
+        "registry": {
+          "type": "string",
+          "minLength": 1
+        },
+        "release": {
+          "type": "string",
+          "minLength": 1
+        },
+        "commands": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        }
+      },
+      "required": [
+        "budgets",
+        "registry",
+        "release",
+        "commands"
+      ],
+      "additionalProperties": false
+    },
+    "requirements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^UADS-[A-Z]+-[0-9]{3}$"
+          },
+          "applicability": {
+            "enum": [
+              "required",
+              "conditional",
+              "optional",
+              "not-applicable",
+              "approved-exception"
+            ]
+          },
+          "status": {
+            "enum": [
+              "pending",
+              "passed",
+              "failed",
+              "blocked",
+              "not-applicable",
+              "waived"
+            ]
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true,
+            "minItems": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "applicability",
+          "status",
+          "evidence"
+        ],
+        "additionalProperties": false
+      },
+      "uniqueItems": true,
+      "minItems": 1
+    },
+    "exceptions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^UADS-[A-Z]+-[0-9]{3}$"
+          },
+          "project": {
+            "const": "Aurisail"
+          },
+          "platforms": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true,
+            "minItems": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "risks": {
+            "type": "string",
+            "minLength": 1
+          },
+          "mitigations": {
+            "type": "string",
+            "minLength": 1
+          },
+          "approval": {
+            "type": "string",
+            "minLength": 1
+          },
+          "approvedOn": {
+            "type": "string",
+            "format": "date"
+          },
+          "reviewBy": {
+            "type": "string",
+            "format": "date"
+          },
+          "reconsider": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "project",
+          "platforms",
+          "reason",
+          "risks",
+          "mitigations",
+          "approval",
+          "approvedOn",
+          "reviewBy",
+          "reconsider"
+        ],
+        "additionalProperties": false
+      },
+      "uniqueItems": true,
+      "minItems": 0
+    }
+  },
+  "required": [
+    "uadsVersion",
+    "manifestVersion",
+    "project",
+    "features",
+    "distribution",
+    "quality",
+    "requirements",
+    "exceptions"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "feature": {
+      "type": "object",
+      "properties": {
+        "required": {
+          "type": "boolean"
+        },
+        "state": {
+          "enum": [
+            "pending",
+            "configured",
+            "partial",
+            "implemented",
+            "tested",
+            "verified"
+          ]
+        }
+      },
+      "required": [
+        "required",
+        "state"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

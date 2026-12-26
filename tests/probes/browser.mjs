@@ -11,7 +11,7 @@ let browser;
 try {
   browser = await chromium.launch({ channel: process.env.CHROME_CHANNEL || 'chrome' });
   const page = await browser.newPage();
-  await page.goto('http://127.0.0.1:' + server.address().port);
+  await page.goto(`http://127.0.0.1:${server.address().port}`);
   const capabilities = await page.evaluate(async () => {
     const canvas = () => document.createElement('canvas');
     const gl = canvas().getContext('webgl2');

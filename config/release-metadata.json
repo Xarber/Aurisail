@@ -1,0 +1,37 @@
+{
+  "versionScheme": "semver",
+  "baseline": "Initial development, no published ancestor",
+  "source": "GitHub Releases",
+  "metadataTags": [
+    "sources-v1.0",
+    "1.0"
+  ],
+  "states": [
+    "planned",
+    "built",
+    "validated",
+    "published",
+    "distributing",
+    "verified",
+    "partial",
+    "failed",
+    "superseded"
+  ],
+  "channels": {
+    "testing": "development",
+    "beta": "prerelease",
+    "main": "stable"
+  },
+  "required": [
+    "version",
+    "channel",
+    "commit",
+    "buildNumber",
+    "deliveryId",
+    "sha256",
+    "size",
+    "platform",
+    "workflowRun"
+  ],
+  "publicDestinations": []
+}

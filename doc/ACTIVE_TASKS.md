@@ -18,3 +18,4 @@
 
 - Initial discovery paused under UADS §0. The requester explicitly superseded weekly usage thresholds for this assignment, so work resumed immediately. No reset performed. A separate five-hour window was not reported. No pre-existing changes were present.
 - Minimal stable Rust installed with user approval and verified via rustc and cargo 1.101.0 on macOS ARM64. No OS, simulator or SDK installed. No prior project-level ideas found.
+- AS-00 probe commit ae9db5a. AS-01 and AS-08 shared prerequisite on 2026-12-26 — added the compliance registry and source workflow. The first strict schema compilation found implicit feature definitions and the first section check caught omitted §5. Corrected both. npm run quality passed locally including 14 validator tests, four TS tests, dependency checks and protocol coverage. actionlint 1.7.12 passed. Remote jobs and functional gates remain open.

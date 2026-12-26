@@ -55,7 +55,10 @@ describe('media session', () => {
     expect(accepts(f, { action: 'next' })).toBe(false);
     expect(accepts(f, { action: 'rate', value: 1.5 })).toBe(true);
     expect(
-      accepts({ ...f, track: { ...f.track!, kind: 'track' } }, { action: 'rate', value: 1.5 }),
+      accepts(
+        { ...f, track: { id: 'song', title: 'Fixture', duration: 1000, kind: 'track' } },
+        { action: 'rate', value: 1.5 },
+      ),
     ).toBe(false);
     expect(frameSchema.safeParse({ ...f, position: 2000 }).success).toBe(false);
     expect(frameSchema.safeParse({ ...f, track: null }).success).toBe(false);

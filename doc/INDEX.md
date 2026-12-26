@@ -10,3 +10,5 @@ Original work is AGPL-3.0-only. Distribution and real-client verification are se
 - [Matrix](FEATURE_MATRIX.md), [gaps](UNIMPLEMENTED.md), [manual checks](TO_CHECK.md) and [roadmap](ROADMAP.md)
 - [Design](ARCHITECTURE.md), [constraints](LIMITATIONS.md), [third parties](DEPENDENCIES.md) and [tests](TESTING.md)
 - [Wire types](API.md) and [initial research and test report](reports/00-foundations.md)
+- [UADS checks](UADS_REQUIREMENTS.md), [trust boundaries](SECURITY.md), [identity](BRANDING.md) and [release policy](RELEASES.md)
+- [Operations](operations/MONITORING.md), [incident handling](operations/INCIDENTS.md) and [recovery](operations/DISASTER_RECOVERY.md)
