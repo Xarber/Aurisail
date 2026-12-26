@@ -32,3 +32,4 @@ Run `npm test -- art` and `npm run test:browser -- artwork`. [The first artwork 
 - Compile `tests/probes/drift.cpp` with C++17 and run it outside the repository. ASan and UBSan are recommended. This exercises the bounded WASAPI drift adapter without endpoint access. On Windows also run the audio-io ABI tests against MSVC.
 
 - `npm run test:adapters` exercises the portable Linux topology and Windows clock policy under ASan and UBSan. `Audio library checks` is a manual library-only matrix for Windows and Ubuntu, with optional ARM64. It does not start an application, install a virtual endpoint or acquire audio. Keep paid runner use bounded to an approved allowance.
+- Run `npm run check:models` before using the optional model verifier. This checks and stages the version-matched ONNX runtime. The training command is separate and rewrites generated assets. See [model tests](reports/05-sing.md).

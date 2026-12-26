@@ -22,3 +22,4 @@ Original work is AGPL-3.0-only. Distribution and real-client verification are se
 - [Core Audio routing and consent](platforms/macos.md)
 - [Windows per-process route](platforms/windows.md)
 - [Linux PipeWire and PulseAudio](platforms/linux.md)
+- [Sing models and separation](features/sing.md) and [test evidence](reports/05-sing.md)

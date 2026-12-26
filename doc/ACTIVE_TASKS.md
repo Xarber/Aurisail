@@ -43,3 +43,4 @@
 - AS-04 after f98411b — controller, SQLite profile association, expires-on-disconnect ownership and consent boundary passed seven synthetic Rust cases. Continue frontend integration, then link the real desktop shell alongside AS-06.
 - AS-04 after c843f3e — desktop control components tested via an isolated injected port. Native command binding and prompt require the Tauri host in AS-06. Continue SG model review and AS-05 implementation independently.
 - AS-09 and AS-04 — public source access verified, policy alignment 4eab779. Audio driver library checks for 1e347df passed in four native jobs. Details in reports/04-audio.md. Continue AS-05.
+- AS-05 after 0022591 — authored and trained two original masks. ORT shape, fixed-grid, bounds and digest checks passed. Continue streaming spectral processing.

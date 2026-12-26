@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
+import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
@@ -36,6 +37,15 @@ for (const [name, p] of Object.entries(lock.packages)) {
     `${name} license review`,
   );
 }
+const reviewed = new Map();
+for (const record of JSON.parse(readFileSync('config/voice-models.json', 'utf8')).models) {
+  assert(
+    ['light', 'focus'].includes(record.id) && record.version === 1 && record.license === 'AGPL-3.0-only',
+  );
+  reviewed.set(`public/models/${record.id}-1.onnx`, record.sha256);
+  reviewed.set(`public/models/${record.id}-1.lut`, record.table);
+}
+assert.equal(reviewed.size, 4);
 const files = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard', '-z'], {
   encoding: 'utf8',
 })
@@ -43,6 +53,17 @@ const files = execFileSync('git', ['ls-files', '--cached', '--others', '--exclud
   .filter(Boolean);
 let count = 0;
 for (const file of files) {
+  if (/\.(lut|onnx)$/i.test(file)) {
+    const bytes = readFileSync(file);
+    assert(
+      bytes.length <= 16384 &&
+        reviewed.has(file) &&
+        createHash('sha256').update(bytes).digest('hex') === reviewed.get(file),
+      'Unapproved model asset',
+    );
+    reviewed.delete(file);
+    continue;
+  }
   if (file === 'docs' || /\.(png|webp|ico|icns|woff2|jpg)$/.test(file)) continue;
   const contents = readFileSync(file, 'utf8');
   assert(
@@ -61,6 +82,7 @@ for (const file of files) {
   }
   count++;
 }
+assert.equal(reviewed.size, 0, 'Missing model artifacts');
 console.log(
   'Reviewed lockfile integrity fields, license allowlist and common secret patterns in',
   count,

@@ -1,0 +1,29 @@
+Aurisail1(2NSPDX-License-Identifier: AGPL-3.0-only. Trained on generated descriptors only.:Ê
+5
+features
+w0
+b0
+projectionstep_projection"Gemm
+'
+
+projectionhiddenstep_hidden"Tanh
+)
+hidden
+w1
+b1score
+step_score"Gemm
+!
+scoremask	step_mask"SigmoidAurisail stereo voice mask*l
+Bw0J`D˜3¿î—>}\2@xƒ7>•æWÀet¿³y>Ş¨€@#Ê¦?(ĞR¿Æ{ß¿Ú‚@äÅY¾í;¾Ãß„>ÔX¿¸É¾ªL¿û,¿hæÂ¾¬İÅ>û˜™¿Uô%¿Ó|ƒÀ*#
+Bb0JÇ`A?Ş³®¾˜ºÀ¦EW=œ`º@W‚Û>*$
+Bw1J!%)¾ü$7@n'@f€¿›
+SÀü…À*
+Bb1JY”¿Z
+features
+	
+€ 
+b
+mask
+	
+€ 
+B

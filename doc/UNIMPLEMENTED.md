@@ -26,6 +26,7 @@ Only missing portions appear below. Explicit historical exclusions stay in the m
 - AU-31, AU-32 — Requires an installed non-default endpoint. No whole-device capture or automatic Windows policy changes.
 - AU-21 — Tauri binding, prompt and hardware testing pending.
 - AU-27, AU-36 — Tauri binding, prompt and hardware testing pending.
+- SG-04, SG-06, SG-11 — Streaming integration and on-device model preview pending. No high-fidelity vocal quality evidence.
 - UI-13 · D — Larger Home top picks and DJ player styling
 - UI-25 · D — Save and native download progress affordances
 - UI-27 · DP — Unified background, shader and cover chooser
@@ -45,14 +46,11 @@ Only missing portions appear below. Explicit historical exclusions stay in the m
 - SG-01 · D — Real-time voice isolation
 - SG-02 · D — Adjustable lead vocal level
 - SG-03 · D — Instrumental and vocal-only extremes
-- SG-04 · D — Lightweight and high-quality models
 - SG-05 · D — Model transfer and download progress
-- SG-06 · D — Verified model identity, shape, size and digest
 - SG-07 · D — Voice placement in the stereo field
 - SG-08 · D — Reset on seek, replay, previous and track change
 - SG-09 · D — Thermal and memory pressure handling
 - SG-10 · D — Latency alignment between dry path, stems and UI
-- SG-11 · D — ONNX Runtime session
 - SG-15 · D — AutoMix with native transition fallback
 - OS-01 · M — macOS menu bar transport
 - OS-02 · W — Windows tray and taskbar controls

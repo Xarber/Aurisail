@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "ir": 8,
+  "opset": 13,
+  "challenge": "stereo-center-mask-v1",
+  "runtime": "1.31.1",
+  "input": [
+    4096,
+    4
+  ],
+  "output": [
+    4096,
+    1
+  ],
+  "models": [
+    {
+      "id": "light",
+      "version": 1,
+      "width": 6,
+      "fft": 512,
+      "overlap": 2,
+      "bytes": 562,
+      "sha256": "81687cddd3c6dd1c29ae4eb697d5bdb55f5ce59eebbea48a438cf035e81e5696",
+      "table": "1efbc314f7df39c7024a0219e2c8fffde747244ad0f2dc8a09013d35a7f0e3dd",
+      "license": "AGPL-3.0-only",
+      "author": "Aurisail contributors"
+    },
+    {
+      "id": "focus",
+      "version": 1,
+      "width": 24,
+      "fft": 2048,
+      "overlap": 4,
+      "bytes": 996,
+      "sha256": "06a02d6028b27b7b95306deb4dc7108d08c740a0d326669006d75e69a8321fd7",
+      "table": "e1d8f56572b4fe47ca8743ac1479b8694aa32295fdc2f18b8831310fdeec6a37",
+      "license": "AGPL-3.0-only",
+      "author": "Aurisail contributors"
+    }
+  ]
+}

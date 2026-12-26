@@ -39,3 +39,7 @@ public/audio/aurisail.wasm
 !tests/fixtures/*.ttml
 
 !tests/fixtures/loop.mp4
+
+!public/models/light-1.onnx
+!public/models/focus-1.onnx
+public/ort/

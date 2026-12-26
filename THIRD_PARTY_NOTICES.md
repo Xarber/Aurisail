@@ -15,3 +15,4 @@ The lockfile is authoritative for versions. Direct frontend dependencies include
 - Native build helpers cc 1.16.0, find-msvc-tools 0.1.18 and shlex 2.0.1 have MIT or Apache-2.0 terms. Apple Core Audio and Foundation are system APIs. No BlackHole binary is included.
 - Linux expects installed PipeWire and PulseAudio client libraries as documented in [dependencies](doc/DEPENDENCIES.md). Windows uses system WASAPI interfaces. No installer for virtual audio endpoints, sound server, device firmware or plugin is included.
 - The private desktop profile store uses rusqlite and libsqlite3-sys (MIT), bundled SQLite (public domain dedication), sha2 and base64 (MIT or Apache-2.0). See Cargo.lock.
+- ONNX Runtime Web 1.31.1 and common, copyright Microsoft Corporation, [MIT](public/notices/onnxruntime-LICENSE.txt), [third-party notices](public/notices/onnxruntime-ThirdPartyNotices.txt). Light and Focus are original Aurisail weights with source at [scripts/voice](scripts/voice/).

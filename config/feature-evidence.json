@@ -714,5 +714,23 @@
     ],
     "check": "Verify physical routing, interruptions, signal accuracy, performance, sleep and disconnection on each target.",
     "remaining": "Tauri binding, prompt and hardware testing pending."
+  },
+  {
+    "ids": [
+      "SG-04",
+      "SG-06",
+      "SG-11"
+    ],
+    "scope": "Two original generated-descriptor networks, ONNX Runtime inference over a fixed lattice, exact graph, output and digest checks",
+    "paths": [
+      "scripts/voice/train.mjs",
+      "scripts/voice/models.mjs",
+      "scripts/voice/onnx.mjs",
+      "config/voice-models.json",
+      "public/audio/model.mjs",
+      "doc/features/sing.md"
+    ],
+    "check": "Repeat on other CPU architectures. Check independent quality and artifacts on authorized singing.",
+    "remaining": "Streaming integration and on-device model preview pending. No high-fidelity vocal quality evidence."
   }
 ]
