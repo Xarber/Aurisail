@@ -67,3 +67,5 @@ On 2026-12-26 the private UI contract, updated diagnostics, simulation and arrow
 ### Impulse parser CI review after 10154ba
 
 [Linux source quality](https://github.com/Xarber/Aurisail/actions/runs/51931837540) stopped on Clippy 1.100.0's collapsible-match check for a duplicate WAV payload. Local Clippy 1.101.0 did not report it. Replaced the side-effecting match arms for both format and data with explicit duplicate guards. Added regression cases with corrected RIFF sizes to ensure the duplicate checks themselves fail closed. Matched CI source checks to the local 1.101.0 tools without suppressing any lint. This only pins the CI toolchain, independently of the library manifest's minimum Rust version.
+
+The [matching-tool rerun](https://github.com/Xarber/Aurisail/actions/runs/51932118721) passed for e3e7160 on ubuntu-latest. The logs show 39 regular Rust, 27 Node, 67 TypeScript and 34 browser tests passed. The opt-in optimized timing test remained separate. No device activation or application release build.

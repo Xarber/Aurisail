@@ -50,3 +50,4 @@
 - AS-05 after 57533ec — connected Sing, playback clock and model verification. Local checks and limits in reports/05-sing.md. Next AS-06 native shell and authenticated sessions.
 
 - AS-08 verification of AS-05, source CI 51931837540 failed on Linux Clippy. See reports/04-audio.md. Corrected duplicate checks, added regression cases and pinned the source check toolchain before rerunning.
+- AS-08 after e3e7160 — Linux source validation 51932118721 passed including all 34 browser tests, 39 ordinary Rust, 67 TS and 27 tooling tests. No app build triggered. AS-06 begins with local media controls, window isolation, optional sensor permission and then relay and pairing.
