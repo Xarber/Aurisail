@@ -49,17 +49,15 @@ export class Bands {
     const elapsed = Math.min(100, now - this.last);
     const mixing = 1 - Math.exp(-elapsed / 60);
     const hz = rate / (2 * decibels.length);
-    const limit = Math.min(rate / 2, 17000) / 30;
+    // Keep bands at fixed frequencies across rates. Unavailable bins contribute no energy.
+    const limit = 17000 / 30;
     const data = this.frame;
     const bins = data.bands;
 
     for (let i = 0; i < 32; i++) {
       // The lowest bands may share an FFT bin. Keep the next band tied to
       // its actual frequency instead of advancing the lower bound by a bin.
-      const begin = Math.min(
-        decibels.length - 1,
-        Math.max(1, Math.round((30 * limit ** (i / 32)) / hz)),
-      );
+      const begin = Math.min(decibels.length, Math.max(1, Math.round((30 * limit ** (i / 32)) / hz)));
       const end = Math.min(
         decibels.length,
         Math.max(begin + 1, Math.round((30 * limit ** ((i + 1) / 32)) / hz)),

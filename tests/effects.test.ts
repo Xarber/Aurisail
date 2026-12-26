@@ -84,6 +84,16 @@ describe('bounded visual recipes', () => {
   });
 });
 describe('live feature frames', () => {
+  test('the same 1 kHz peak stays in the midrange on a narrow-band stream', () => {
+    for (const rate of [8000, 16000, 22050, 44100, 48000, 96000]) {
+      const bins = new Float32Array(1024).fill(-Infinity);
+      bins[Math.round((1000 * 2048) / rate)] = -10;
+      const frame = new Bands().read(bins, rate, 0);
+      expect(frame.mid).toBeGreaterThan(0);
+      expect(frame.bass).toBe(0);
+      expect(frame.treble).toBe(0);
+    }
+  });
   test('transients, release, shared bins and discontinuities', () => {
     const bins = new Float32Array(1024).fill(-Infinity);
     const a = new Bands();

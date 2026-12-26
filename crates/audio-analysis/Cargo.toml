@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+[package]
+name = "aurisail-audio-analysis"
+description = "Ephemeral stereo features for local visuals and controls"
+version.workspace = true
+rust-version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+rustfft.workspace = true
+serde.workspace = true
+aurisail-dsp = { path = "../dsp-core" }
