@@ -2,6 +2,15 @@
 //! Aurisail shared processor. The signal path never owns a file or network handle.
 #![forbid(unsafe_code)]
 mod config;
+mod dynamics;
+mod patch;
+mod rack;
+mod realtime;
+pub use rack::{Meter, Processor};
+pub use realtime::{Control, Render, SendStatus, Update, stream};
+mod pitch;
+mod space;
+pub use pitch::PitchShift;
 mod convolution;
 mod filter;
 mod impulse;

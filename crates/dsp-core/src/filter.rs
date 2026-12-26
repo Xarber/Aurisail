@@ -315,6 +315,9 @@ impl Biquad {
 /// Prepared stereo IIR cascade. A graphic correction is a separate FIR stage.
 pub struct FilterBank(Vec<Biquad>);
 impl FilterBank {
+    pub(crate) fn empty() -> Self {
+        Self(Vec::new())
+    }
     pub fn new(design: &EqDesign) -> Self {
         Self(design.build())
     }

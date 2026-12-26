@@ -71,6 +71,7 @@ struct Tail {
     cursor: usize,
     head: usize,
     partitions: usize,
+    valid: usize,
     channels: [Channel; 2],
     temp: Vec<C>,
     scratch: Vec<C>,
@@ -111,6 +112,7 @@ impl Tail {
             cursor: 0,
             head: 0,
             partitions,
+            valid: 0,
             channels,
             forward,
             inverse,
@@ -122,11 +124,12 @@ impl Tail {
     }
     fn reset(&mut self) {
         self.head = 0;
+        self.valid = 0;
         self.cursor = 0;
         self.chunk.fill([0.; 2]);
         self.next.fill([0.; 2]);
         for c in &mut self.channels {
-            c.history.fill(C::default());
+            // Old spectra remain inaccessible until individually replaced.
             c.overlap.fill(0.)
         }
     }
@@ -143,6 +146,7 @@ impl Tail {
     fn process_block(&mut self) {
         let block = self.chunk.len();
         let bins = block + 1;
+        self.valid = (self.valid + 1).min(self.partitions);
         let temp = &mut self.temp;
         for (index, ch) in self.channels.iter_mut().enumerate() {
             temp.fill(C::default());
@@ -154,7 +158,7 @@ impl Tail {
             ch.history[start..start + bins].copy_from_slice(&temp[..bins]);
             temp.fill(C::default());
             let mut current = self.head;
-            for filter in ch.filters.chunks_exact(bins) {
+            for filter in ch.filters.chunks_exact(bins).take(self.valid) {
                 let offset = current * bins;
                 let segment = &ch.history[offset..offset + bins];
                 for ((dst, x), h) in temp[..bins].iter_mut().zip(segment).zip(filter) {

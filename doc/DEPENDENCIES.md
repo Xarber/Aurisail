@@ -33,3 +33,4 @@ Require a declared author, license, origin and version. Validate formats, types,
 ## Rust audio dependencies
 
 Cargo.lock pins the versions. Initial compilation on stable Rust 1.101.0 with the matching rustfmt and Clippy components. [serde 1.0.230](https://docs.rs/serde/1.0.230), [serde_json 1.0.157](https://docs.rs/serde_json/1.0.157) and [RustFFT 6.4.1](https://docs.rs/rustfft/6.4.1/rustfft/trait.Fft.html) declare MIT or Apache-2.0. The first filter lock’s 19 external packages have an MIT option, with additional Unicode-3.0 obligations on unicode-ident. A preliminary hound dependency was dropped in favor of a narrow bounded impulse decoder. No third-party EQ database, convolver code or original audio files used.
+- The audio handoff adds [rtrb 0.4.1](https://docs.rs/rtrb/0.4.1/rtrb/), MIT or Apache-2.0. It is a bounded single-producer/single-consumer transport. Pitch processing is independently written in Rust.

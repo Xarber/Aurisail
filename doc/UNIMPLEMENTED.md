@@ -20,6 +20,8 @@ Only missing portions appear below. Explicit historical exclusions stay in the m
 - FX-07, FX-08, FX-09 — Cross-device preview requires the paired transport in AS-06.
 - AU-06, AU-07, AU-09, AU-14 — Connect parameter UI, text import and output path.
 - AU-12, AU-13 — Connect filter selection to the processor and UI.
+- AU-01, AU-02, AU-03, AU-04, AU-05, AU-15, AU-16, AU-17, AU-18, AU-19, AU-20, AU-22, AU-25, AU-26 — Connect local and platform paths with profile UI.
+- AU-23, AU-24, AU-27 — Add persistence, UI and route-specific underrun accounting.
 - UI-13 · D — Larger Home top picks and DJ player styling
 - UI-25 · D — Save and native download progress affordances
 - UI-27 · DP — Unified background, shader and cover chooser
@@ -36,27 +38,10 @@ Only missing portions appear below. Explicit historical exclusions stay in the m
 - AR-06 · DP — Provider animation or Canvas when available
 - AR-20 · DP — Community artwork and logo sharing
 - FX-22 · D — Native wgpu fallback
-- AU-01 · D — Master bypass with no processing
-- AU-02 · D — Post-gain
-- AU-03 · D — Output limiter
-- AU-04 · D — Compressor
-- AU-05 · D — Multiband compander
 - AU-08 · D — GraphicEQ text import
 - AU-10 · DP — Interactive frequency response and band editing
 - AU-11 · D — AutoEq-compatible headphone corrections
-- AU-15 · D — Programmable effects
-- AU-16 · D — Room and reverb controls
-- AU-17 · D — Stereo widening
-- AU-18 · D — Crossfeed
-- AU-19 · D — Tube saturation
-- AU-20 · D — Channel balance for each output
 - AU-21 · D — Distinct output device profiles
-- AU-22 · D — Independent pitch shift with unchanged source rate
-- AU-23 · D — Preset creation and application
-- AU-24 · D — Versioned audio preset import and export
-- AU-25 · D — Spatial effects
-- AU-26 · D — Live parameter updates, rate changes and transition reset
-- AU-27 · D — Latency, underrun and processing diagnostics
 - AU-28 · M — Core Audio process tap
 - AU-29 · M — Private aggregate and Core Audio output
 - AU-30 · M — Optional BlackHole input endpoint
