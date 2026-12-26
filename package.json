@@ -23,7 +23,10 @@
     "quality": "npm run check:uads && npm run test:tools && npm run check:trace && npm run check:format && npm run lint && npm run typecheck && npm run coverage && node scripts/coverage.mjs && npm run security",
     "doctor": "node apps/installer/index.mjs doctor",
     "test:tools": "node --test tests/*.test.mjs",
-    "icons": "node scripts/icons.mjs"
+    "icons": "node scripts/icons.mjs",
+    "dev": "vite --host 127.0.0.1 --port 5183 --strictPort",
+    "build:extension": "node scripts/extension.mjs",
+    "test:browser": "playwright test"
   },
   "dependencies": {
     "@applemusic-like-lyrics/core": "0.7.2",

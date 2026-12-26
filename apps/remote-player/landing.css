@@ -1,0 +1,568 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+.aurisail.landing {
+  --accent: #192322;
+  --on: #fff;
+  --ink: #17201f;
+  --muted: #525957;
+  --bg: #f4f2eb;
+  --rust: #ae3a19;
+  --rim: clamp(23px, 6.8vw, 130px);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: clamp(16px, 1.08vw, 20px);
+}
+.landing-front {
+  display: flex;
+  flex-direction: column;
+  min-height: min(100svh, 1060px);
+  background:
+    radial-gradient(ellipse at 82% 55%, #ded7cbb0, transparent 50%),
+    linear-gradient(145deg, #faf9f4, transparent 45%);
+}
+.landing-nav,
+.hero,
+.landing-foot,
+.land-inner {
+  width: min(calc(100% - var(--rim) * 2), 1500px);
+  margin-inline: auto;
+}
+.aurisail .landing-nav {
+  padding-block: clamp(22px, 3vw, 50px);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+}
+.landing-nav .brand {
+  font-size: 1.55em;
+}
+.landing-nav .brand img {
+  width: 1.64em;
+}
+.aurisail .landing-nav nav {
+  gap: clamp(26px, 3.8vw, 70px);
+}
+.landing :where(a, summary) {
+  text-decoration: none;
+  font-size: 0.88em;
+  font-weight: 720;
+  cursor: pointer;
+}
+.landing-nav a.row,
+.landing footer a.row,
+.landing-foot a.row {
+  gap: 8px;
+}
+.aurisail .landing-nav .entry {
+  justify-self: end;
+  padding: 12px 21px;
+}
+.landing .hero {
+  display: grid;
+  flex: 1;
+  align-items: center;
+  grid-template-columns: 1.02fr 1fr;
+  gap: 3vw;
+  padding-block: clamp(46px, 6vh, 110px);
+}
+.intro {
+  padding-bottom: 1.5vw;
+}
+.landing .hero .eyebrow {
+  letter-spacing: 0.145em;
+  font-size: 0.72em;
+  color: #364745;
+  gap: 13px;
+  font-weight: 780;
+}
+.wave-rule {
+  display: inline-block;
+  width: 28px;
+  height: 2px;
+  background: #d14b23;
+}
+.aurisail .hero h1,
+.aurisail .landing h2,
+.aurisail.landing h2 {
+  font-family: var(--serif);
+  font-weight: 490;
+  font-size: clamp(3.9em, 7.8vw, 8.2em);
+  line-height: 0.96;
+  letter-spacing: -0.061em;
+  margin: 0.35em 0 0.16em;
+  text-wrap: unset;
+}
+.hero h1 em,
+.landing h2 em {
+  font-weight: 430;
+  color: var(--rust);
+  letter-spacing: -0.063em;
+}
+.intro p {
+  max-width: 23em;
+  font-size: clamp(1.02em, 1.33vw, 1.21em);
+  color: #4a5351;
+  font-weight: 530;
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
+.landing .actions {
+  gap: 14px;
+  margin-top: clamp(28px, 3.3vw, 58px);
+}
+.aurisail .landing-front .actions .btn,
+.landing .install-area .btn {
+  font-size: 0.96em;
+  padding: 16px 26px;
+  gap: 12px;
+  min-height: 54px;
+}
+.aurisail .landing-front .actions .btn:not(.primary) {
+  box-shadow: inset 0 0 0 1px #17201f48;
+  background: none;
+}
+.landing .sampler {
+  position: relative;
+  width: min(100%, 700px);
+  justify-self: center;
+  isolation: isolate;
+  padding: 1% 0;
+}
+.record-plot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  aspect-ratio: 1.52;
+  width: 100%;
+}
+.aurisail .record-plot .sleeve {
+  width: 65.79%;
+  height: 100%;
+  isolation: isolate;
+  position: relative;
+  border-radius: 4px;
+  box-shadow:
+    inset 0 0 0 1px #0001,
+    0 1px 2px #2216046b,
+    0 5px 8px -1px #24140026,
+    0 20px 35px -10px #391e1240,
+    0 28px 63px -20px #411d1340;
+  overflow: hidden;
+  background: var(--shade);
+  transition: transform 0.28s var(--ease);
+}
+.sleeve img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: appear 0.38s var(--ease);
+}
+.sleeve:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      transparent 0%,
+      #0002 0.35%,
+      #fff2 0.9%,
+      #fff1 1.3%,
+      #0002 1.7%,
+      transparent 2.3%,
+      #0000 97%,
+      #0002 99.8%,
+      #fff1
+    ),
+    linear-gradient(126deg, #fff1, transparent 68%);
+  box-shadow: inset 0 0 0 1px #ffffff18;
+  pointer-events: none;
+}
+.disc {
+  isolation: isolate;
+  position: absolute;
+  height: 97%;
+  aspect-ratio: 1;
+  inset-inline-end: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #121314;
+  box-shadow:
+    0 12px 20px #22150940,
+    0 4px 3px #160c0426,
+    inset 0 0 0 1px #ffffff59,
+    inset 0 0 0 3px #050707,
+    inset 0 0 0 4px #81848261;
+  transition: translate 0.5s var(--ease);
+}
+.disc::before,
+.disc::after {
+  content: '';
+  position: absolute;
+  inset: 1.25%;
+  border-radius: 50%;
+}
+.disc::before {
+  background:
+    repeating-radial-gradient(circle closest-side, #111 0, #424446 0.6px, #131515 1.2px, #111 2px),
+    radial-gradient(
+      circle closest-side,
+      #000 38%,
+      #777 38.6%,
+      #181818 39%,
+      #151515 45%,
+      #353535 45.3%,
+      #333 57%,
+      #151515 57.4% 58.2%,
+      #393939 58.8% 68.5%,
+      #101010 69% 69.8%,
+      #444 70.5% 81%,
+      #151515 81.2% 81.8%,
+      #373737 82.1%
+    );
+  background-blend-mode: overlay;
+}
+.disc::after {
+  background: conic-gradient(
+    from 25deg,
+    #f8f2e353,
+    #fffcfa0a 19deg,
+    #f1f5fb34 32deg,
+    #0000 62deg,
+    #02020260 83deg,
+    #fefeff1f 105deg,
+    #fff1 109deg,
+    #0003 114deg,
+    #fffbeb40 163deg,
+    #0002 200deg,
+    #8c979540 243deg,
+    #09090943 279deg,
+    #ffffff06 319deg,
+    #e7e9f04d 350deg,
+    #f8f2e353
+  );
+  mix-blend-mode: screen;
+}
+.disc-label {
+  width: 34%;
+  z-index: 1;
+  position: relative;
+  aspect-ratio: 1;
+  border: 3px solid #131516;
+  box-shadow:
+    0 0 0 1px #aaa4,
+    0 0 0 4px #0e0e0e;
+  overflow: hidden;
+  border-radius: 50%;
+  background-color: var(--tone);
+  animation: spin 11s linear infinite paused;
+}
+.disc.turning .disc-label {
+  animation-play-state: running;
+}
+.disc-label:after {
+  content: '';
+  position: absolute;
+  inset: 46%;
+  border-radius: 50%;
+  background: #161413;
+  box-shadow: 0 -1px 1px #fff5;
+}
+.disc-label img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.72;
+}
+.landing .deck {
+  padding: 0 2px;
+  margin: clamp(32px, 3.1vw, 54px) auto 0;
+  width: 88%;
+}
+.track-info {
+  display: grid;
+  gap: 1px;
+  line-height: 1.4;
+}
+.track-info strong {
+  font-size: 1.04em;
+  font-weight: 790;
+  letter-spacing: -0.035em;
+}
+.track-info span {
+  font-size: 0.85em;
+  color: var(--muted);
+}
+.deck-count {
+  font-family: var(--serif);
+  font-size: 1.36em;
+  color: var(--muted);
+  padding: 6px 16px 0 0;
+  border-right: 1px solid #20252438;
+  margin-right: 3px;
+}
+.aurisail .deck-controls {
+  gap: 3px;
+  margin-right: -10px;
+}
+.aurisail .deck-controls .primary {
+  width: 46px;
+  height: 46px;
+}
+.landing .deck .slider {
+  margin: 8px 0 0;
+  --track: linear-gradient(to right, currentColor var(--fill), #19232138 var(--fill)) center/100% 3px
+    no-repeat;
+}
+.landing .deck .slider::-webkit-slider-thumb {
+  height: 11px;
+  width: 11px;
+  margin-top: 2.5px;
+}
+.landing .deck-meta {
+  color: var(--muted);
+  font-size: 0.73em;
+  font-weight: 650;
+}
+.deck-meta .row {
+  gap: 6px;
+}
+.landing-foot {
+  padding-block: 25px 34px;
+  border-top: 1px solid var(--border);
+  color: #454b48;
+}
+.landing-foot span {
+  font-size: 0.83em;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-weight: 640;
+}
+.landing-foot i {
+  width: 3px;
+  height: 3px;
+  background: currentColor;
+  border-radius: 50%;
+}
+.landing .feature-intro {
+  background: #152421;
+  color: #f6f4ef;
+  padding-block: clamp(64px, 9vw, 140px);
+}
+.aurisail.landing h2 {
+  font-size: clamp(2.5em, 5vw, 5em);
+  margin: 0;
+}
+.landing .feature-intro em {
+  color: #ffac82;
+}
+.selling {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 5vw;
+  gap: 6vw;
+}
+.selling article {
+  border-top: 1px solid #ffffff36;
+  padding-top: 32px;
+}
+.selling svg {
+  color: #ffac82;
+  width: 30px;
+  height: 30px;
+}
+.selling h3 {
+  margin: 24px 0 12px;
+  font-size: 1.45em;
+}
+.selling p {
+  color: #d2dfdb;
+  max-width: 39ch;
+}
+.install-area {
+  display: grid;
+  grid-template-columns: 1.9fr 1fr;
+  gap: 40px;
+  padding-block: clamp(64px, 8vw, 140px);
+}
+.install-area p {
+  margin: 14px 0 28px;
+  color: var(--muted);
+}
+.install-area details {
+  margin-left: 10px;
+  max-width: 24em;
+}
+.private-links a {
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 0;
+  gap: 12px;
+}
+.landing footer {
+  padding-block: 30px;
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+  font-size: 0.92em;
+}
+.landing footer .brand {
+  margin-inline-end: 18px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .landing a:hover,
+  .landing summary:hover {
+    color: var(--rust);
+  }
+  .record-plot:has(.sleeve:hover) .disc {
+    translate: 2%;
+  }
+  .aurisail .record-plot .sleeve:hover {
+    transform: translateY(-3px);
+  }
+}
+@media (max-width: 980px) {
+  .aurisail.landing {
+    --rim: 5vw;
+  }
+  .landing .actions {
+    gap: 10px;
+  }
+  .aurisail .landing-front .actions .btn {
+    font-size: 0.88em;
+    padding: 13px 18px;
+    min-height: 48px;
+  }
+  .landing .deck {
+    width: 100%;
+  }
+  .landing .deck-count {
+    display: none;
+  }
+}
+@media (max-width: 790px) {
+  .landing-front {
+    min-height: 0;
+  }
+  .aurisail .landing-nav {
+    grid-template-columns: 1fr auto;
+    padding-block: 18px;
+  }
+  .landing-nav nav.row {
+    display: none;
+  }
+  .landing .hero {
+    grid-template-columns: 1fr;
+    padding-block: 42px 38px;
+    gap: 54px;
+  }
+  .intro {
+    padding: 0;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .landing .hero h1 {
+    font-size: clamp(3.7em, 13vw, 6.6em);
+    margin: 0.42em 0 0.17em;
+  }
+  .landing .hero .eyebrow {
+    font-size: 0.65em;
+  }
+  .intro p {
+    max-width: 25em;
+  }
+  .landing .actions {
+    justify-content: center;
+  }
+  .landing .sampler {
+    max-width: 470px;
+    width: 92%;
+  }
+  .landing .deck {
+    margin-top: 30px;
+  }
+  .landing .selling,
+  .install-area {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .landing .selling {
+    margin-top: 40px;
+  }
+  .landing .selling p {
+    max-width: 100%;
+  }
+  .landing-foot a {
+    display: none;
+  }
+  .landing .landing-foot {
+    justify-content: center;
+    padding-block: 24px;
+  }
+}
+@media (max-width: 490px) {
+  .landing .hero {
+    padding-block: 26px 26px;
+    gap: 42px;
+  }
+  .landing .intro p {
+    font-size: 0.97em;
+    max-width: 22em;
+  }
+  .aurisail .landing-nav .entry {
+    font-size: 0.82em;
+    min-height: 39px;
+    padding: 9px 16px;
+  }
+  .landing .brand {
+    font-size: 1.3em;
+  }
+  .aurisail .landing-front .actions .btn {
+    font-size: 0.84em;
+    padding: 12px 15px;
+    gap: 7px;
+    min-height: 45px;
+  }
+  .landing .actions {
+    margin-top: 24px;
+  }
+  .landing .deck-controls {
+    gap: 0;
+  }
+  .landing .deck-controls .primary {
+    width: 40px;
+    height: 40px;
+    min-height: 40px;
+  }
+  .landing .deck-controls .icon-button:not(.primary) {
+    width: 34px;
+  }
+  .landing .track-info strong {
+    font-size: 0.94em;
+  }
+  .landing .deck {
+    font-size: 0.94em;
+  }
+  .landing .deck .slider {
+    margin-top: 5px;
+  }
+  .landing .landing-foot span {
+    gap: 8px;
+    font-size: 0.75em;
+  }
+}
+@media (max-width: 360px) {
+  .landing .hero h1 {
+    font-size: 16vw;
+  }
+  .aurisail .landing-front .actions .btn {
+    font-size: 0.78em;
+    padding-inline: 12px;
+  }
+  .landing .hero .eyebrow {
+    font-size: 0.58em;
+  }
+}

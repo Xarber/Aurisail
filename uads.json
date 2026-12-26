@@ -33,11 +33,11 @@
   "features": {
     "pwa": {
       "required": true,
-      "state": "pending"
+      "state": "partial"
     },
     "landingPage": {
       "required": true,
-      "state": "pending"
+      "state": "implemented"
     },
     "onboarding": {
       "required": true,
@@ -57,11 +57,11 @@
     },
     "sampleData": {
       "required": true,
-      "state": "pending"
+      "state": "partial"
     },
     "animations": {
       "required": true,
-      "state": "pending"
+      "state": "partial"
     },
     "plugins": {
       "required": true,

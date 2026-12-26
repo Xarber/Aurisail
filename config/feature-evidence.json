@@ -15,34 +15,6 @@
   },
   {
     "ids": [
-      "UI-33",
-      "UI-34",
-      "UI-36"
-    ],
-    "scope": "Playback adapter with restricted controls and a sanitized read-only queue",
-    "paths": [
-      "packages/spotify-adapter/index.ts",
-      "tests/player.test.ts"
-    ],
-    "check": "Verify host controls, wrapper event names, buffering, seek precision, Connect and unavailable actions on each target.",
-    "remaining": "Connect the queue to presentation and add selection only where supported."
-  },
-  {
-    "ids": [
-      "UI-50",
-      "UI-51",
-      "UI-52"
-    ],
-    "scope": "Bounded, opt-in block policy and wall-clock sleep timer logic",
-    "paths": [
-      "packages/player-core/player.ts",
-      "tests/player.test.ts"
-    ],
-    "check": "Verify explicit lists and pause timing on a compatible desktop and on resume.",
-    "remaining": "Integrate the policy and timer into user controls."
-  },
-  {
-    "ids": [
       "RP-11",
       "RP-12"
     ],
@@ -79,14 +51,171 @@
   },
   {
     "ids": [
-      "PO-04"
+      "UI-01",
+      "UI-02",
+      "UI-03",
+      "UI-04",
+      "UI-05",
+      "UI-06",
+      "UI-07",
+      "UI-08",
+      "UI-09",
+      "UI-10",
+      "UI-11"
     ],
-    "scope": "Local media rate with optional pitch link and isolated episode preview controls",
+    "scope": "Glass or solid surfaces, black and system themes, accents, local fonts, icon treatments, selection and color previews",
     "paths": [
-      "packages/player-core/local.ts",
-      "tests/local.test.ts"
+      "packages/ui/settings.tsx",
+      "packages/ui/Shell.tsx",
+      "packages/ui/base.css"
     ],
-    "check": "Test browser codecs, rate range and pitch preservation on desktop. Spotify episode speed is controlled by its own client.",
-    "remaining": "An authorized Spotify episode speed setter remains unavailable."
+    "check": "Check every appearance, high contrast, imported fonts, low transparency and blank artwork on all desktops.",
+    "remaining": "Stock Spotify keeps its own settings. The icon treatments currently affect the in-app mark. Live asset color sampling is separate."
+  },
+  {
+    "ids": [
+      "UI-12",
+      "UI-14",
+      "UI-15",
+      "UI-16",
+      "UI-17",
+      "UI-18",
+      "UI-19",
+      "UI-20",
+      "UI-21",
+      "UI-22",
+      "UI-23",
+      "UI-24"
+    ],
+    "scope": "Local shelves, search, filters, top results, entity pages, dates, follows and favorites for visible items",
+    "paths": [
+      "packages/ui/browse.tsx",
+      "packages/ui/dialogs.tsx",
+      "packages/settings/library.ts"
+    ],
+    "check": "Try a large real collection with overlapping album names, short and long titles, missing artist info and RTL text.",
+    "remaining": "Catalog-wide access, DJ and native Mix, provider popularity and host write actions require an authorized source. Producer and artist pictures depend on user assets."
+  },
+  {
+    "ids": [
+      "UI-26",
+      "UI-28",
+      "UI-29",
+      "UI-30",
+      "UI-31",
+      "UI-33",
+      "UI-34",
+      "UI-35",
+      "UI-36",
+      "UI-41"
+    ],
+    "scope": "Now Playing, context actions, pinning, compact and full controls, seek, queue, browser output selection and layouts",
+    "paths": [
+      "packages/ui/transport.tsx",
+      "packages/ui/dialogs.tsx",
+      "packages/spotify-adapter/index.ts",
+      "tests/browser/room.spec.ts"
+    ],
+    "check": "Test touch expansion, drag release, focus transfer and a real audio output chooser on supported systems. Verify host restrictions.",
+    "remaining": "Queue selection is limited to controllable sources. Device switching for Spotify stays in the client. Improve shared-element transitions and touch expand/dismiss."
+  },
+  {
+    "ids": [
+      "UI-37",
+      "UI-38",
+      "UI-39",
+      "UI-40",
+      "UI-42",
+      "UI-43",
+      "UI-44",
+      "UI-45",
+      "UI-46",
+      "UI-47",
+      "UI-48",
+      "UI-49",
+      "UI-53",
+      "UI-54"
+    ],
+    "scope": "Content toggles, editable navigation, input shortcuts, grouped search, immediate previews, core label translations and adaptive motion",
+    "paths": [
+      "packages/ui/navigation.tsx",
+      "packages/ui/settings.tsx",
+      "packages/ui/language.tsx",
+      "packages/ui/room.css",
+      "tests/browser/room.spec.ts"
+    ],
+    "check": "Check with a screen reader, increased text scale and high-contrast settings on each OS.",
+    "remaining": "Translation coverage outside navigation and playback is incomplete. Collapse on scroll is desktop-only. New-option badges and finer per-page controls remain."
+  },
+  {
+    "ids": [
+      "UI-50",
+      "UI-51",
+      "UI-52",
+      "PO-06"
+    ],
+    "scope": "Block actions, per-source guard and configurable timer with restriction handling",
+    "paths": [
+      "packages/ui/dialogs.tsx",
+      "packages/ui/lifecycle.tsx",
+      "tests/player.test.ts"
+    ],
+    "check": "Test host resumption, duplicate names, suspension and sleep expiration."
+  },
+  {
+    "ids": [
+      "UI-55"
+    ],
+    "scope": "Optional shadow-root Spicetify overlay, independent host registrations, stock fallback and teardown",
+    "paths": [
+      "apps/spotify-extension/mount.tsx",
+      "tests/fixtures/host.ts",
+      "tests/browser/room.spec.ts"
+    ],
+    "check": "Verify install and return to stock in compatible Spotify builds with other extensions."
+  },
+  {
+    "ids": [
+      "PO-01",
+      "PO-02",
+      "PO-03",
+      "PO-04",
+      "PO-05",
+      "PO-09"
+    ],
+    "scope": "Local episode and show groups, dedicated transport, previews, local speed, skips and queue",
+    "paths": [
+      "packages/ui/browse.tsx",
+      "packages/ui/transport.tsx",
+      "packages/player-core/local.ts"
+    ],
+    "check": "Play multiple authorized episodes and verify browser codecs, durations, queue integrity and host restrictions.",
+    "remaining": "Host speed setter and richer per-episode details are outstanding."
+  },
+  {
+    "ids": [
+      "MT-08",
+      "MT-18"
+    ],
+    "scope": "Optional modules and no automatic analytics or crash transmission",
+    "paths": [
+      "packages/ui/settings.tsx",
+      "packages/ui/Shell.tsx"
+    ],
+    "check": "Check disabled states on every target and inspect outgoing requests.",
+    "remaining": "Wire module switches to each new capability as it lands."
+  },
+  {
+    "ids": [
+      "MT-22"
+    ],
+    "scope": "Root landing, install prompts where supported, remembered entry and source links",
+    "paths": [
+      "apps/remote-player/Landing.tsx",
+      "apps/remote-player/main.tsx",
+      "tests/browser/room.spec.ts"
+    ],
+    "check": "Verify Add to Home Screen and installed-mode behavior.",
+    "remaining": "Connect to a validated release feed, offline shell and install lifecycle."
   }
 ]

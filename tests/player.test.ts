@@ -289,6 +289,13 @@ describe('playback clock', () => {
       controls: ['next'],
     });
     expect(guard.check(idle(), [], [])).toBe(false);
+    const local = { ...song('f'), track: { ...(tracks[0] as Track), id: 'f', kind: 'local' as const } };
+    expect(guard.check(local, [], [])).toBe(false);
+    expect(guard.check(local, ['f'], [])).toBe(true);
+    expect(
+      guard.check({ ...local, track: { ...local.track, id: 'e', kind: 'episode' } }, ['e'], []),
+    ).toBe(false);
+    expect(guard.check(song('reset'), [], [])).toBe(false);
     expect(guard.check(song('1'), ['1'], [])).toBe(true);
     expect(guard.check(song('1'), ['1'], [])).toBe(false);
     for (let i = 2; i <= 5; i++) expect(guard.check(song(String(i)), [], [' river '])).toBe(true);

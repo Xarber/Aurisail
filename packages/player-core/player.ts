@@ -92,17 +92,18 @@ export class BlockGuard {
   private attempts = 0;
   check(frame: Frame, tracks: readonly string[], artists: readonly string[]) {
     const t = frame.track;
-    if (!t || !frame.playing || t.kind !== 'track' || this.last === t.id) return false;
-    this.last = t.id;
+    if (!t || !frame.playing || t.kind === 'episode' || this.last === t.id) return false;
     const blocked =
       tracks.includes(t.id) ||
       (!!t.artist &&
         artists.some((a) => a.trim() && a.trim().toLowerCase() === t.artist?.trim().toLowerCase()));
     if (!blocked) {
       this.attempts = 0;
+      this.last = undefined;
       return false;
     }
     if (!frame.controls.includes('next') || this.attempts >= 5) return false;
+    this.last = t.id;
     this.attempts++;
     return true;
   }

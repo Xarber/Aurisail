@@ -14,3 +14,4 @@ Original work is AGPL-3.0-only. Distribution and real-client verification are se
 - [Operations](operations/MONITORING.md), [incident handling](operations/INCIDENTS.md) and [recovery](operations/DISASTER_RECOVERY.md)
 - [Installation](INSTALLATION.md) and [playback sources](features/player.md)
 - [Data model](DATA_MODEL.md)
+- [Listening room](features/room.md) and [browser checks](reports/01-room.md)
