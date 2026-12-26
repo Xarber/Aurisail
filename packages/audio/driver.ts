@@ -14,6 +14,10 @@ export interface Meter {
   limiting?: number;
   invalid?: number;
   missed?: number;
+  gaps?: number;
+  skipped?: number;
+  blocks?: number;
+  processed?: number;
 }
 export class Monitor {
   private value: Meter = { rate: 48000 };

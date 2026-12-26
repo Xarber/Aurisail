@@ -437,16 +437,21 @@ function Level({ value, label }: { value?: number; label: string }) {
   );
 }
 export function Levels() {
-  const { monitor, state } = useAudio();
+  const { monitor, state, device } = useAudio();
   const m = useSyncExternalStore(monitor.subscribe, monitor.snapshot);
   const frames = (n?: number) => (n === undefined ? '—' : `${((1000 * n) / m.rate).toFixed(2)} ms`);
   const stats = [
     ['Sample rate', state === 'active' ? `${m.rate / 1000} kHz` : '—'],
-    ['Render block', m.frames === undefined ? '—' : `${m.frames} frames`],
-    ['Worklet buffer', frames(m.delay)],
+    [device ? 'Meter window' : 'Render block', m.frames === undefined ? '—' : `${m.frames} frames`],
+    device ? ['Blocks processed', m.blocks ?? '—'] : ['Worklet buffer', frames(m.delay)],
     ['Algorithmic delay', frames(m.latency)],
-    ['Device estimate', m.deviceDelay === undefined ? '—' : `${(m.deviceDelay * 1000).toFixed(2)} ms`],
-    ['Missed blocks', m.missed ?? '—'],
+    device
+      ? ['Skipped readings', m.skipped ?? '—']
+      : [
+          'Device estimate',
+          m.deviceDelay === undefined ? '—' : `${(m.deviceDelay * 1000).toFixed(2)} ms`,
+        ],
+    device ? ['Discontinuities', m.gaps ?? '—'] : ['Missed blocks', m.missed ?? '—'],
     ['Invalid frames', m.invalid ?? '—'],
     ['RMS', power(m.rms)],
     ['Compression', m.compression === undefined ? '—' : db(m.compression)],
@@ -475,8 +480,9 @@ export function Levels() {
           ))}
         </dl>
         <small>
-          Measurements appear during local playback. Device timing is a browser estimate. Delays exclude
-          source decoding.
+          {device
+            ? 'Only the latest signal measurement is shown. Delay excludes input and output buffers.'
+            : 'Measurements appear during local playback. Device timing is a browser estimate. Delays exclude source decoding.'}
         </small>
       </Fold>
     </div>

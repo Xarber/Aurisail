@@ -18,6 +18,7 @@ import {
   Settings2,
 } from 'lucide-react';
 import { useAudio } from './provider.tsx';
+import { Devices } from './Devices.tsx';
 import { Equalizer } from './Equalizer.tsx';
 import { Master, Dynamics, Space, Chain } from './Rack.tsx';
 import {
@@ -296,7 +297,8 @@ function Programs() {
 }
 export default function SoundDesk() {
   const { preferences, player, go, open, local } = useRoom();
-  const { canUse, canDesign, rate, preview, state, start, error, audio, filter } = useAudio();
+  const { canUse, canDesign, rate, preview, state, start, error, audio, filter, device, desktop } =
+    useAudio();
   const [index, show] = useState(0);
   const [, , View] = views[index] ?? views[0];
   const needsFilter = audio.convolution > 0 && !filter;
@@ -327,7 +329,7 @@ export default function SoundDesk() {
                   ? 'Audio effects'
                   : 'Design only'}
           </strong>
-          {canUse && (
+          {(canUse || device) && (
             <Toggle
               label="Audio effects"
               disabled={state === 'off' && needsFilter}
@@ -337,13 +339,17 @@ export default function SoundDesk() {
           )}
         </div>
         <p>
-          {canUse
-            ? 'Local files only. Start at low volume.'
-            : player.source === 'preview'
-              ? 'Silent demo. Choose a file outside the demo to listen.'
-              : !local
-                ? 'Use the companion with your own audio files.'
-                : 'Use a secure browser with Web Audio support.'}
+          {device
+            ? `${device.source} → ${device.output} · ${device.rate / 1000} kHz`
+            : desktop
+              ? 'Choose an app or use the switch for local files. Start at low volume.'
+              : canUse
+                ? 'Local files only. Start at low volume.'
+                : player.source === 'preview'
+                  ? 'Silent demo. Choose a file outside the demo to listen.'
+                  : !local
+                    ? 'Use the companion with your own audio files.'
+                    : 'Use a secure browser with Web Audio support.'}
         </p>
         <div className="cluster">
           {canDesign && state === 'off' && (
@@ -356,7 +362,8 @@ export default function SoundDesk() {
               change={(v) => preview(Number(v))}
             />
           )}
-          {local && (
+          <Devices />
+          {local && !device && (
             <Button icon={Speaker} onClick={() => open({ type: 'output' })}>
               Output
             </Button>

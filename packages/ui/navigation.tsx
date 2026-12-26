@@ -19,12 +19,14 @@ import {
   FileAudio,
   X,
   AudioLines,
+  Square,
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { destinations, type Page, type Tab } from '../settings/index.ts';
 import { useRoom } from './context.tsx';
 import { IconButton, Button, Modal } from './primitives.tsx';
 import { Logo } from './assets.tsx';
+import { useAudio } from '../audio/provider.tsx';
 export const pageLabels: Record<Page, string> = {
   home: 'Home',
   search: 'Search',
@@ -103,6 +105,7 @@ function NavItem({ tab }: { tab: Tab }) {
 export function Navigation({ landing, hidden }: { landing?: () => void; hidden: boolean }) {
   const { preferences: p, route, player, demo, t, go, back, close, local, open } = useRoom();
   const [menu, set] = useState(false);
+  const { desktop, device } = useAudio();
   const sample = player.source === 'preview';
   const badge = {
     preview: 'Silent demo',
@@ -118,7 +121,7 @@ export function Navigation({ landing, hidden }: { landing?: () => void; hidden: 
   const logo = <Logo icon={p.appearance.icon} />;
   return (
     <>
-      <header className={`topbar ${hidden ? 'tucked' : ''}`}>
+      <header className={`topbar ${hidden && !device ? 'tucked' : ''}`}>
         <div className="row left-cluster">
           {route.page !== 'home' && (
             <IconButton className="back" label={t('Back')} icon={ChevronLeft} onClick={back} />
@@ -137,7 +140,16 @@ export function Navigation({ landing, hidden }: { landing?: () => void; hidden: 
           ))}
         </nav>
         <div className="row tools">
-          {sample ? (
+          {device && desktop ? (
+            <Button
+              icon={Square}
+              className="stop-device"
+              aria-label="Stop application audio"
+              onClick={desktop.stop}
+            >
+              Stop
+            </Button>
+          ) : sample ? (
             <Button className="demo-close" onClick={() => demo(false)} icon={X}>
               {t('Exit demo')}
             </Button>

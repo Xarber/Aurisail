@@ -10,6 +10,7 @@ import { createRenderer } from '../shader-engine/engine.ts';
 import { makeTexture, flatTexture, type Renderer } from '../shader-engine/renderer.ts';
 import { controls, type Surface } from '../shader-engine/manifest.ts';
 import { Pacing, pixelSize, pack, phrases, type Vector } from '../shader-engine/frame.ts';
+import { useAudio } from '../audio/provider.tsx';
 import { type Spectrum, simulated, silence } from '../shader-engine/audio.ts';
 import { floatCount } from '../shader-engine/program.ts';
 import { useVisuals } from './provider.tsx';
@@ -92,6 +93,7 @@ function useRenderer(element: RefObject<HTMLDivElement | null>, report: (error: 
 const none = silence();
 export function EffectCanvas({ source, values, surface, paused, observe, compiled }: Props) {
   const { preferences, frame, player, active, local, note } = useRoom();
+  const { desktop } = useAudio();
   const { settings, tilt } = useVisuals();
   const { entry, advance } = useLyrics();
   const { view } = useArt();
@@ -130,6 +132,7 @@ export function EffectCanvas({ source, values, surface, paused, observe, compile
     advance,
     palette,
     local,
+    desktop,
     sample: player.source === 'preview',
     animate,
     active,
@@ -246,7 +249,9 @@ export function EffectCanvas({ source, values, surface, paused, observe, compile
       const ms = estimate(clockNow.frame, Math.min(350, performance.now() - clockNow.at));
       const spectrum = live.sample
         ? simulated(ms)
-        : (live.local?.bus.spectrum(performance.now()) ?? none);
+        : (live.desktop?.spectrum(performance.now()) ??
+          live.local?.bus.spectrum(performance.now()) ??
+          none);
       const phase = live.line(ms + live.advance);
       pack(uniforms, time, delta, w, h, {
         frame: { ...clockNow.frame, position: ms },

@@ -40,3 +40,4 @@
 - AS-04 after c83b11d — Windows WASAPI source and tested portable clock bridge. Intel/ARM64 Windows SDK checks and real virtual endpoints remain unverified. Next PipeWire.
 - AS-04 after d47b543 — Linux adapters and sanitizer tests. See reports/04-audio.md. Continue native controller and SQLite profiles while waiting for the platform test allowance.
 - AS-04 after f98411b — controller, SQLite profile association, expires-on-disconnect ownership and consent boundary passed seven synthetic Rust cases. Continue frontend integration, then link the real desktop shell alongside AS-06.
+- AS-04 after c843f3e — desktop control components tested via an isolated injected port. Native command binding and prompt require the Tauri host in AS-06. Continue SG model review and AS-05 implementation independently.

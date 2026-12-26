@@ -472,3 +472,76 @@
     background: var(--hover);
   }
 }
+
+.aurisail .device-picker.stack {
+  gap: 11px;
+}
+.aurisail .device-picker .stack {
+  gap: 8px;
+}
+.aurisail .device-picker .spread {
+  flex-wrap: wrap;
+}
+.aurisail .device-picker > .field {
+  padding-inline: 0;
+  padding-block: 10px;
+  border-block: 1px solid var(--border);
+}
+.aurisail .device-picker select {
+  width: 100%;
+  max-width: 100%;
+  text-overflow: ellipsis;
+}
+.aurisail .device-picker :is(label, div) {
+  min-width: 0;
+}
+.aurisail .device-picker .accept {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+  font-size: 0.92em;
+  line-height: 1.55;
+}
+.aurisail .device-picker .accept input {
+  flex: none;
+  inline-size: 20px;
+  block-size: 20px;
+  accent-color: var(--accent);
+}
+.aurisail .device-picker summary {
+  padding-block: 7px;
+  font-size: 0.9em;
+  cursor: pointer;
+  font-weight: 650;
+}
+.aurisail .device-profile summary svg {
+  display: inline-block;
+  vertical-align: middle;
+  margin-inline: 4px;
+}
+.aurisail .device-picker details p {
+  line-height: 1.6;
+  font-size: 0.92em;
+}
+.aurisail .tools .btn.stop-device {
+  background: var(--ink);
+  color: var(--bg);
+  padding-inline: 13px;
+  font-size: 0.86em;
+}
+.aurisail .stop-device svg {
+  fill: currentColor;
+}
+.aurisail .rack-banner p {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 500px) {
+  .aurisail .tools .btn.stop-device {
+    font-size: 0;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+  }
+}

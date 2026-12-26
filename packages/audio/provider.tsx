@@ -1,9 +1,28 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type ReactNode,
+} from 'react';
 import { useRoom } from '../ui/context.tsx';
 import { message } from '../ui/assets.tsx';
 import { useStored } from '../ui/storage.tsx';
 import { AudioLink, Monitor } from './driver.ts';
+import {
+  NativeDesk,
+  type AudioPort,
+  type NativeSnapshot,
+  type Inventory,
+  type Selection,
+} from './native.ts';
+export const DesktopAudioPort = createContext<AudioPort | undefined>(undefined);
+const emptySubscribe = () => () => {};
+const noRoute = () => undefined;
 import {
   audioSettings,
   deviceKey,
@@ -16,6 +35,9 @@ import {
 } from './model.ts';
 
 interface SoundRoom {
+  desktop?: NativeDesk;
+  device?: NativeSnapshot;
+  begin: (devices: Inventory, pick: Selection) => Promise<void>;
   state: 'off' | 'starting' | 'active';
   start: (on: boolean) => void;
   canUse: boolean;
@@ -68,6 +90,51 @@ export function AudioProvider({ children }: { children: ReactNode }) {
   const canUse =
     canDesign && !!local && typeof AudioWorkletNode !== 'undefined' && globalThis.isSecureContext;
   const audio = info.current;
+  const port = useContext(DesktopAudioPort);
+  const allowNative = !!port && allowed && !sample && runtime === 'native' && player.source !== 'remote';
+  const desktop = useMemo(
+    () => (allowNative && port ? new NativeDesk(port, note) : undefined),
+    [port, allowNative, note],
+  );
+  const native = useSyncExternalStore(
+    desktop?.subscribe ?? emptySubscribe,
+    desktop?.snapshot ?? noRoute,
+  );
+  useEffect(() => {
+    if (!desktop) return;
+    const stop = () => desktop.stop();
+    const play = () => {
+      if (desktop.snapshot()) {
+        stop();
+        note('Application audio stopped for local file playback.');
+      }
+    };
+    local?.audio.addEventListener('play', play);
+    window.addEventListener('pagehide', stop);
+    return () => {
+      local?.audio.removeEventListener('play', play);
+      window.removeEventListener('pagehide', stop);
+      stop();
+    };
+  }, [desktop, local, note]);
+  useEffect(() => {
+    if (!desktop || native?.state !== 'active') return;
+    if (native.analysis && !preferences.modules.visuals) void desktop.change('revokeAnalysis');
+    const timer = setTimeout(() => void desktop.adjust(audio, filter?.data), 40);
+    return () => clearTimeout(timer);
+  }, [native?.state, desktop, audio, filter, native?.analysis, preferences.modules.visuals]);
+  async function begin(devices: Inventory, pick: Selection) {
+    if (!desktop || link.current || (local && !local.audio.paused))
+      throw Error('Pause local playback and turn off file effects first.');
+    const output = devices.choices[pick.output];
+    if (output) preview(output.rate);
+    await desktop.begin(
+      devices,
+      { ...pick, analysis: pick.analysis && preferences.modules.visuals },
+      audio,
+      filter?.data,
+    );
+  }
   function save(v: Shelf) {
     if (sample) {
       const parsed = shelf.safeParse(v);
@@ -160,13 +227,14 @@ export function AudioProvider({ children }: { children: ReactNode }) {
   }, [state, audio, filter, visible, rate]);
 
   function stop() {
+    desktop?.stop();
     link.current?.stop();
     link.current = undefined;
     status('off');
     warn('');
   }
   function program(sound: Sound) {
-    if (state !== 'off') {
+    if (state !== 'off' || desktop?.snapshot()) {
       local?.audio.pause();
       stop();
     }
@@ -177,7 +245,7 @@ export function AudioProvider({ children }: { children: ReactNode }) {
       stop();
       return;
     }
-    if (link.current || !local || !canUse) return;
+    if (desktop?.snapshot() || link.current || !local || !canUse) return;
     warn('');
     status('starting');
     let current: AudioLink | undefined;
@@ -249,9 +317,12 @@ export function AudioProvider({ children }: { children: ReactNode }) {
   return (
     <AudioSpace.Provider
       value={{
-        state,
+        desktop,
+        device: native,
+        begin,
+        state: native?.state ?? state,
         start,
-        monitor,
+        monitor: native && desktop ? desktop.meter : monitor,
         audio,
         set,
         program,
@@ -260,8 +331,8 @@ export function AudioProvider({ children }: { children: ReactNode }) {
         library: info,
         save,
         response,
-        error,
-        rate,
+        error: native?.error ?? error,
+        rate: native?.rate ?? rate,
         preview,
         filter: filter?.name,
         load,

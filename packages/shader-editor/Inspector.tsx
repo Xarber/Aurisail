@@ -7,6 +7,7 @@ import base from '../ui/base.css?inline';
 import studio from './studio.css?inline';
 import { useRoom } from '../ui/context.tsx';
 import { type Telemetry, EffectCanvas } from './Canvas.tsx';
+import { useAudio } from '../audio/provider.tsx';
 import { useVisuals } from './provider.tsx';
 import { readings, type Visuals } from './settings.ts';
 const names = {
@@ -146,11 +147,32 @@ export function PreviewWindow({
 }
 export function Inputs() {
   const { local, player } = useRoom();
+  const { desktop, device } = useAudio();
   const { sensor, sense, analysis, analyse } = useVisuals();
   const sample = player.source === 'preview';
   return (
     <>
-      {local && (
+      {device && desktop && (
+        <Field
+          label="Application audio"
+          icon={Waves}
+          hint={
+            device.analysis
+              ? 'Frequency levels stay on this computer.'
+              : 'Restart the route in Sound desk to enable analysis.'
+          }
+        >
+          {device.analysis && (
+            <Toggle
+              label="Application analysis"
+              checked
+              disabled={device.state !== 'active'}
+              change={() => void desktop.change('revokeAnalysis')}
+            />
+          )}
+        </Field>
+      )}
+      {local && !device && (
         <Field
           icon={Waves}
           label="Analyze local files"
@@ -175,7 +197,7 @@ export function Inputs() {
           <Toggle label="Device tilt" checked={sensor} change={sense} />
         </Field>
       )}
-      {!sample && !local && (
+      {!sample && !local && !device && (
         <Field
           label="Playback clock"
           icon={Activity}

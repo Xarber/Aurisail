@@ -615,22 +615,6 @@
   },
   {
     "ids": [
-      "AU-27",
-      "AU-36"
-    ],
-    "scope": "Session-local worker and worklet with no recording, explicit activation, block deadlines, peak, invalid frames, overload and algorithm delay reporting",
-    "paths": [
-      "crates/dsp-web/src/lib.rs",
-      "public/audio/worklet.mjs",
-      "public/audio/pipeline.mjs",
-      "packages/audio/driver.ts",
-      "tests/browser/dsp.spec.ts"
-    ],
-    "check": "Verify privacy, lifecycle, missed blocks and timing under sleep and high load for each target.",
-    "remaining": "Native consent and teardown still require separate evidence."
-  },
-  {
-    "ids": [
       "AU-28",
       "AU-29"
     ],
@@ -704,9 +688,31 @@
       "packages/audio/model.ts",
       "crates/daemon/src/profiles.rs",
       "crates/daemon/src/session.rs",
-      "crates/daemon/src/tests.rs"
+      "crates/daemon/src/tests.rs",
+      "packages/audio/Devices.tsx",
+      "tests/browser/native-audio.spec.ts"
     ],
     "check": "Select two physical outputs, switch default, reconnect, check profile and revision conflicts on each native platform.",
-    "remaining": "Native picker integration and real route testing pending."
+    "remaining": "Tauri binding, prompt and hardware testing pending."
+  },
+  {
+    "ids": [
+      "AU-27",
+      "AU-36"
+    ],
+    "scope": "Session-local worker and worklet, native controller lease and guarded activation, peak and discontinuity readings with no recorded samples",
+    "paths": [
+      "crates/dsp-web/src/lib.rs",
+      "public/audio/worklet.mjs",
+      "public/audio/pipeline.mjs",
+      "packages/audio/driver.ts",
+      "tests/browser/dsp.spec.ts",
+      "packages/audio/native.ts",
+      "crates/daemon/src/lib.rs",
+      "crates/audio-io/src/callback.rs",
+      "tests/native.test.ts"
+    ],
+    "check": "Verify physical routing, interruptions, signal accuracy, performance, sleep and disconnection on each target.",
+    "remaining": "Tauri binding, prompt and hardware testing pending."
   }
 ]

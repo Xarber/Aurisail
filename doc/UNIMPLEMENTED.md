@@ -21,11 +21,11 @@ Only missing portions appear below. Explicit historical exclusions stay in the m
 - AU-06, AU-07, AU-08, AU-09, AU-10, AU-11, AU-14 — Native route validation. No third-party correction collection bundled.
 - AU-01, AU-02, AU-03, AU-04, AU-05, AU-15, AU-16, AU-17, AU-18, AU-19, AU-22, AU-25, AU-26 — Native audio routing pending.
 - AU-20, AU-23, AU-24 — System default represented by one profile. Endpoint selection is conditional on browser capability.
-- AU-27, AU-36 — Native consent and teardown still require separate evidence.
 - AU-28, AU-29 — Wire shared controller and native picker.
 - AU-30 — Requires installed cable and explicit confirmation of isolated routing.
 - AU-31, AU-32 — Requires an installed non-default endpoint. No whole-device capture or automatic Windows policy changes.
-- AU-21 — Native picker integration and real route testing pending.
+- AU-21 — Tauri binding, prompt and hardware testing pending.
+- AU-27, AU-36 — Tauri binding, prompt and hardware testing pending.
 - UI-13 · D — Larger Home top picks and DJ player styling
 - UI-25 · D — Save and native download progress affordances
 - UI-27 · DP — Unified background, shader and cover chooser
