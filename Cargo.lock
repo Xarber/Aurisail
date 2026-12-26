@@ -62,10 +62,19 @@ dependencies = [
 name = "aurisail-dsp"
 version = "0.1.0-dev.1"
 dependencies = [
+ "aurisail-vocal-separation",
  "rtrb",
  "rustfft",
  "serde",
  "serde_json",
+]
+
+[[package]]
+name = "aurisail-vocal-separation"
+version = "0.1.0-dev.1"
+dependencies = [
+ "rustfft",
+ "serde",
 ]
 
 [[package]]

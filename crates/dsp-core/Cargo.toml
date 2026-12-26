@@ -9,6 +9,7 @@ license.workspace = true
 repository.workspace = true
 
 [dependencies]
+aurisail-vocal-separation = { path = "../vocal-separation" }
 rustfft.workspace = true
 rtrb.workspace = true
 serde.workspace = true

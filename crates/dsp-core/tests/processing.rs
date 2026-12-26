@@ -66,6 +66,12 @@ fn populated() -> Parameters {
         },
         bands: vec![Band::peak(4000., -3., 1.4)],
         pitch: 3.,
+        voice: Voice {
+            model: VoiceModel::Focus,
+            mode: VoiceMode::Mix,
+            level: 0.43,
+            azimuth: -22.,
+        },
         azimuth: 18.,
         space: 0.15,
         reverb: 0.14,
@@ -321,7 +327,7 @@ fn callback_and_swaps_never_allocate_or_free() {
         rx.process(&mut samples);
         assert!(samples.iter().all(|x| *x == [0.; 2]))
     }
-    assert_eq!(rx.latency(), 2048);
+    assert_eq!(rx.latency(), 4096);
     assert_eq!(tx.send(prepared(through())), SendStatus::Ready);
     assert_eq!(tx.send(prepared(populated())), SendStatus::Pending);
     assert_eq!(
@@ -394,8 +400,39 @@ fn callback_cost() {
     let deadline = 128. / 48.;
     let missed = times.iter().filter(|&&ms| ms > deadline).count();
     println!(
-        "4200 blocks including warmup, n=4000, 48 kHz, 128 frames, 1s stereo kernel, graphics EQ and pitch. p50 {:.4} ms p99 {:.4} ms max {:.4} ms over budget {} deadline {:.4} ms",
+        "4200 blocks including warmup, n=4000, 48 kHz, 128 frames, 1s stereo kernel, graphics EQ, Focus and pitch. p50 {:.4} ms p99 {:.4} ms max {:.4} ms over budget {} deadline {:.4} ms",
         times[1999], p99, times[3999], missed, deadline
     );
     assert!(p99 / deadline < 0.7);
+}
+
+#[test]
+fn same_voice_model_preserves_history_on_updates_and_new_model_restarts() {
+    let mut config = through();
+    config.voice.mode = VoiceMode::Mix;
+    let prepared = |s: &Parameters| Update::prepare(48000, s.clone(), None).unwrap();
+    let (mut tx, mut rx) = stream(prepared(&config));
+    let mut initial = [[0.125; 2]; 512];
+    assert_eq!(rx.process(&mut initial).latency_frames, 512);
+    assert_eq!(initial, [[0.; 2]; 512]);
+    config.voice.level = 0.5;
+    tx.send(prepared(&config));
+    let mut one = [[0.; 2]];
+    no_heap(|| {
+        rx.process(&mut one);
+    });
+    assert!((one[0][0] - 0.125).abs() < 0.001);
+    config.voice.model = VoiceModel::Focus;
+    tx.send(prepared(&config));
+    let mut next = [[0.2; 2]; 2048];
+    no_heap(|| assert_eq!(rx.process(&mut next).latency_frames, 2048));
+    assert_eq!(next, [[0.; 2]; 2048]);
+    config.voice.mode = VoiceMode::Off;
+    tx.send(prepared(&config));
+    no_heap(|| {
+        assert_eq!(rx.process(&mut next).latency_frames, 0);
+    });
+    assert_eq!(next, [[0.; 2]; 2048]);
+    config.voice.level = f32::NAN;
+    assert!(Processor::prepare(48000, config, None).is_err());
 }

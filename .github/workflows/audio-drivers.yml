@@ -61,4 +61,4 @@ jobs:
       - if: runner.os == 'Linux'
         run: sh scripts/verify-adapters.sh
       - run: rustc -vV
-      - run: cargo test --locked -p aurisail-audio-io -p aurisail-audio-analysis -p aurisail-dsp
+      - run: cargo test --locked -p aurisail-audio-io -p aurisail-audio-analysis -p aurisail-dsp -p aurisail-vocal-separation

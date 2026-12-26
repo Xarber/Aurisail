@@ -732,5 +732,38 @@
     ],
     "check": "Repeat on other CPU architectures. Check independent quality and artifacts on authorized singing.",
     "remaining": "Streaming integration and on-device model preview pending. No high-fidelity vocal quality evidence."
+  },
+  {
+    "ids": [
+      "SG-01",
+      "SG-02",
+      "SG-03",
+      "SG-07"
+    ],
+    "scope": "Optional center masking, complementary stereo residual, adjustable level and binaural placement in the shared processor.",
+    "paths": [
+      "crates/vocal-separation/src/lib.rs",
+      "crates/vocal-separation/src/mix.rs",
+      "crates/dsp-core/src/rack.rs",
+      "crates/vocal-separation/tests/synthetic.rs",
+      "doc/reports/05-sing.md"
+    ],
+    "check": "Compare both models and residual bleed at multiple rates with authorized isolated sources. Listen for clipping and processing artifacts.",
+    "remaining": "Controls, physical route validation and real-source quality review."
+  },
+  {
+    "ids": [
+      "SG-08",
+      "SG-10"
+    ],
+    "scope": "Dry signal aligned to each analysis window, discontinuity reset, same-model history transfer and additive delay reporting.",
+    "paths": [
+      "crates/vocal-separation/src/lib.rs",
+      "crates/dsp-core/src/rack.rs",
+      "crates/dsp-core/tests/processing.rs",
+      "tests/web-dsp.test.mjs"
+    ],
+    "check": "Check jumps, history, first note, last note and visible timing at each supported output rate.",
+    "remaining": "Display compensation and physical latency measurement."
   }
 ]

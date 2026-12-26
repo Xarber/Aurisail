@@ -129,3 +129,29 @@ test('the deadline discards late audio, accepts reordered arrivals and stops on 
   p.process([], [new Float32Array(8192)], 48000);
   assert.equal(events.at(-1).type, 'fault');
 });
+
+test('compiled Light and Focus share a bounded dry delay, including across mode changes', () => {
+  const engine = new Engine(compiled);
+  for (const [model, frames] of [
+    ['light', 512],
+    ['focus', 2048],
+  ]) {
+    const apply = (voice) =>
+      engine.update(48000, preset({ enabled: true, limiter: false, voice: { model, ...voice } }), true);
+    apply({ mode: 'mix' });
+    const block = new Float32Array(frames * 2).fill(0.25);
+    assert.equal(engine.process(block)[5], frames);
+    assert(block.every((v) => v === 0));
+    apply({ mode: 'mix', level: 0.42 });
+    engine.process(block);
+    assert(Math.abs(block[0] - 0.25) < 0.001);
+    assert.throws(() => apply({ mode: 'vocals', azimuth: 95 }), /position/);
+    apply({ mode: 'vocals', azimuth: -45 });
+    engine.reset();
+    block.fill(0);
+    for (let i = 0; i < 5; i++) {
+      engine.process(block);
+      assert(block.every((v) => v === 0));
+    }
+  }
+});

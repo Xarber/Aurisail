@@ -6,6 +6,7 @@ use crate::{
     patch::Node,
     space::{RoomEffect, Spatial, Tube, width},
 };
+use aurisail_vocal_separation::{Mode, Separator};
 use serde::Serialize;
 use std::mem::swap;
 
@@ -68,6 +69,7 @@ pub struct Processor {
     fir: Option<Convolver>,
     impulse: Option<Convolver>,
     pitch: Option<PitchShift>,
+    voice: Option<Separator>,
     effects: Vec<Node>,
     tube: Option<Tube>,
     spatial: Option<Spatial>,
@@ -106,6 +108,11 @@ impl Processor {
             split: p.multiband.enabled.then(|| Split::new(rate, p.multiband)),
             fir: graphic.as_ref().map(Convolver::new),
             impulse,
+            voice: if p.enabled && p.voice.mode != Mode::Off {
+                Some(Separator::prepare(rate, p.voice)?)
+            } else {
+                None
+            },
             pitch: if p.enabled && p.pitch != 0. {
                 Some(PitchShift::new(rate, p.pitch)?)
             } else {
@@ -129,9 +136,13 @@ impl Processor {
     }
     pub fn latency(&self) -> usize {
         self.pitch.as_ref().map_or(0, PitchShift::latency)
+            + self.voice.as_ref().map_or(0, Separator::latency)
     }
     pub fn reset(&mut self) {
         self.filters.reset();
+        if let Some(c) = &mut self.voice {
+            c.reset()
+        }
         if let Some(c) = &mut self.fir {
             c.reset()
         }
@@ -174,6 +185,19 @@ impl Processor {
         }
         let p = &self.parameters;
         let prev = &old.parameters;
+        // A new delay changes the phase of every downstream effect. Start
+        // those from silence when switching model, enabling or disabling.
+        if self.voice.is_some() != old.voice.is_some()
+            || (self.voice.is_some() && p.voice.model != prev.voice.model)
+        {
+            return;
+        }
+        if let Some(v) = &mut old.voice {
+            if v.set(p.voice).is_err() {
+                return;
+            }
+            swap(&mut self.voice, &mut old.voice);
+        }
         if let (Some(a), Some(b)) = (&mut self.ceiling, &old.ceiling) {
             a.transfer(b)
         }
@@ -227,6 +251,9 @@ impl Processor {
             self.left -= 1;
         }
         let knobs = &self.knob;
+        if let Some(voice) = &mut self.voice {
+            x = voice.tick(x)
+        }
         x = scale(x, knobs.pre);
         if let Some(pitch) = &mut self.pitch {
             x = pitch.tick(x)

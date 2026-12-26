@@ -142,6 +142,7 @@ pub struct Parameters {
     pub space: f32,
     pub azimuth: f32,
     pub pitch: f32,
+    pub voice: crate::Voice,
     pub patch: Vec<Step>,
 }
 impl Default for Parameters {
@@ -168,6 +169,7 @@ impl Default for Parameters {
             space: 0.,
             azimuth: 0.,
             pitch: 0.,
+            voice: Default::default(),
             patch: Vec::new(),
         }
     }
@@ -204,6 +206,7 @@ impl Parameters {
         range(self.balance, -1., 1.)?;
         range(self.azimuth, -90., 90.)?;
         range(self.pitch, -12., 12.)?;
+        self.voice.validate()?;
         for op in &self.patch {
             op.validate()?
         }

@@ -102,6 +102,14 @@ export const audioSettings = z.strictObject({
   space: fraction.default(0),
   azimuth: bound(-90, 90).default(0),
   pitch: bound(-12, 12).default(0),
+  voice: z
+    .strictObject({
+      mode: z.enum(['off', 'mix', 'instrumental', 'vocals']).default('off'),
+      model: z.enum(['light', 'focus']).default('light'),
+      level: bound(0, 1.5).default(1),
+      azimuth: bound(-90, 90).default(0),
+    })
+    .prefault({}),
   patch: z.array(instruction).max(12).default([]),
 });
 export type Sound = z.infer<typeof audioSettings>;

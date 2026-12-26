@@ -9,7 +9,7 @@
 | AS-02 | In Progress | Timed core d56cf61, providers, renderer and [Chrome checks](reports/02-lyrics.md) | Live text grants, screen reader and supported hosts unavailable. Continue related AS-06 chapters and AS-03 shaders. |
 | AS-03 | In Progress | dc1541b, 3257bdf, ff3b331 and [visual checks](reports/03-visuals.md) | Integrate native fallback and paired preview with AS-06. Check host drivers and physical inputs. |
 | AS-04 | In Progress | Rust abf257f, 3353da6 and [signal checks](reports/04-audio.md) | c843f3e controller and 1e347df frontend tested separately. Bind in AS-06, verify live devices when supplied. |
-| AS-05 | In Progress | No model or weights supplied. Source-rate limits in [limitations](LIMITATIONS.md) | Verify original spectral models and timing using generated diagnostics. |
+| AS-05 | In Progress | Original models 6d18911, [generated signal results](reports/05-sing.md) and [source-rate limits](LIMITATIONS.md) | Connect the controls, verifier and timing. Licensed real-world singing and physical latency unavailable. |
 | AS-06 | In Progress | Episode controls, chapters and local rate in [player](features/player.md) | Define role-limited ephemeral synchronization. |
 | AS-07 | Queued | No implementation yet | Validate package and data boundaries. |
 | AS-08 | Queued | No release requested | Reconcile queue before any application build. |
@@ -44,3 +44,4 @@
 - AS-04 after c843f3e — desktop control components tested via an isolated injected port. Native command binding and prompt require the Tauri host in AS-06. Continue SG model review and AS-05 implementation independently.
 - AS-09 and AS-04 — public source access verified, policy alignment 4eab779. Audio driver library checks for 1e347df passed in four native jobs. Details in reports/04-audio.md. Continue AS-05.
 - AS-05 after 0022591 — authored and trained two original masks. ORT shape, fixed-grid, bounds and digest checks passed. Continue streaming spectral processing.
+- AS-05 after 6d18911 — center extraction integrated into the shared audio library. Synthetic separation, reset and timing checks passed after correcting the initial timing comparison. Next wire controls and model transfers.

@@ -17,6 +17,7 @@ mod impulse;
 pub use convolution::{Convolver, graphic_kernel};
 pub use impulse::{Impulse, MAX_TAPS};
 
+pub use aurisail_vocal_separation::{Mode as VoiceMode, Model as VoiceModel, Settings as Voice};
 pub use config::*;
 pub use filter::{Band, CENTERS, Correction, Curve, EqDesign, FilterBank};
 
