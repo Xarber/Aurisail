@@ -77,7 +77,7 @@
     },
     "shaders": {
       "required": true,
-      "state": "pending"
+      "state": "partial"
     },
     "artwork": {
       "required": true,

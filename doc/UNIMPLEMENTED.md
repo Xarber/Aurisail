@@ -17,6 +17,7 @@ Only missing portions appear below. Explicit historical exclusions stay in the m
 - LY-17 — A standalone live Genius integration needs authorized access and terms review.
 - PO-01, PO-02, PO-03, PO-04, PO-05, PO-09 — Spicetify has no confirmed public episode rate setter. Local playback has its own source rate.
 - SG-12, SG-13, SG-14 — Spotify upstream rate control remains outside the verified host API.
+- FX-10, FX-11, FX-14, FX-15, FX-16, FX-17, FX-18 — Connect editor controls to local playback and browser surfaces.
 - UI-13 · D — Larger Home top picks and DJ player styling
 - UI-25 · D — Save and native download progress affordances
 - UI-27 · DP — Unified background, shader and cover chooser
@@ -41,20 +42,9 @@ Only missing portions appear below. Explicit historical exclusions stay in the m
 - FX-07 · DP — Browser WGSL authoring
 - FX-08 · DP — Live compiler feedback and preview
 - FX-09 · DP — Frame and uniform remote inspection
-- FX-10 · DP — Time, delta, playing, position and progress uniforms
-- FX-11 · DP — Palette uniforms
 - FX-12 · DP — Motion and orientation input
 - FX-13 · DP — Frame time, FPS and target scale
-- FX-14 · DP — GPU timing
-- FX-15 · DP — Adaptive resolution and scale controls
-- FX-16 · DP — Artwork texture sampling
-- FX-17 · D — Bass and beat reactivity
-- FX-18 · D — Spectrum bins and smoothing
-- FX-19 · DP — Versioned shader manifests
-- FX-20 · DP — Independent shader collection
-- FX-21 · DP — WebGL fallback
 - FX-22 · D — Native wgpu fallback
-- FX-23 · DP — Sandboxed diagnostics and last-good fallback
 - AU-01 · D — Master bypass with no processing
 - AU-02 · D — Post-gain
 - AU-03 · D — Output limiter

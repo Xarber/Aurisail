@@ -17,3 +17,4 @@ Original work is AGPL-3.0-only. Distribution and real-client verification are se
 - [Listening room](features/room.md) and [browser checks](reports/01-room.md)
 - [Timed text and language layers](features/lyrics.md)
 - [Local artwork and edition storage](features/artwork.md)
+- [Visual program syntax and interfaces](features/shaders.md)

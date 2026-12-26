@@ -461,5 +461,39 @@
       "tests/art-store.test.ts"
     ],
     "check": "Stress memory, offline reload, corrupt assets, IDB quota and animated clip teardown across multiple windows."
+  },
+  {
+    "ids": [
+      "FX-19",
+      "FX-20",
+      "FX-21",
+      "FX-23"
+    ],
+    "scope": "Six independent bounded WGSL recipes, GLSL generation and last-working program retention",
+    "paths": [
+      "packages/shader-engine/manifest.ts",
+      "packages/shader-engine/library.ts",
+      "tests/browser/engine.spec.ts"
+    ],
+    "check": "Exercise both drivers and loss on supported desktop webviews."
+  },
+  {
+    "ids": [
+      "FX-10",
+      "FX-11",
+      "FX-14",
+      "FX-15",
+      "FX-16",
+      "FX-17",
+      "FX-18"
+    ],
+    "scope": "Frame packing, local spectrum processing, timestamp queries, adaptive scaling and texture API",
+    "paths": [
+      "packages/shader-engine/frame.ts",
+      "packages/shader-engine/audio.ts",
+      "packages/shader-engine/webgpu.ts"
+    ],
+    "check": "Test measured inputs, pixel and power budgets on target machines.",
+    "remaining": "Connect editor controls to local playback and browser surfaces."
   }
 ]
