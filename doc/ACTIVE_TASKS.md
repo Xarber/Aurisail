@@ -26,3 +26,4 @@
 - AS-02 after aef0494 — 25 TypeScript cases passed, including seven new checks with original multilingual text. Next add storage, source selection and real rendering.
 - AS-02 after d56cf61 — five browser interactions passed individually. Disabled AMLL pre-roll after detecting a 500 ms mismatch. Next run the complete room suite, then chapter markers alongside AS-06 transcript support.
 - AS-06 and AS-05 prerequisites after eaf41a1 — grouped local file rate and podcast chapters with timed text. Chapter parsing and local source cases passed. Corrected an ambiguous Transcript option vs button test. Two Chrome cases passed including a real temporary rate change on a silent WAV, chapter seeks and editing. Next continue AS-03.
+- AS-03 after f81eafc — five artwork tests and strict checks passed. Fixed the handler test to address the actual MP4 handler field, independent of encoder metadata. Continue browser decode, edition choices and animation budget integration.

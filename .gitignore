@@ -36,3 +36,5 @@ gen/schemas/
 *.ttml
 !tests/fixtures/*.lrc
 !tests/fixtures/*.ttml
+
+!tests/fixtures/loop.mp4
