@@ -141,3 +141,16 @@ fn minimum_phase_gain_matches_log_interpolation() {
         )
     }
 }
+
+#[test]
+fn rejects_duplicate_payload_and_format_chunks_with_valid_riff_lengths() {
+    let source = wav(&[0, 64, 0, 192], 16, 2, false);
+    assert!(Impulse::decode(&source, 48000).is_ok());
+    for chunk in [&source[12..36], &source[36..]] {
+        let mut bytes = source.clone();
+        bytes.extend(chunk);
+        let len = (bytes.len() - 8) as u32;
+        bytes[4..8].copy_from_slice(&len.to_le_bytes());
+        assert!(Impulse::decode(&bytes, 48000).is_err());
+    }
+}

@@ -48,3 +48,5 @@
 
 - AS-01 and AS-06 during AS-05 — addressed browser history before continuing the Sing interface because links could display the wrong data source. See reports/01-room.md.
 - AS-05 after 57533ec — connected Sing, playback clock and model verification. Local checks and limits in reports/05-sing.md. Next AS-06 native shell and authenticated sessions.
+
+- AS-08 verification of AS-05, source CI 51931837540 failed on Linux Clippy. See reports/04-audio.md. Corrected duplicate checks, added regression cases and pinned the source check toolchain before rerunning.

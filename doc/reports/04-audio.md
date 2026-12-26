@@ -63,3 +63,7 @@ On 2026-12-26 the private UI contract, updated diagnostics, simulation and arrow
 | [Linux ARM64](https://github.com/Xarber/Aurisail/actions/runs/51929533133/job/160555232027) | aarch64-unknown-linux-gnu |
 | [Windows x64](https://github.com/Xarber/Aurisail/actions/runs/51929533133/job/160555232050) | x86_64-pc-windows-msvc |
 | [Windows ARM64](https://github.com/Xarber/Aurisail/actions/runs/51929533133/job/160555232034) | aarch64-pc-windows-msvc |
+
+### Impulse parser CI review after 10154ba
+
+[Linux source quality](https://github.com/Xarber/Aurisail/actions/runs/51931837540) stopped on Clippy 1.100.0's collapsible-match check for a duplicate WAV payload. Local Clippy 1.101.0 did not report it. Replaced the side-effecting match arms for both format and data with explicit duplicate guards. Added regression cases with corrected RIFF sizes to ensure the duplicate checks themselves fail closed. Matched CI source checks to the local 1.101.0 tools without suppressing any lint. This only pins the CI toolchain, independently of the library manifest's minimum Rust version.

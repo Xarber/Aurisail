@@ -69,16 +69,10 @@ impl Impulse {
             }
             let chunk = &rest[8..8 + n];
             match &rest[..4] {
-                b"fmt " => {
-                    if format.replace(chunk).is_some() {
-                        return Err(FORMAT);
-                    }
-                }
-                b"data" => {
-                    if data.replace(chunk).is_some() {
-                        return Err(FORMAT);
-                    }
-                }
+                b"fmt " if format.is_some() => return Err(FORMAT),
+                b"data" if data.is_some() => return Err(FORMAT),
+                b"fmt " => format = Some(chunk),
+                b"data" => data = Some(chunk),
                 _ => (),
             }
             rest = rest.get(8 + n + (n & 1)..).ok_or(FORMAT)?;
