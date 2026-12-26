@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+<defs><linearGradient id="light" x2="0.8" y2="0.9"><stop stop-color="#231c37"/><stop offset=".27" stop-color="#973659"/><stop offset=".49" stop-color="#ed8494"/><stop offset=".6" stop-color="#ffd795"/><stop offset=".77" stop-color="#d06791"/><stop offset="1" stop-color="#221133"/></linearGradient>
+<path id="petal" d="M0 0 C-380 -85 -77 -455 82 -313 S37 -88 0 0Z" fill="url(#light)"/><filter id="grain"><feTurbulence baseFrequency=".7" numOctaves="3" stitchTiles="stitch"/></filter></defs>
+<rect width="600" height="600" fill="#291434"/>
+<g transform="translate(296 288) rotate(23)"><use href="#petal" transform="rotate(0) scale(1.19)"/><use href="#petal" transform="rotate(30) scale(1.158)"/><use href="#petal" transform="rotate(60) scale(1.126)"/><use href="#petal" transform="rotate(90) scale(1.0939999999999999)"/><use href="#petal" transform="rotate(120) scale(1.0619999999999998)"/><use href="#petal" transform="rotate(150) scale(1.03)"/><use href="#petal" transform="rotate(180) scale(0.998)"/><use href="#petal" transform="rotate(210) scale(0.966)"/><use href="#petal" transform="rotate(240) scale(0.9339999999999999)"/><use href="#petal" transform="rotate(270) scale(0.9019999999999999)"/><use href="#petal" transform="rotate(300) scale(0.8699999999999999)"/><use href="#petal" transform="rotate(330) scale(0.838)"/><use href="#petal" transform="rotate(360) scale(0.8059999999999999)"/></g>
+<rect width="600" height="600" filter="url(#grain)" opacity=".16"/>
+</svg>

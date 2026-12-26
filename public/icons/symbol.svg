@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" fill="none" role="img" aria-labelledby="name">
+  <title id="name">Aurisail</title>
+  <defs>
+    <linearGradient id="depth" x1="0" x2=".8" y1="0" y2="1">
+      <stop stop-color="#293b44"/><stop offset="1" stop-color="#0b1019"/>
+    </linearGradient>
+    <linearGradient id="sunset" x1=".2" y1="0" x2=".7" y2="1">
+      <stop stop-color="#ffd59a"/><stop offset=".54" stop-color="#ff9165"/><stop offset="1" stop-color="#fc583e"/>
+    </linearGradient>
+    <linearGradient id="foam" x1=".4" y1="0" x2=".7" y2="1">
+      <stop stop-color="#f8ffe9"/><stop offset="1" stop-color="#87e7d0"/>
+    </linearGradient>
+  </defs>
+
+  <g id="record">
+    <path d="M181 613A345 345 0 1 1 847 594C759 645 668 649 605 639C600 481 556 362 514 280C492 429 411 560 321 622Q252 636 181 613Z" fill="currentColor"/>
+  </g>
+  <g id="sail" fill="currentColor">
+    <path d="M512 407Q562 550 557 631Q482 614 413 615Q476 532 512 407Z"/>
+    <path d="M207 669C446 591 559 760 818 657C773 759 688 814 625 832C488 727 327 784 207 669Z"/>
+  </g>
+  <g id="horizon" fill="currentColor"><path d="M317 772Q415 791 554 853Q419 869 317 772Z"/></g>
+
+</svg>

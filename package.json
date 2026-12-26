@@ -22,7 +22,8 @@
     "security": "node scripts/security.mjs && npm audit --audit-level=moderate",
     "quality": "npm run check:uads && npm run test:tools && npm run check:trace && npm run check:format && npm run lint && npm run typecheck && npm run coverage && node scripts/coverage.mjs && npm run security",
     "doctor": "node apps/installer/index.mjs doctor",
-    "test:tools": "node --test tests/*.test.mjs"
+    "test:tools": "node --test tests/*.test.mjs",
+    "icons": "node scripts/icons.mjs"
   },
   "dependencies": {
     "@applemusic-like-lyrics/core": "0.7.2",
