@@ -600,7 +600,6 @@
   {
     "ids": [
       "AU-20",
-      "AU-21",
       "AU-23",
       "AU-24"
     ],
@@ -695,5 +694,19 @@
       "doc/platforms/linux.md"
     ],
     "check": "Check local server, extra clients, default switch, flow control, stereo, long pauses and manual restoration on Linux."
+  },
+  {
+    "ids": [
+      "AU-21"
+    ],
+    "scope": "Local browser sink assignments and native SQLite profiles with optimistic revisions, stable PipeWire node identity and reapproval",
+    "paths": [
+      "packages/audio/model.ts",
+      "crates/daemon/src/profiles.rs",
+      "crates/daemon/src/session.rs",
+      "crates/daemon/src/tests.rs"
+    ],
+    "check": "Select two physical outputs, switch default, reconnect, check profile and revision conflicts on each native platform.",
+    "remaining": "Native picker integration and real route testing pending."
   }
 ]

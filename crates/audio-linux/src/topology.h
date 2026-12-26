@@ -7,7 +7,7 @@ enum item_kind { EMPTY, STREAM, SINK, PORT, EDGE, DEFAULT_META, GRAPH_META, HARD
 struct item {
     enum item_kind kind;
     uint32_t id, node, source, dest, first, last;
-    char serial[24], key[64], label[256], channel;
+    char serial[24], key[320], label[256], channel;
     bool sending;
 };
 

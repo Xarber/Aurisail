@@ -88,7 +88,11 @@ static void added(void *data,uint32_t id,uint32_t perms,const char *iface,uint32
         if(!label)label=get(PW_KEY_APP_NAME);
         if(!label)label=get(PW_KEY_NODE_NAME);
         if(!label||!text(value.label,sizeof(value.label),label))return;
-        snprintf(value.key,sizeof(value.key),"pw-%s:%s",value.kind==STREAM?"stream":"output",uid);
+        if(value.kind==SINK){
+            const char *device=get(PW_KEY_NODE_NAME);
+            if(!device||!*device||strlen(device)>255)return;
+            snprintf(value.key,sizeof(value.key),"pw-output:%s/%s",uid,device);
+        }else snprintf(value.key,sizeof(value.key),"pw-stream:%s",uid);
     }else if(eq(iface,PW_TYPE_INTERFACE_Port)){
         value.kind=PORT;
         value.node=number(get(PW_KEY_NODE_ID));
