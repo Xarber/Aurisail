@@ -55,7 +55,7 @@ export function check(
     'web',
   ])
     assert(project.platforms.includes(p), p);
-  assert.equal(data.distribution.visibility, 'private', 'reassess distribution authorization');
+  assert.equal(data.distribution.visibility, 'public', 'preserve authorized repository visibility');
   assert.equal(data.distribution.publicChannels.length, 0);
   const scripts = json('package.json').scripts;
   const covered = new Set();

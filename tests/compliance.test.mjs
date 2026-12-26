@@ -6,6 +6,8 @@ import { check } from '../scripts/validate-uads.mjs';
 const load = (p) => JSON.parse(readFileSync(p, 'utf8'));
 test('real manifest validates', () => assert.doesNotThrow(() => check()));
 for (const [name, mutate] of Object.entries({
+  visibility: (d) => (d.distribution.visibility = 'private'),
+  publication: (d) => d.distribution.publicChannels.push('unapproved'),
   duplicate: (d) => d.requirements.push({ ...d.requirements[0], status: 'failed' }),
   unknown: (d) => (d.requirements[0].id = 'UADS-GIT-999'),
   platform: (d) => d.project.platforms.pop(),

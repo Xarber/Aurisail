@@ -65,14 +65,14 @@
     },
     {
       "id": "UADS-GIT-001",
-      "title": "Private branches, linear promotion and signing",
+      "title": "Authorized repository visibility, branch promotion and signing",
       "sections": [
         6,
         7,
         34,
         36
       ],
-      "description": "Private branches, linear promotion and signing. Inspect branch heads, Conventional Commits and signing result.",
+      "description": "Authorized repository visibility, branch promotion and signing. Inspect branch heads, Conventional Commits and signing result.",
       "condition": "All applicable builds",
       "priority": "required",
       "verification": "Inspect branch heads, Conventional Commits and signing result",

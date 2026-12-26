@@ -2,7 +2,7 @@
 
 # Aurisail
 
-Independent listening tools for macOS, Windows, Linux and the web. This private development repository is licensed under [AGPL-3.0-only](LICENSE). Spotify is a trademark of Spotify AB. This project has no affiliation with Spotify, Chroma or Spicetify.
+Independent listening tools for macOS, Windows, Linux and the web. The source is available under [AGPL-3.0-only](LICENSE). Spotify is a trademark of Spotify AB. This project has no affiliation with Spotify, Chroma or Spicetify.
 
 Start with the [project index](doc/INDEX.md) and [implementation queue](doc/IMPLEMENTATION_QUEUE.md). This is a new project. There is no published release.
 

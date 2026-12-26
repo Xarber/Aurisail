@@ -105,7 +105,7 @@
     }
   },
   "distribution": {
-    "visibility": "private",
+    "visibility": "public",
     "branches": [
       "testing",
       "beta",

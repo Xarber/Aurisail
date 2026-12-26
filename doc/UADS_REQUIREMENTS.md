@@ -11,7 +11,7 @@ Run `npm run quality` to validate the manifest, negative fixtures, evidence inde
 | UADS-ARCH-001 | 2, 3 | Ownership boundaries and regressions | PR |
 | UADS-ARCH-002 | 13, 14 | Isolated extension boundary and storage | Security |
 | UADS-ARCH-003 | 30 | Approval and project-specific precedence | Review |
-| UADS-GIT-001 | 6, 7, 34, 36 | Private branches, linear promotion and signing | Review |
+| UADS-GIT-001 | 6, 7, 34, 36 | Authorized repository visibility, branch promotion and signing | Review |
 | UADS-GIT-002 | 1 | AGPL terms and third-party rights | Release |
 | UADS-CI-001 | 8, 49 | Static checks without automatic testing builds | PR |
 | UADS-CI-002 | 9 | Mobile build matrix | Release |

@@ -13,5 +13,6 @@ Creation order on 2026-12-26 follows the brief’s execution priorities. The [ac
 | 6 / AS-06 | P1 | Desktop integrations, podcast pages, remote PWA, authenticated control and optional relay | AS-01–03 | Native checks and permission/revocation tests across clients |
 | 7 / AS-07 | P1 | Workshop, local history, optional passkeys, self-hosted sync, moderation | AS-01, AS-06 | Import, persistence, isolation, credential and authorization tests |
 | 8 / AS-08 | P1 | Maintenance, diagnostics, UADS, docs, stabilization, CI and release preparation | All independent implementation | Quality gates, platform artifacts where permitted and explicit gaps |
+| 9 / AS-09 | P0 | Explicitly requested public repository visibility | AS-00, tracked history review | Verify anonymous repository, Git and source access. Unblocks platform CI during AS-05. |
 
 Prepare shared contracts and compliance checks early as prerequisites. Bundle cross-cutting UI and data work with its owning feature. Preserve external blockers while advancing every independent item. No automatic full build on testing, public release, official store submission or live deployment in this assignment.

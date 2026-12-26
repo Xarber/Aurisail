@@ -9,10 +9,11 @@
 | AS-02 | In Progress | Timed core d56cf61, providers, renderer and [Chrome checks](reports/02-lyrics.md) | Live text grants, screen reader and supported hosts unavailable. Continue related AS-06 chapters and AS-03 shaders. |
 | AS-03 | In Progress | dc1541b, 3257bdf, ff3b331 and [visual checks](reports/03-visuals.md) | Integrate native fallback and paired preview with AS-06. Check host drivers and physical inputs. |
 | AS-04 | In Progress | Rust abf257f, 3353da6 and [signal checks](reports/04-audio.md) | Integrate live local controls and OS adapters. |
-| AS-05 | Queued | No model or weights supplied | Verify licensing and source-rate limitations first. |
+| AS-05 | In Progress | No model or weights supplied. Source-rate limits in [limitations](LIMITATIONS.md) | Verify original spectral models and timing using generated diagnostics. |
 | AS-06 | In Progress | Episode controls, chapters and local rate in [player](features/player.md) | Define role-limited ephemeral synchronization. |
 | AS-07 | Queued | No implementation yet | Validate package and data boundaries. |
 | AS-08 | Queued | No release requested | Reconcile queue before any application build. |
+| AS-09 | Verified | Explicit request on 2026-12-26 to make Xarber/Aurisail public, ahead of AS-05 to unblock AS-04 CI. See [visibility checks](reports/visibility.md). | Preserve public source visibility and keep binary publishing separately gated. |
 
 ## Checkpoints
 

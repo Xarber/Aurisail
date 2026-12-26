@@ -6,6 +6,7 @@ Check [doc/IDEAS.json](doc/IDEAS.json) and any explicitly shared export. Count p
 
 - Use independent implementations. Never import Chroma code, visual designs, assets, shaders, service credentials or Workshop entries. Keep vendor review isolated. Check license and data rights separately.
 - No Spotify audio storage, transmission, extraction, recording, ad filtering, access circumvention or modifications to entitlements. Don't change a real client or route sound in tests. Use isolated fixtures and generated test signals.
+- Source and GitHub Actions logs are public. Use synthetic fixtures only. Do not copy private exports or user-specific credentials, paths, prompts, device identifiers or diagnostic captures into the public tree.
 - Keep optional remote access off until explicitly paired. Never log tokens or identify devices in reports. Never bundle signing secrets or paid content.
 - Keep the matrix, implementation queue and manual checks distinct. Record failures and platform evidence. A passing schema, browser or mock test cannot establish desktop support.
 - Commit small conventional changes to testing. Apply UADS §8 before app builds. Branch order is testing → beta → main. No public release, new service deployment or credential changes without authorization.

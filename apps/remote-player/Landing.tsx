@@ -275,9 +275,9 @@ export function Landing({ open }: { open: (demo: boolean) => void }) {
             <Install />
           </div>
         </div>
-        <div className="private-links">
+        <div className="source-links">
           <a href={`${sourceURL}/releases`} target="_blank" rel="noreferrer">
-            Private releases <ExternalLink size={16} />
+            GitHub releases <ExternalLink size={16} />
           </a>
           <a href={`${sourceURL}/blob/testing/doc/INSTALLATION.md`} target="_blank" rel="noreferrer">
             Installation guide <ExternalLink size={16} />
@@ -292,7 +292,7 @@ export function Landing({ open }: { open: (demo: boolean) => void }) {
           <Logo />
           <a className="row" href={sourceURL}>
             <GitHubMark />
-            Private GitHub
+            GitHub
           </a>
         </div>
         <span>AGPL-3.0-only · Independent of Spotify AB</span>
