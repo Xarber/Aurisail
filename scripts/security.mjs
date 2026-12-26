@@ -51,7 +51,7 @@ for (const file of files) {
     ),
     `possible secret in ${file}`,
   );
-  if (/^(?:packages|apps)\/.*\.[cm]?[jt]sx?$/.test(file)) {
+  if (/^(?:packages|apps|public\/audio)\/.*\.[cm]?[jt]sx?$/.test(file)) {
     assert(
       !/\beval\s*\(|\bnew Function\(|dangerouslySetInnerHTML|\.innerHTML\s*=|rejectUnauthorized\s*:\s*false|nodeIntegration\s*:\s*true/.test(
         contents,

@@ -2,6 +2,7 @@
 	"files": {
 		"includes": [
 			"packages/**",
+			"public/audio/**",
 			"apps/**",
 			"tests/**",
 			"scripts/**",

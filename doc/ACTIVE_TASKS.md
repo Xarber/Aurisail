@@ -8,7 +8,7 @@
 | AS-01 | In Progress | Quality gates bc2adc2, adapter ece4602, appearance 4a11b49, player c2217c7 and [room checks](reports/01-room.md) | Continue target verification when compatible. Spotify 1.3.14 exceeds Spicetify 2.46.7’s published macOS ceiling 1.3.9. |
 | AS-02 | In Progress | Timed core d56cf61, providers, renderer and [Chrome checks](reports/02-lyrics.md) | Live text grants, screen reader and supported hosts unavailable. Continue related AS-06 chapters and AS-03 shaders. |
 | AS-03 | In Progress | dc1541b, 3257bdf, ff3b331 and [visual checks](reports/03-visuals.md) | Integrate native fallback and paired preview with AS-06. Check host drivers and physical inputs. |
-| AS-04 | In Progress | Minimal Rust approved and installed | Prove generated-signal processing without recording. |
+| AS-04 | In Progress | Rust abf257f, 3353da6 and [signal checks](reports/04-audio.md) | Integrate live local controls and OS adapters. |
 | AS-05 | Queued | No model or weights supplied | Verify licensing and source-rate limitations first. |
 | AS-06 | In Progress | Episode controls, chapters and local rate in [player](features/player.md) | Define role-limited ephemeral synchronization. |
 | AS-07 | Queued | No implementation yet | Validate package and data boundaries. |
@@ -32,3 +32,4 @@
 - AS-03 after ff3b331 — Visual studio, local analysis and second-window preview integrated. Source checks and 26 Chrome cases passed. Cross-device preview depends on AS-06 pairing. Group the native wgpu surface with the native shell. Continue independent AS-04 DSP math and real-time transport.
 - AS-04 after 024edb6 — eight Rust tests and strict Clippy passed for filters and convolution. See reports/04-audio.md. Continue dynamics, spatial processing, pitch and realtime handoff.
 - AS-04 after abf257f — 18 default Rust tests passed, separate optimized timing test passed, rustfmt and Clippy passed. Added the matching wasm32 Rust standard library for shared local-file DSP tests. Continue browser graph integration and native routing.
+- AS-04 after 3353da6 — one bounded Wasm ABI, Rust checks, four Node regressions and a real isolated Chrome worklet round-trip passed. Next connect the local-file controls, check activation and then continue macOS-first routing.

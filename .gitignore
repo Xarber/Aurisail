@@ -26,6 +26,7 @@ gen/schemas/
 *.msi
 *.exe
 *.onnx
+public/audio/aurisail.wasm
 *.wav
 *.mp3
 *.flac
