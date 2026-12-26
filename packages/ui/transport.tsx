@@ -26,6 +26,8 @@ import type { Gesture } from '../settings/index.ts';
 import type { Track } from '../protocol/index.ts';
 import { useRoom } from './context.tsx';
 import { IconButton, Button, Slider, Pick } from './primitives.tsx';
+import { ArtMenu, RecordPlayer } from '../artwork/record.tsx';
+import { ArtLogo } from '../artwork/gallery.tsx';
 import { ChapterControl } from './chapters.tsx';
 import { UnderCover } from '../lyrics-renderer/panel.tsx';
 import { TextPanel } from '../lyrics-renderer/panel.tsx';
@@ -440,15 +442,23 @@ export function PlayerStage() {
       <div className="stage-toolbar spread">
         <IconButton icon={ChevronDown} label="Minimize player" onClick={back} />
         <div className="eyebrow clip">{item.kind === 'episode' ? 'Episode' : t('Now playing')}</div>
-        <IconButton
-          icon={ArrowLeftRight}
-          label="Compact or split view"
-          onClick={() => edit({ layout: p.layout === 'compact' ? 'split' : 'compact' })}
-        />
+        <div className="row">
+          <ArtMenu />
+          <IconButton
+            icon={ArrowLeftRight}
+            label="Compact or split view"
+            onClick={() => edit({ layout: p.layout === 'compact' ? 'split' : 'compact' })}
+          />
+        </div>
       </div>
       <div className="stage-grid">
         <div className="record-column">
-          <Surface item={item} key={item.id} />
+          {p.modules.artwork && p.art.mode !== 'cover' ? (
+            <RecordPlayer item={item} key={item.id + p.art.mode} />
+          ) : (
+            <Surface item={item} key={item.id} />
+          )}
+          <ArtLogo item={item} />
           {p.layout === 'split' && <UnderCover />}
           <Transport />
           {p.layout !== 'split' && <TextPanel compact />}

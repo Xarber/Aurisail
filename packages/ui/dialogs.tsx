@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import {
   ArrowUpRight,
+  Images,
   Disc3,
   UserRound,
   Pin,
@@ -20,6 +21,7 @@ import {
   Save,
   Keyboard,
 } from 'lucide-react';
+import { ArtEditor } from '../artwork/editor.tsx';
 import { type Sheet, useRoom } from './context.tsx';
 import { Button, IconButton, Pick, Modal, Toggle } from './primitives.tsx';
 import { Cover, ImportAudio, Mark } from './parts.tsx';
@@ -160,6 +162,11 @@ function ContextMenu({ item }: { item: Track }) {
             }
           >
             {item.kind === 'episode' ? 'View show' : 'View album'}
+          </Button>
+        )}
+        {p.modules.artwork && (player.source === 'local' || player.source === 'spotify') && (
+          <Button icon={Images} onClick={() => open({ type: 'artwork', track: item })}>
+            Artwork &amp; logos
           </Button>
         )}
         {player.source === 'local' && (
@@ -483,6 +490,10 @@ export function Sheets({ sheet }: { sheet: Sheet }) {
   switch (sheet.type) {
     case 'files':
       return <FileDialog />;
+    case 'artwork':
+      return <ArtEditor item={sheet.track} />;
+    case 'gallery':
+      return <ArtEditor />;
     case 'details':
       return <Details item={sheet.track} />;
     case 'context':

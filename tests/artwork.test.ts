@@ -172,3 +172,13 @@ it('revokes low priority animation permits and restores them as visible covers l
   c();
   e();
 });
+
+it('unwraps disc motion across the angle discontinuity and clamps time', async () => {
+  const { move } = await import('../packages/artwork/platter.ts');
+  const start = { angle: Math.PI * 0.75, initial: 3000, turns: 0, position: 3000 };
+  const turn = move(start, -Math.PI * 0.75, 12000);
+  expect(turn.position).toBe(10500);
+  expect(move(turn, start.angle, 12000).position).toBe(3000);
+  expect(move(start, 0, 12000).position).toBe(0);
+  expect(move(turn, 0, 12000).position).toBe(12000);
+});

@@ -20,7 +20,7 @@ import {
 import type { Track } from '../protocol/index.ts';
 import { filterTracks, type Scope, type Order } from '../settings/library.ts';
 import { toggle } from '../settings/index.ts';
-import { covers } from '../player-core/fixtures.ts';
+import { useArt, ArtLogo } from '../artwork/gallery.tsx';
 import { Episode } from './chapters.tsx';
 import { useRoom } from './context.tsx';
 import type { Styles } from './assets.tsx';
@@ -63,7 +63,7 @@ function Shelf({ title, tracks }: { title: string; tracks: readonly Track[] }) {
 }
 function Lead({ item }: { item: Track }) {
   const { frame: f, t, choose, preferences, go } = useRoom();
-  const cover = covers[item.id];
+  const cover = useArt().view(item);
   return (
     <section className="lead" style={{ '--tone': cover?.accent, '--shade': cover?.shade } as Styles}>
       <div className="lead-text">
@@ -71,6 +71,7 @@ function Lead({ item }: { item: Track }) {
           <AudioLines size={17} aria-hidden />
           {item.kind === 'episode' ? 'Episode' : t('Now playing')}
         </span>
+        <ArtLogo item={item} />
         <h2 dir="auto">{item.title}</h2>
         {!preferences.appearance.hideArtist && (
           <p dir="auto">{[item.artist, item.album].filter(Boolean).join(' · ')}</p>
@@ -88,7 +89,7 @@ function Lead({ item }: { item: Track }) {
         aria-label="Show full player"
         onClick={() => go('player')}
       >
-        <Cover item={item} />
+        <Cover item={item} featured />
       </button>
     </section>
   );
@@ -189,6 +190,9 @@ function Countdown({ target }: { target: string }) {
 }
 function Entity({ items, scope }: { items: readonly Track[]; scope: Scope }) {
   const { library, update, choose } = useRoom();
+  const { view } = useArt();
+  const subject =
+    scope.by === 'artist' || scope.by === 'album' || scope.by === 'show' ? scope.by : undefined;
   const first = items[0];
   if (!first) return null;
   const name = scope.value;
@@ -200,11 +204,12 @@ function Entity({ items, scope }: { items: readonly Track[]; scope: Scope }) {
     <>
       <section
         className={`entity row ${scope.by}`}
-        style={{ '--tone': covers[first.id]?.accent } as Styles}
+        style={{ '--tone': view(first, subject).accent } as Styles}
       >
-        <Cover item={first} />
+        <Cover item={first} subject={subject} featured />
         <div className="grow">
           <div className="eyebrow">{scope.by}</div>
+          <ArtLogo item={first} subject={subject} />
           <h1 dir="auto">{name}</h1>
           <p className="muted">
             {[date, `${items.length} items`, `${favorites.length} liked`].filter(Boolean).join(' · ')}
@@ -232,6 +237,7 @@ function Entity({ items, scope }: { items: readonly Track[]; scope: Scope }) {
 }
 export function Browse() {
   const { items, route, go, back, t, library, local, open, preferences: p } = useRoom();
+  const { view } = useArt();
   const [term, search] = useState('');
   const [order, sort] = useState<Order>('queue');
   const isSearch = route.page === 'search';
@@ -341,7 +347,7 @@ export function Browse() {
         </div>
       )}
       {isSearch && term && rows[0] && !index && (
-        <div className="top-result" style={{ '--tone': covers[rows[0].id]?.accent } as Styles}>
+        <div className="top-result" style={{ '--tone': view(rows[0]).accent } as Styles}>
           <span className="eyebrow">Top result</span>
           <TrackRow item={rows[0]} />
         </div>
@@ -361,7 +367,18 @@ export function Browse() {
                   key={name}
                   onClick={() => go('library', { by: scope.by, value: name })}
                 >
-                  {item ? <Cover item={item} /> : <ListMusic />}
+                  {item ? (
+                    <Cover
+                      item={item}
+                      subject={
+                        scope.by === 'artist' || scope.by === 'album' || scope.by === 'show'
+                          ? scope.by
+                          : undefined
+                      }
+                    />
+                  ) : (
+                    <ListMusic />
+                  )}
                   <strong dir="auto" className="clip grow">
                     {name}
                   </strong>

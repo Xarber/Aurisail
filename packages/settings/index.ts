@@ -74,6 +74,17 @@ export const gestures = z.strictObject({
 export const settingsSchema = z.strictObject({
   schema: z.literal(2).default(2),
   appearance: options.prefault({}),
+  art: z
+    .strictObject({
+      mode: z.enum(['cover', 'vinyl', 'disc']).default('cover'),
+      background: z.enum(['soft', 'fluid', 'edge', 'off']).default('soft'),
+      motion: z.boolean().default(true),
+      logos: z.boolean().default(true),
+      drift: z.boolean().default(false),
+      lowData: z.boolean().default(false),
+      animatePlaying: z.boolean().default(false),
+    })
+    .prefault({}),
   tabs: tabs.default(baseTabs),
   labels: z.boolean().default(true),
   autoHide: z.boolean().default(false),

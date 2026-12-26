@@ -717,6 +717,34 @@
   gap: 6px;
   color: var(--muted);
 }
+.aurisail .record-column {
+  container-type: inline-size;
+}
+.aurisail .secondary-controls .volume {
+  width: clamp(94px, 30cqi, 144px);
+}
+.aurisail .secondary-controls .icon-button {
+  min-width: 36px;
+  width: 36px;
+}
+@container (max-width: 368px) {
+  .aurisail .secondary-controls {
+    gap: 2px;
+  }
+  .aurisail .secondary-controls .volume {
+    width: 94px;
+  }
+  .aurisail .secondary-controls:has([aria-label='Chapters']) .volume {
+    order: 6;
+    width: min(100%, 180px);
+  }
+}
+@container (max-width: 318px) {
+  .aurisail .secondary-controls .volume {
+    order: 6;
+    width: min(100%, 180px);
+  }
+}
 .aurisail .secondary-controls select {
   min-height: 36px;
   padding: 6px;

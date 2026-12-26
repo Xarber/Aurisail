@@ -1,0 +1,9 @@
+# Visual checks
+
+## Artwork and physical media displays
+
+2026-12-26 on macOS ARM64, Chrome 159 and Node 24.14. Source on testing after dc1541b, including this change. Source quality passed with 19 tooling tests, 41 TypeScript cases, 1,300/1,393 lines and 1,218/1,352 branch outcomes in the measured TS set. No reported npm vulnerabilities. Unit coverage includes indexed storage and transforms. Browser decode was exercised through Playwright, outside that percentage.
+
+Three Chrome artwork scenarios passed. A generated silent MP4 played with zero volume, default mute and current mute. Changing reduced motion replaced the video with a still. Reopening the file after reload retrieved the selected edition. Verified image dimensions of 1,254 and 192 after entering thumbnail mode. A 390 px viewport handled import rejection, logo background removal, recoloring, edit reopening, an artist-scope switch across two files and navigation to the artist page. A duplicate CSS selector hid the CD case after switching from vinyl. Namespaced it and verified both states by screenshot, plus radial seeking, keyboard input and closing. Axe checked selected states.
+
+The isolated storage tests deliberately inserted a conflicting key to force an abort, checked the original record count and index revision, and rejected stale changes. The object URL test verified shared reads, unreferenced eviction and cancellation. It does not measure renderer memory. Remaining checks include host integration, large-library stress, device codecs, actual assistive technology and non-Chromium webviews.

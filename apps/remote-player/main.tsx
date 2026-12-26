@@ -6,6 +6,7 @@ import '@fontsource-variable/newsreader';
 import '@fontsource-variable/newsreader/wght-italic.css';
 import '../../packages/ui/base.css';
 import '../../packages/ui/room.css';
+import '../../packages/artwork/artwork.css';
 import '../../packages/lyrics-renderer/lyrics.css';
 import { Landing } from './Landing.tsx';
 import { read, write } from '../../packages/ui/storage.tsx';

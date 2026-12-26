@@ -34,6 +34,7 @@ import {
 } from '../settings/index.ts';
 import { useRoom } from './context.tsx';
 import { Logo, saveFile, message, boundedText, sourceURL } from './assets.tsx';
+import { ArtSettings } from '../artwork/editor.tsx';
 import { TextStyle } from '../lyrics-renderer/options.tsx';
 import { languages } from './language.tsx';
 import {
@@ -292,6 +293,10 @@ export function Settings() {
           change={(miniLike) => edit({ miniLike })}
         />
       </Section>,
+    ],
+    [
+      'artwork art cover editions imports logo sleeve disc vinyl motion moving animated images low data blur background full bleed',
+      p.modules.artwork ? <ArtSettings key="artwork" /> : null,
     ],
     [
       'declutter hide device artist gradient shortcuts recommendations plain flat black backdrop',

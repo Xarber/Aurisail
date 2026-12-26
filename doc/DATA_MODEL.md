@@ -9,3 +9,7 @@ Playback times are non-negative integer milliseconds. Queue metadata and control
 ### Lyrics
 
 Versioned settings `aurisail.timing.v1` hold style, language, ordering, offsets and per-item selection. IndexedDB records `lyrics:1:<id>:<source>` store normalized text, source, grant flags, timestamps and optional attribution, origin, expiry and license. Submitted endpoints are session permissions. Demo text and estimates are memory-only. See [retention and provider consent](features/lyrics.md).
+
+### Artwork
+
+[Edition metadata](features/artwork.md) is in `art:1:index`. Separate `art:1:<uuid>:thumb`, `:poster`, optional `:original` for editable marks and `:motion` blobs live in the same IndexedDB records store. Changing selection never destroys the prior edition. Assets stay out of preference JSON. Display settings are an additive defaulted `art` block in schema 2.

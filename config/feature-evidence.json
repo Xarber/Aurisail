@@ -70,7 +70,7 @@
       "packages/ui/base.css"
     ],
     "check": "Check every appearance, high contrast, imported fonts, low transparency and blank artwork on all desktops.",
-    "remaining": "Stock Spotify keeps its own settings. The icon treatments currently affect the in-app mark. Live asset color sampling is separate."
+    "remaining": "Stock Spotify keeps its own settings. The icon treatments currently affect the in-app mark."
   },
   {
     "ids": [
@@ -94,7 +94,7 @@
       "packages/settings/library.ts"
     ],
     "check": "Try a large real collection with overlapping album names, short and long titles, missing artist info and RTL text.",
-    "remaining": "Catalog-wide access, DJ and native Mix, provider popularity and host write actions require an authorized source. Producer and artist pictures depend on user assets."
+    "remaining": "Catalog-wide access, DJ and native Mix, provider popularity and host write actions require an authorized source."
   },
   {
     "ids": [
@@ -286,17 +286,6 @@
   },
   {
     "ids": [
-      "LY-30"
-    ],
-    "scope": "Opt-in next-record prefetch for an already local text copy",
-    "paths": [
-      "packages/lyrics-renderer/service.tsx"
-    ],
-    "check": "Check rapid skipping with large libraries.",
-    "remaining": "Look-ahead for cover assets."
-  },
-  {
-    "ids": [
       "LY-34"
     ],
     "scope": "AMLL 0.7.2 with pre-roll disabled, local click mapping, timing updates, fallback and teardown",
@@ -393,5 +382,84 @@
     ],
     "check": "Measure actual pitch and tempo with authorized signals in each browser and native webview.",
     "remaining": "Spotify upstream rate control remains outside the verified host API."
+  },
+  {
+    "ids": [
+      "AR-01",
+      "AR-02",
+      "AR-03",
+      "AR-04",
+      "AR-05",
+      "AR-16",
+      "AR-17"
+    ],
+    "scope": "Browser-decoded item, artist and album covers, edited metadata, active editions and visible animated assets across room views",
+    "paths": [
+      "packages/artwork/editor.tsx",
+      "packages/artwork/gallery.tsx",
+      "packages/ui/parts.tsx",
+      "tests/browser/artwork.spec.ts"
+    ],
+    "check": "Check user-owned artwork in each webview, scrolling library, same-name artists and local overrides."
+  },
+  {
+    "ids": [
+      "AR-07",
+      "AR-08",
+      "AR-09",
+      "AR-10",
+      "AR-11"
+    ],
+    "scope": "Album and artist marks with optional drift, edge removal, trim, tint and editable width",
+    "paths": [
+      "packages/artwork/pixels.ts",
+      "packages/artwork/editor.tsx",
+      "tests/artwork.test.ts",
+      "tests/browser/artwork.spec.ts"
+    ],
+    "check": "Check halos with varied transparent images and logo visibility at large text settings."
+  },
+  {
+    "ids": [
+      "AR-12",
+      "AR-13"
+    ],
+    "scope": "Animated vinyl, sleeve and disc case with a 30-second radial seek and keyboard range",
+    "paths": [
+      "packages/artwork/record.tsx",
+      "packages/artwork/platter.ts",
+      "tests/browser/artwork.spec.ts"
+    ],
+    "check": "Check physical touch, disabled controls and cancel behavior across rotations."
+  },
+  {
+    "ids": [
+      "AR-14",
+      "AR-15",
+      "UI-32"
+    ],
+    "scope": "Soft, drifting and full-bleed backgrounds under the wide player and lyrics split",
+    "paths": [
+      "packages/artwork/gallery.tsx",
+      "packages/artwork/artwork.css",
+      "packages/ui/transport.tsx"
+    ],
+    "check": "Check very bright and dark assets, text scaling and GPU budgets on target displays."
+  },
+  {
+    "ids": [
+      "AR-18",
+      "AR-19",
+      "LY-30"
+    ],
+    "scope": "Scoped object URL pool, atomic storage, viewport-limited animations, still fallback, next local text record and cover thumbnail prefetch",
+    "paths": [
+      "packages/artwork/gallery.tsx",
+      "packages/artwork/store.ts",
+      "packages/artwork/media.ts",
+      "packages/lyrics-renderer/service.tsx",
+      "tests/art-store.test.ts"
+    ],
+    "check": "Stress memory, offline reload, corrupt assets, IDB quota and animated clip teardown across multiple windows."
   }
 ]

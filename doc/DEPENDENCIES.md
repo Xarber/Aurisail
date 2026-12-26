@@ -27,3 +27,5 @@ Aurisail source uses [AGPL-3.0-only](../LICENSE). Preserve notices, offer exact 
 ## Package admission
 
 Require a declared author, license, origin and version. Validate formats, types, permissions, lengths and finite numbers before applying anything. No archive extraction, executable JS, downloaded native extensions, arbitrary URLs or remote font CSS. A user-supplied license field is a claim requiring review before publication. Keep the working defaults available on failure. Models additionally require an operator-controlled digest and size bound, approved execution provider, expected input and output shapes, safe operations, no external tensor sidecars and a measured resource budget. Never transfer user media to obtain a model.
+
+- [fake-indexeddb 6.2.9](https://github.com/dumbmatter/fakeIndexedDB) is an Apache-2.0 development dependency for transaction, failure and stale-write checks. Actual artwork decode and persistence are also tested in Chrome.

@@ -9,7 +9,8 @@ import type { Edit } from './storage.tsx';
 export type Runtime = 'web' | 'extension' | 'native';
 export type Route = { page: Page; scope?: Scope };
 export type Sheet =
-  | { type: 'context' | 'details'; track: Track }
+  | { type: 'context' | 'details' | 'artwork'; track: Track }
+  | { type: 'gallery' }
   | { type: 'newList'; item?: Track }
   | { type: 'timer' | 'files' | 'import' | 'output' | 'shortcuts' | 'tabs' | 'tour' };
 export interface Room {

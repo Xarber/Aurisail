@@ -23,3 +23,5 @@ On 2026-12-26 the private source workflow passed actionlint 1.7.12 syntax checks
 Onboarding tests use the desktop and phone browser viewport, interrupted navigation, keyboard Skip, back and completion, theme persistence, landing return and replay. Capture provenance and maintenance are in the [room guide](features/room.md).
 
 Run `npm run test:browser -- lyrics` to exercise real DOM rendering, clock correction, focus and screen changes against original text, a local silent WAV and a network route intercepted inside the test browser. See [timed text evidence](reports/02-lyrics.md).
+
+Run `npm test -- art` and `npm run test:browser -- artwork`. [The first artwork results](reports/03-visuals.md) separate real browser checks from fixture storage.

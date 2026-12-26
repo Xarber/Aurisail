@@ -19,18 +19,36 @@ import { asset, type Styles, message } from './assets.tsx';
 import { time } from '../player-core/player.ts';
 import { audioTypes } from '../player-core/local.ts';
 import type { Track } from '../protocol/index.ts';
-import { covers } from '../player-core/fixtures.ts';
+import { EditionImage, useArt } from '../artwork/gallery.tsx';
+import type { PageSubject } from '../artwork/catalog.ts';
 import { useRoom } from './context.tsx';
 import { IconButton, Button, FileButton } from './primitives.tsx';
-export function Cover({ item, className = '' }: { item: Track; className?: string }) {
-  const { preferences } = useRoom();
-  const cover = preferences.modules.artwork ? covers[item.id] : undefined;
+export function Cover({
+  item,
+  className = '',
+  subject,
+  featured = false,
+}: {
+  item: Track;
+  className?: string;
+  subject?: PageSubject;
+  featured?: boolean;
+}) {
+  const { view } = useArt();
+  const cover = view(item, subject);
+  const hero = className.includes('large');
   return (
     <span
       className={`cover ${className}`}
       style={{ '--tone': cover?.accent, '--shade': cover?.shade } as Styles}
     >
-      {cover ? (
+      {cover.edition ? (
+        <EditionImage
+          item={cover.edition}
+          large={hero || featured}
+          priority={hero ? 8 : featured ? 4 : 1}
+        />
+      ) : cover.path ? (
         <img src={asset(cover.path)} alt="" draggable="false" loading={className ? 'eager' : 'lazy'} />
       ) : item.kind === 'episode' ? (
         <Podcast />

@@ -81,7 +81,7 @@
     },
     "artwork": {
       "required": true,
-      "state": "pending"
+      "state": "implemented"
     },
     "dsp": {
       "required": true,
