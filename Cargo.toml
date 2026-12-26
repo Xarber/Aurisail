@@ -6,6 +6,7 @@ members = [
     "crates/dsp-web",
     "crates/audio-analysis",
     "crates/audio-macos",
+    "crates/audio-io",
 ]
 
 [workspace.package]

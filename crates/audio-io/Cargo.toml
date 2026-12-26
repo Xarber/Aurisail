@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+[package]
+name = "aurisail-audio-io"
+description = "Checked native stereo route and callback lifecycle"
+version.workspace = true
+rust-version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+serde.workspace = true
+rtrb.workspace = true
+aurisail-audio-analysis = { path = "../audio-analysis" }
+aurisail-dsp = { path = "../dsp-core" }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+aurisail-audio-macos = { path = "../audio-macos" }

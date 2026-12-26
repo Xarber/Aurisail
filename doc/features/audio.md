@@ -44,3 +44,11 @@ Open **All pages → Sound desk** or go to `#audio`. Choose **Neutral** for the 
 ## Native visualization features
 
 [Analysis](../../crates/audio-analysis/src/lib.rs) uses a preplanned Hann-windowed FFT which packs the two stereo channels into complex input. Mirrored energy keeps signals that would cancel in a mono sum. Like the browser, it uses 32 logarithmic buckets over 30 Hz–17 kHz. Frequencies above Nyquist supply no energy. Approximate normalized low, middle and high responses and a refractory low-frequency transient detector provide visual cues. These are neither calibrated loudness nor tempo measurements. Reset clears histories. A full window is required after reset. The caller must explicitly enable analysis and keep the aggregate values local.
+
+## Native control and realtime boundary
+
+[Route](../../crates/audio-io/src/lib.rs) is a single-thread-owned native device handle. Enumerate on request and revalidate the exact source, output and sample rate on start. A local grant is required. A virtual cable additionally requires confirmation of isolation. Do not expose this boundary to remote or untrusted clients. The native picker must obtain consent independently of imported settings.
+
+Each platform implements the [same C operations](../../crates/audio-io/include/aurisail.h). A session owns one pinned Rust callback context, disarmed before teardown. Its mutable render state is reachable only behind an atomic reentry check. A valid block holds up to 8,192 stereo frames. The native host must silence a failed call and stop. A device discontinuity resets DSP and analysis history. Control updates never parse in the callback. Meter aggregates cross a bounded single-producer queue at up to 40 Hz, with lagging reads explicitly counted. Only the latest snapshot is returned to the local UI. Analysis has a separate consent epoch, so revocation discards queued spectra. Neither samples nor endpoint labels are part of the report.
+
+The control owner must call poll regularly, detach on errors and retry stop when necessary. Only a successful driver close permits reclaiming the callback allocation. If even final retries fail, the disarmed allocation remains alive until process termination to avoid use after free. This is a risk for a failed driver. Log the category locally, avoid repeated starts and exit the companion.

@@ -12,6 +12,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "aurisail-audio-io"
+version = "0.1.0-dev.1"
+dependencies = [
+ "aurisail-audio-analysis",
+ "aurisail-audio-macos",
+ "aurisail-dsp",
+ "rtrb",
+ "serde",
+]
+
+[[package]]
 name = "aurisail-audio-macos"
 version = "0.1.0-dev.1"
 dependencies = [

@@ -32,3 +32,7 @@ The 8 kHz test revealed that using Nyquist as the top of a stretched log scale p
 ## Core Audio after 2eb64e2
 
 2026-12-26 on Apple Silicon. Used SDK 27.3 and Clang with warnings treated as errors for arm64 and x86_64 macOS syntax. Cargo compiled the Apple adapter library on arm64. The separate Objective-C test passed ASan and UBSan with synthetic interleaved and planar buffers, silent cable returns, time discontinuities, null pointers, invalid byte counts and channel counts, a failing processor and disarmed callbacks. No real process enumeration, output, tap, aggregate, driver installation or system permission request. The Intel check is syntax only. Live mute restoration and device lifecycle still require testing with authorized sound.
+
+## Controller after 625293e
+
+Three Rust integration scenarios use a fake C driver with the real DSP callback on arm64 macOS. Verified bounded endpoint enumeration, stale or duplicate entries, rate and isolation failures, incomplete starts, stereo processing, bypass, updates, reset, revocation even after immediate reenable, bounded reporting under backpressure, transient stop failure followed by disarm and retry, and endpoint loss. Clippy passed including documented unsafe operations at the FFI boundary. The fake driver does not access the actual HAL.
