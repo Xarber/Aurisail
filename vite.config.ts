@@ -11,7 +11,7 @@ function git(...args: string[]) {
   }
 }
 const revision = git('rev-parse', 'HEAD') || 'unversioned';
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   define: {
     __AS_VERSION__: JSON.stringify(version),
     __AS_REV__: JSON.stringify(revision),
@@ -25,5 +25,13 @@ export default defineConfig({
       deny: ['.env', '.env.*', '*.{crt,pem}', '**/.git/**', '**/target/**', '**/*.{db,sqlite,key}'],
     },
   },
-  build: { outDir: 'dist/web', sourcemap: false, target: 'es2022' },
-});
+  build:
+    mode === 'desktop'
+      ? {
+          outDir: 'dist/desktop',
+          sourcemap: false,
+          target: 'es2022',
+          rolldownOptions: { input: { desktop: 'desktop.html', panel: 'panel.html' } },
+        }
+      : { outDir: 'dist/web', sourcemap: false, target: 'es2022' },
+}));

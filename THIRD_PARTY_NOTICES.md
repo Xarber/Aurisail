@@ -17,3 +17,5 @@ The lockfile is authoritative for versions. Direct frontend dependencies include
 - The private desktop profile store uses rusqlite and libsqlite3-sys (MIT), bundled SQLite (public domain dedication), sha2 and base64 (MIT or Apache-2.0). See Cargo.lock.
 - ONNX Runtime Web 1.31.1 and common, copyright Microsoft Corporation, [MIT](public/notices/onnxruntime-LICENSE.txt), [third-party notices](public/notices/onnxruntime-ThirdPartyNotices.txt). Light and Focus are original Aurisail weights with source at [scripts/voice](scripts/voice/).
 - Linux system media support uses [dbus-rs](https://github.com/diwic/dbus-rs), dbus-crossroads and libdbus-sys, MIT or Apache-2.0. The installed libdbus is a separate system dependency with [its own license](https://dbus.freedesktop.org/doc/COPYING).
+
+The companion uses Tauri and its dialog, global shortcut and opener plugins under their MIT options. See [the desktop dependency review](doc/DEPENDENCIES.md) for additional transitives, including MPL-covered files. The desktop lockfile is separate. Distribution notices are pending before any binary release.

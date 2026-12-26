@@ -1,0 +1,15 @@
+{
+  "identifier": "main-window",
+  "description": "Only the local listening room may manage the desktop and request device consent.",
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "allow-desktop-audio",
+    "allow-system-change",
+    "allow-open-link",
+    "allow-export-file",
+    "core:event:allow-listen",
+    "core:event:allow-unlisten"
+  ]
+}

@@ -11,6 +11,7 @@ import {
   Fullscreen,
   ArrowLeft,
 } from 'lucide-react';
+import { useSystem } from '../system/provider.tsx';
 import { useRoom } from '../ui/context.tsx';
 import { IconButton, Button, Modal, OverlayParent } from '../ui/primitives.tsx';
 import { Cover } from '../ui/parts.tsx';
@@ -199,7 +200,8 @@ function Theatre({ close, options }: { close: () => void; options: () => void })
   );
 }
 export function TextPanel({ queue, compact = false }: { queue?: ReactNode; compact?: boolean }) {
-  const { frame, t, note, preferences } = useRoom();
+  const { frame, t, note, preferences, player } = useRoom();
+  const system = useSystem();
   const { prefs, entry, edit } = useLyrics();
   const [full, expand] = useState(false);
   const [out, send] = useState<Window>();
@@ -211,6 +213,11 @@ export function TextPanel({ queue, compact = false }: { queue?: ReactNode; compa
   const inline = compact && prefs.position === 'compact';
   const showingQueue = !compact && prefs.position !== 'panel';
   function detach() {
+    if (system) {
+      if (player.source === 'preview') return note('Choose a local track to open a desktop panel.');
+      void system.run({ op: 'panel', mode: 'lyrics' });
+      return;
+    }
     if (out && !out.closed) {
       out.focus();
       return;

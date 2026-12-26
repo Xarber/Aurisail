@@ -1,0 +1,12 @@
+{
+  "identifier": "local-panel",
+  "description": "Read the current display card and send checked playback actions from the local panel.",
+  "windows": [
+    "panel"
+  ],
+  "permissions": [
+    "allow-panel-snapshot",
+    "allow-panel-close",
+    "allow-panel-transport"
+  ]
+}

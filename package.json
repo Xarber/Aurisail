@@ -34,7 +34,10 @@
     "test:apple": "sh scripts/verify-apple.sh",
     "test:adapters": "sh scripts/verify-adapters.sh",
     "models:train": "node scripts/voice/models.mjs --write",
-    "check:models": "node scripts/voice/models.mjs"
+    "check:models": "node scripts/voice/models.mjs",
+    "check:companion": "cd apps/companion/src-tauri && cargo fmt --all --check && cargo clippy --locked --all-targets -- -D warnings && cargo test --locked --bin aurisail",
+    "build:desktop-ui": "vite build --mode desktop",
+    "desktop": "cd apps/companion && tauri"
   },
   "dependencies": {
     "@applemusic-like-lyrics/core": "0.7.2",

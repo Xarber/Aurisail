@@ -115,7 +115,7 @@ function Transfer({ model }: { model: Entry }) {
       }
       report(0);
       display('Checking file integrity…');
-      worker.onmessage = ({ data }) => {
+      worker.onmessage = async ({ data }) => {
         if (!cancel.current) return;
         if (data.type === 'progress') report(data.percent);
         else if (data.type === 'running') display('Comparing 4,096 predictions…');
@@ -128,11 +128,15 @@ function Transfer({ model }: { model: Entry }) {
           data.file.byteLength === model.bytes
         ) {
           try {
-            saveFile(
+            const saved = await saveFile(
               `aurisail-${model.id}-${model.version}.onnx`,
               new Blob([data.file], { type: 'application/octet-stream' }),
             );
-            finish('Verified model sent to your downloads.');
+            finish(
+              saved
+                ? 'Verified model sent to your selected destination.'
+                : 'Model verified. Export canceled.',
+            );
           } catch {
             finish('The file could not be saved here.');
           }

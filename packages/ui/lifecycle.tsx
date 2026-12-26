@@ -102,7 +102,12 @@ export function useLifecycle(room: Room, modal: boolean, root: React.RefObject<H
     };
   }, [player, timer, note, p.modules.timer]);
   const wake =
-    p.awake && active && frame.playing && route.page === 'player' && player.source !== 'preview';
+    room.runtime !== 'native' &&
+    p.awake &&
+    active &&
+    frame.playing &&
+    route.page === 'player' &&
+    player.source !== 'preview';
   useEffect(() => {
     if (!wake) return;
     if (!navigator.wakeLock) {

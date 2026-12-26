@@ -19,13 +19,21 @@ export function Logo({ icon = 'dusk', text = true }: { icon?: string; text?: boo
   );
 }
 export const sourceURL = 'https://github.com/Xarber/Aurisail';
-export function saveFile(name: string, data: Blob | string, type = 'application/json') {
-  const url = URL.createObjectURL(typeof data === 'string' ? new Blob([data], { type }) : data);
+type Exporter = (name: string, blob: Blob) => Promise<boolean>;
+let writer: Exporter | undefined;
+export function configureExports(exporter: Exporter) {
+  writer = exporter;
+}
+export async function saveFile(name: string, data: Blob | string, type = 'application/json') {
+  const blob = typeof data === 'string' ? new Blob([data], { type }) : data;
+  if (writer) return writer(name, blob);
+  const url = URL.createObjectURL(blob);
   const anchor = document.createElement('a');
   anchor.href = url;
   anchor.download = name;
   anchor.click();
   window.setTimeout(() => URL.revokeObjectURL(url), 15_000);
+  return true;
 }
 export async function boundedText(file: File, max = 1024 * 1024) {
   if (file.size > max) throw Error('This file is too large to import.');

@@ -801,27 +801,60 @@
   },
   {
     "ids": [
-      "OS-02"
+      "OS-01",
+      "OS-02",
+      "OS-03",
+      "OS-16"
     ],
-    "scope": "Windows thumbnail buttons, hide/restore and process-local click handling.",
+    "scope": "Desktop tray and gated platform transport, MPRIS, optional global keys.",
     "paths": [
-      "crates/system-integration/src/taskbar.cpp",
-      "crates/system-integration/src/native.rs"
+      "apps/companion/src-tauri/src/controls.rs",
+      "apps/companion/src-tauri/src/hub.rs",
+      "crates/system-integration/src",
+      "packages/system/provider.tsx"
     ],
-    "check": "Test normal taskbar, restart Explorer and multi-monitor behavior.",
-    "remaining": "Tray, native host and UI pending."
+    "check": "Run the packaged app with an authorized source on each desktop. Test denial, lost session, shell restart and key conflicts."
   },
   {
     "ids": [
-      "OS-03"
+      "OS-04",
+      "OS-05",
+      "OS-06",
+      "OS-09",
+      "OS-18"
     ],
-    "scope": "Session-only MPRIS state, capability-bound controls and revocation.",
+    "scope": "Separate compact and lyric panels, live transport, short queue and display-specific full screen.",
     "paths": [
-      "crates/system-integration/src/linux.rs",
-      "crates/system-integration/src/media.rs"
+      "apps/companion/src-tauri/src/panel.rs",
+      "packages/system/Panel.tsx",
+      "packages/system/provider.tsx"
     ],
-    "check": "Test with playerctl and two desktop environments.",
-    "remaining": "Native host and UI pending."
+    "check": "Check multi-monitor disconnects, active and inactive lyrics, keyboard, touch and text scaling.",
+    "remaining": "Connect panel art and test presentation transitions. Desktop equivalent only."
+  },
+  {
+    "ids": [
+      "OS-11"
+    ],
+    "scope": "Session-only Shortcuts command entry and a private local transport socket on macOS.",
+    "paths": [
+      "crates/system-integration/src/shortcuts.rs",
+      "apps/companion/src-tauri/src/main.rs"
+    ],
+    "check": "Exercise an installed Mac shortcut and confirm expiry.",
+    "remaining": "No native Siri intent registration."
+  },
+  {
+    "ids": [
+      "OS-17"
+    ],
+    "scope": "Browser and native display wake leases tied to active playback.",
+    "paths": [
+      "packages/ui/lifecycle.tsx",
+      "crates/system-integration/src/lib.rs",
+      "apps/companion/src-tauri/src/hub.rs"
+    ],
+    "check": "Test denial, actual sleep and release on all platforms."
   },
   {
     "ids": [
@@ -829,25 +862,13 @@
       "OS-13",
       "OS-15"
     ],
-    "scope": "Opt-in macOS headphone motion, calibrated detector and AppKit control feedback primitives.",
+    "scope": "Opt-in macOS motion detector and AppKit control feedback with native IPC handlers.",
     "paths": [
       "crates/system-integration/src/mac.m",
-      "crates/system-integration/src/gesture.rs"
+      "crates/system-integration/src/gesture.rs",
+      "apps/companion/src-tauri/src/hub.rs"
     ],
-    "check": "Test denied permission, disconnection, false positives and real hardware response.",
-    "remaining": "Native host and user controls pending."
-  },
-  {
-    "ids": [
-      "OS-17"
-    ],
-    "scope": "Browser wake request, native display assertion adapters.",
-    "paths": [
-      "packages/ui/lifecycle.tsx",
-      "crates/system-integration/src/lib.rs",
-      "doc/features/system.md"
-    ],
-    "check": "Check power behavior, user locks and prompt release on each target.",
-    "remaining": "Native binding pending."
+    "check": "Test denial and physical feedback.",
+    "remaining": "Wire explicit controls and gesture events into Settings."
   }
 ]

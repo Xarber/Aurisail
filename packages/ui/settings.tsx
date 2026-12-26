@@ -35,6 +35,7 @@ import {
 } from '../settings/index.ts';
 import { useRoom } from './context.tsx';
 import { Logo, saveFile, message, boundedText, sourceURL } from './assets.tsx';
+import { DesktopSettings } from '../system/provider.tsx';
 import { ArtSettings } from '../artwork/editor.tsx';
 import { TextStyle } from '../lyrics-renderer/options.tsx';
 import { languages } from './language.tsx';
@@ -334,6 +335,10 @@ export function Settings() {
       </Section>,
     ],
     [
+      'desktop panel system media keys shortcuts monitor lyrics floating',
+      runtime === 'native' ? <DesktopSettings key="desktop" /> : null,
+    ],
+    [
       'gestures controls keyboard shortcuts tap left middle right skip seek cover',
       <Section title="Shortcuts & gestures" icon={MousePointer2} key="input">
         <Switch
@@ -479,7 +484,7 @@ export function Settings() {
         )}
         <Field label="Project guide">
           <a href={`${sourceURL}/tree/testing/doc`} rel="noreferrer" target="_blank">
-            Private documentation
+            Project documentation
           </a>
         </Field>
       </Section>,

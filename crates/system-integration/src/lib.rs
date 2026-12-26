@@ -3,6 +3,8 @@
 //! The application owns one instance and calls it only from its main thread.
 #![deny(unsafe_op_in_unsafe_fn, clippy::undocumented_unsafe_blocks)]
 mod media;
+#[cfg(target_os = "macos")]
+pub mod shortcuts;
 pub use media::*;
 mod gesture;
 pub use gesture::{Detector, Gesture};

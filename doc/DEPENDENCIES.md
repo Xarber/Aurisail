@@ -46,3 +46,7 @@ Cargo.lock pins the versions. Initial compilation on stable Rust 1.101.0 with th
 ## Desktop media interfaces
 
 The [D-Bus Rust bindings](https://github.com/diwic/dbus-rs) are limited to the Linux target. Reviewed Cargo metadata for dbus 0.9.12, dbus-crossroads 0.5.3 and libdbus-sys 0.2.7. Each offers MIT and Apache-2.0 choices. Use the MIT option with copyright and permission text. The linked [system libdbus](https://dbus.freedesktop.org/doc/COPYING) has AFL-2.1 or GPL-2.0-or-later terms. Use the later GPLv3 option where combined-work obligations apply. Do not copy a system binary into an installer without its own distribution review. Related windows-link 0.2.1 and windows-sys 0.61.2 offer MIT or Apache-2.0. No third-party control library was incorporated for Apple or Windows. Examined Souvlaki 0.9.3 (MIT) as an alternative. Direct integration allows scoped command removal, per-item MPRIS permissions and explicit taskbar state.
+
+## Companion
+
+The independent desktop lock in apps/companion/src-tauri uses Tauri 2.13.1, tauri-build 2.8.1, dialog 2.9.0, global-shortcut 2.4.1 and opener 2.7.3 (MIT or Apache-2.0). The additional export dependency tempfile 3.27.0 is MIT or Apache-2.0. Initial Apple Silicon cargo metadata review identified MPL-2.0 components cssparser, cssparser-macros, dtoa-short, option-ext and selectors alongside permissive and Unicode licenses. Complete per-target notice generation, license checks and source availability review before distribution.

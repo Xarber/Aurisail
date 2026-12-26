@@ -10,7 +10,7 @@
 | AS-03 | In Progress | dc1541b, 3257bdf, ff3b331 and [visual checks](reports/03-visuals.md) | Integrate native fallback and paired preview with AS-06. Check host drivers and physical inputs. |
 | AS-04 | In Progress | Rust abf257f, 3353da6 and [signal checks](reports/04-audio.md) | c843f3e controller and 1e347df frontend tested separately. Bind in AS-06, verify live devices when supplied. |
 | AS-05 | In Progress | Original models 6d18911, processor bca0933, [Sing UI and signal results](reports/05-sing.md) and [source-rate limits](LIMITATIONS.md) | Validate desktop application discontinuities after pairing. Real-world singing quality, physical latency and external AutoMix access remain unverified. |
-| AS-06 | In Progress | Episode controls, chapters and local rate in [player](features/player.md) | Define role-limited ephemeral synchronization. |
+| AS-06 | In Progress | Episode controls, 939e1df platform adapters and [desktop host checkpoint](reports/06-desktop.md) | Paused by request. Next run a mocked panel and transport exercise, then finish sensor controls and pairing. |
 | AS-07 | Queued | No implementation yet | Validate package and data boundaries. |
 | AS-08 | Queued | No release requested | Reconcile queue before any application build. |
 | AS-09 | Verified | Explicit request on 2026-12-26 to make Xarber/Aurisail public, ahead of AS-05 to unblock AS-04 CI. See [visibility checks](reports/visibility.md). | Preserve public source visibility and keep binary publishing separately gated. |
@@ -53,3 +53,4 @@
 - AS-08 after e3e7160 — Linux source validation 51932118721 passed including all 34 browser tests, 39 ordinary Rust, 67 TS and 27 tooling tests. No app build triggered. AS-06 begins with local media controls, window isolation, optional sensor permission and then relay and pairing.
 - AS-06 after f329e1e — added platform library, validated six synthetic cases and macOS headers. Continue native bridge, tray, shortcuts, panels and secure remote pairing.
 - AS-06 at 939e1df — platform source checks passed on all four jobs in 51933617997 including isolated MPRIS over D-Bus. Continue desktop host wiring and fixtures.
+- AS-06 paused at user request on 2026-12-26. Desktop shell, tray, local panel and native export checkpoint after e38274a. See reports/06-desktop.md for evidence and outstanding work. AS-01 through AS-08 remain open. No build, promotion, release or production change. Resume with panel browser fixtures, then hardware settings, native visuals and authenticated remote sessions before Workshop and stabilization.

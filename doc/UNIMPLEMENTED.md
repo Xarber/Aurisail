@@ -30,10 +30,9 @@ Only missing portions appear below. Explicit historical exclusions stay in the m
 - SG-04, SG-06, SG-11 — No high-fidelity vocal quality evidence.
 - SG-08, SG-10 — Paired desktop discontinuity signaling and physical latency measurement.
 - SG-09 — No Windows/Linux native thermal notifications. No direct thermal measurements on the web.
-- OS-02 — Tray, native host and UI pending.
-- OS-03 — Native host and UI pending.
-- OS-12, OS-13, OS-15 — Native host and user controls pending.
-- OS-17 — Native binding pending.
+- OS-04, OS-05, OS-06, OS-09, OS-18 — Connect panel art and test presentation transitions. Desktop equivalent only.
+- OS-11 — No native Siri intent registration.
+- OS-12, OS-13, OS-15 — Wire explicit controls and gesture events into Settings.
 - UI-13 · D — Larger Home top picks and DJ player styling
 - UI-25 · D — Save and native download progress affordances
 - UI-27 · DP — Unified background, shader and cover chooser
@@ -51,18 +50,10 @@ Only missing portions appear below. Explicit historical exclusions stay in the m
 - AR-20 · DP — Community artwork and logo sharing
 - FX-22 · D — Native wgpu fallback
 - SG-15 · D — AutoMix with native transition fallback
-- OS-01 · M — macOS menu bar transport
-- OS-04 · D — Floating compact transport and queue
-- OS-05 · D — Floating lyric widget with next line
-- OS-06 · D — Live Activity and Dynamic Island equivalent
 - OS-07 · D — Themed current-line lock-screen presentation
 - OS-08 · D — Animated cover or lyric mode on lock screen
-- OS-09 · D — Home widget or desktop equivalent
 - OS-10 · Apple — Watch, CarPlay and StandBy extensions
-- OS-11 · M — Siri and Shortcuts actions
 - OS-14 · D — Beat and bass patterns, intensity and background behavior
-- OS-16 · D — Global transport shortcuts
-- OS-18 · DP — Second monitor full-screen output
 - OS-19 · D — Preserve Connect discovery and handoff
 - RP-01 · DP — Laptop player
 - RP-02 · DP — TV and full-screen layouts

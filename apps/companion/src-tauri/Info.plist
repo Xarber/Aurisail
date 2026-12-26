@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>NSAudioCaptureUsageDescription</key>
+  <string>Aurisail processes sound from the app you select on this Mac. It does not record or transmit the audio.</string>
+  <key>NSMicrophoneUsageDescription</key>
+  <string>Aurisail uses the virtual BlackHole input only when selected for local effects. It does not select a physical microphone.</string>
+  <key>NSMotionUsageDescription</key>
+  <string>When you enable headphone gestures, Aurisail detects nods and shakes for playback controls on this Mac. Movement data stays in memory.</string>
+  <key>NSLocalNetworkUsageDescription</key>
+  <string>Connect to the local player or relay you select for remote controls and shared display information.</string>
+</dict>
+</plist>

@@ -1,0 +1,67 @@
+{
+  "$schema": "../../../node_modules/@tauri-apps/cli/config.schema.json",
+  "productName": "Aurisail",
+  "version": "../../../package.json",
+  "identifier": "io.github.xarber.aurisail",
+  "build": {
+    "devUrl": "http://127.0.0.1:5183",
+    "frontendDist": "../../../dist/desktop",
+    "beforeDevCommand": "npm run dev",
+    "beforeBuildCommand": "npm run build:desktop-ui"
+  },
+  "app": {
+    "windows": [],
+    "security": {
+      "capabilities": [
+        "main-window",
+        "local-panel"
+      ],
+      "freezePrototype": true,
+      "csp": "default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; font-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' ipc: http://ipc.localhost https://ipc.localhost https: wss: http://127.0.0.1:* ws://127.0.0.1:* blob:"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "app",
+      "dmg",
+      "nsis",
+      "deb",
+      "rpm"
+    ],
+    "publisher": "Aurisail contributors",
+    "category": "Music",
+    "license": "AGPL-3.0-only",
+    "licenseFile": "../../../LICENSE",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "macOS": {
+      "minimumSystemVersion": "12.0",
+      "bundleVersion": "1"
+    },
+    "linux": {
+      "deb": {
+        "depends": [
+          "libpipewire-0.3-0",
+          "libpulse0",
+          "libdbus-1-3"
+        ]
+      },
+      "rpm": {
+        "depends": [
+          "pipewire-libs",
+          "pulseaudio-libs",
+          "dbus-libs"
+        ]
+      }
+    },
+    "windows": {
+      "allowDowngrades": false
+    }
+  }
+}
