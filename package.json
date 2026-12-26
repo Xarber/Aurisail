@@ -15,12 +15,14 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "coverage": "vitest run --coverage",
-    "check:uads": "node scripts/validate-uads.mjs && node --test tests/compliance.test.mjs",
+    "check:uads": "node scripts/validate-uads.mjs",
     "lint": "biome lint --error-on-warnings .",
     "format": "prettier --write \"{apps,packages,tests,scripts}/**/*.{ts,tsx,mjs,css}\" \"*.config.ts\"",
     "check:format": "prettier --check \"{apps,packages,tests,scripts}/**/*.{ts,tsx,mjs,css}\" \"*.config.ts\"",
     "security": "node scripts/security.mjs && npm audit --audit-level=moderate",
-    "quality": "npm run check:uads && npm run check:trace && npm run check:format && npm run lint && npm run typecheck && npm run coverage && node scripts/coverage.mjs && npm run security"
+    "quality": "npm run check:uads && npm run test:tools && npm run check:trace && npm run check:format && npm run lint && npm run typecheck && npm run coverage && node scripts/coverage.mjs && npm run security",
+    "doctor": "node apps/installer/index.mjs doctor",
+    "test:tools": "node --test tests/*.test.mjs"
   },
   "dependencies": {
     "@applemusic-like-lyrics/core": "0.7.2",

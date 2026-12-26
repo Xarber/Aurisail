@@ -1,1 +1,69 @@
-[]
+[
+  {
+    "ids": [
+      "MT-02",
+      "MT-03",
+      "MT-07"
+    ],
+    "scope": "Spicetify compatibility report, overlap hints, owned extension install, backup, rollback and removal",
+    "paths": [
+      "apps/installer/index.mjs",
+      "tests/installer.test.mjs"
+    ],
+    "check": "Check a compatible client on each desktop system. Verify that only the owned entry changes before and after a client upgrade.",
+    "remaining": "Expand version mappings only after checking newer upstream compatibility and test conflict rules for third-party extensions."
+  },
+  {
+    "ids": [
+      "UI-33",
+      "UI-34",
+      "UI-36"
+    ],
+    "scope": "Playback adapter with restricted controls and a sanitized read-only queue",
+    "paths": [
+      "packages/spotify-adapter/index.ts",
+      "tests/player.test.ts"
+    ],
+    "check": "Verify host controls, wrapper event names, buffering, seek precision, Connect and unavailable actions on each target.",
+    "remaining": "Connect the queue to presentation and add selection only where supported."
+  },
+  {
+    "ids": [
+      "UI-50",
+      "UI-51",
+      "UI-52"
+    ],
+    "scope": "Bounded, opt-in block policy and wall-clock sleep timer logic",
+    "paths": [
+      "packages/player-core/player.ts",
+      "tests/player.test.ts"
+    ],
+    "check": "Verify explicit lists and pause timing on a compatible desktop and on resume.",
+    "remaining": "Integrate the policy and timer into user controls."
+  },
+  {
+    "ids": [
+      "RP-11",
+      "RP-12"
+    ],
+    "scope": "Typed metadata-only packets with expiry, revocation and replay checks",
+    "paths": [
+      "packages/protocol/index.ts",
+      "tests/protocol.test.ts"
+    ],
+    "check": "Inspect the network traffic on a paired test client, revoke and reconnect.",
+    "remaining": "Connect session checks to authenticated sockets and test end to end."
+  },
+  {
+    "ids": [
+      "MT-24"
+    ],
+    "scope": "Manifest schema, traceability, source, coverage and dependency gates",
+    "paths": [
+      "scripts/validate-uads.mjs",
+      ".github/workflows/uads-quality.yml"
+    ],
+    "check": "Review remote source checks for the final candidate.",
+    "remaining": "Add target builds, artifact integrity and release receipts."
+  }
+]
