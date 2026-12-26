@@ -6,3 +6,6 @@ This is an independently authored desktop suite. Development starts from an empt
 - [Development ideas](IDEAS.json) holds only approved repository-safe entries. Private on-device storage has not been read.
 
 Original work is AGPL-3.0-only. Distribution and real-client verification are separate gates.
+
+- [Matrix](FEATURE_MATRIX.md), [gaps](UNIMPLEMENTED.md), [manual checks](TO_CHECK.md) and [roadmap](ROADMAP.md)
+- [Design](ARCHITECTURE.md), [constraints](LIMITATIONS.md), [third parties](DEPENDENCIES.md) and [tests](TESTING.md)
