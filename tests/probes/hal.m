@@ -17,6 +17,10 @@ static int32_t modify(void *user, float *s, uint32_t n, uint32_t flags) {
     return f->status;
 }
 int main(void) {
+    assert(!criticalConditions(NSProcessInfoThermalStateFair,DISPATCH_MEMORYPRESSURE_NORMAL));
+    assert(!criticalConditions(NSProcessInfoThermalStateSerious,DISPATCH_MEMORYPRESSURE_WARN));
+    assert(criticalConditions(NSProcessInfoThermalStateCritical,DISPATCH_MEMORYPRESSURE_NORMAL));
+    assert(criticalConditions(NSProcessInfoThermalStateNominal,DISPATCH_MEMORYPRESSURE_CRITICAL));
     Fixture fixture = {0};
     AURRoute r = {.owner=&fixture,.processBlock=modify};
     atomic_init(&r.stopping, false);

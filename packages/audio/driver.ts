@@ -66,6 +66,9 @@ export class AudioLink {
   private wired = false;
   private filter?: ArrayBuffer;
   private audio?: HTMLAudioElement;
+  private detachClock?: () => void;
+  private drain?: ReturnType<typeof setTimeout>;
+  private pipelineMs = 0;
   private monitor: Monitor;
   private alert: (reason: string) => void;
   private boot: ReturnType<typeof setTimeout>;
@@ -151,10 +154,16 @@ export class AudioLink {
   private reset = ({ type }: Event) => {
     const a = this.audio;
     if (!a || !this.node) return;
+    if (a.ended && type === 'pause') return;
+    clearTimeout(this.drain);
+    if (a.ended && type === 'ended' && this.pipelineMs > 0) {
+      this.drain = setTimeout(() => this.reset(new Event('drained')), this.pipelineMs);
+      return;
+    }
     const running = !a.paused && !a.ended && !a.seeking && type !== 'waiting' && type !== 'emptied';
     this.node.port.postMessage({ type: 'clear', running });
-    const { rate, deviceDelay, delay, frames, missed } = this.monitor.snapshot();
-    this.monitor.publish({ rate, deviceDelay, delay, frames, missed });
+    const { rate, deviceDelay, delay, frames, missed, latency } = this.monitor.snapshot();
+    this.monitor.publish({ rate, deviceDelay, delay, frames, missed, latency });
   };
   async update(sound: Sound, filter?: ArrayBuffer, previewRate = 48000) {
     await this.loaded;
@@ -219,12 +228,25 @@ export class AudioLink {
     input.connect(node);
     input.disconnect(output);
     this.wired = true;
+    const unsubscribe = this.monitor.subscribe(() => {
+      const { delay = 0, latency = 0, rate, deviceDelay = 0 } = this.monitor.snapshot();
+      this.pipelineMs = Math.min(2000, Math.ceil(((delay + latency) * 1000) / rate));
+      const estimated = Number.isFinite(deviceDelay) ? Math.max(0, deviceDelay) * 1000 : 0;
+      local.setOutputDelay(this.pipelineMs + estimated);
+    });
+    this.detachClock = () => {
+      unsubscribe();
+      local.setOutputDelay(0);
+    };
     this.monitor.publish({ rate: this.rate, deviceDelay: context.outputLatency });
     return curve;
   }
   stop() {
     if (this.closed) return;
     this.closed = true;
+    clearTimeout(this.drain);
+    this.detachClock?.();
+    this.detachClock = undefined;
     clearTimeout(this.boot);
     this.fail?.(gone());
     for (const job of this.jobs.values()) {

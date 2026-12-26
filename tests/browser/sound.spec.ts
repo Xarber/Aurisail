@@ -177,3 +177,88 @@ test('corrections, rejected filters, impulse file lifetime, dynamics and bounded
   await set(page, 'Impulse blend', '0');
   await expect(toggle(page)).toBeEnabled();
 });
+
+test('Sing controls, exact verification, local model download, and offline playback isolation', async ({
+  page,
+}) => {
+  const calls: string[] = [];
+  page.on('request', (req) => {
+    if (/\/(ort|models)\//.test(req.url())) calls.push(req.url());
+  });
+  await local(page);
+  await click(page, 'Sing');
+  await expect(slider(page, 'Vocal level')).toBeDisabled();
+  await click(page, 'Mix');
+  await set(page, 'Vocal level', '35');
+  await set(page, 'Voice position', '-30');
+  await page.getByRole('button', { name: /Focus Finer/ }).click();
+  await toggle(page).click();
+  await expect(page.getByText('Processing', { exact: true })).toBeVisible();
+  if (await button(page, 'Play').count()) await click(page, 'Play');
+  await page.getByText('Audio diagnostics').click();
+  await expect(page.locator('dl div').filter({ hasText: 'Algorithmic delay' })).toContainText(
+    /4[0-9]\.\d+ ms/,
+  );
+  await click(page, 'Instrumental');
+  await expect(slider(page, 'Vocal level')).toBeDisabled();
+  await expect(slider(page, 'Voice position')).toBeDisabled();
+  await click(page, 'Vocals only');
+  await expect(slider(page, 'Voice position')).toBeEnabled();
+  await click(page, 'Mix');
+  await expect(slider(page, 'Vocal level')).toHaveValue('0.35');
+  await click(page, 'Pause');
+  await toggle(page).click();
+  expect(calls).toEqual([]);
+  await page.getByText('Model files & verification').click();
+  await click(page, 'Verify model');
+  await expect(page.getByText(/4,096 predictions match/)).toBeVisible();
+  const file = page.waitForEvent('download');
+  await click(page, 'Download model');
+  const response = await file;
+  expect(response.suggestedFilename()).toBe('aurisail-focus-1.onnx');
+  const fs = await import('node:fs/promises');
+  expect(await fs.readFile(await response.path())).toEqual(
+    await fs.readFile('public/models/focus-1.onnx'),
+  );
+  await page.setViewportSize({ width: 320, height: 680 });
+  await width(page);
+  await a11y(page);
+  await page.reload();
+  await click(page, 'Sing');
+  await expect(slider(page, 'Voice position')).toHaveValue('-30');
+  await expect(toggle(page)).not.toBeChecked();
+});
+test('tampering stops verification and a model switch cancels async work', async ({ page }) => {
+  await page.goto('/#audio');
+  await click(page, 'Sing');
+  await page.getByText('Model files & verification').click();
+  await page.route('**/light-1.onnx', (route) => route.fulfill({ body: Buffer.alloc(562) }));
+  await click(page, 'Verify model');
+  await expect(page.getByText(/Could not verify the files/)).toBeVisible();
+  let release: () => void = () => {};
+  const wait = new Promise<void>((ok) => {
+    release = ok;
+  });
+  try {
+    await page.route('**/focus-1.onnx', async (route) => {
+      await wait;
+      await route.abort().catch(() => {});
+    });
+    await page.getByRole('button', { name: /Focus Finer/ }).click();
+    await click(page, 'Verify model');
+    await click(page, 'Cancel');
+    await expect(page.getByText('Check canceled.')).toBeVisible();
+    await click(page, 'Verify model');
+    await page.getByRole('button', { name: /Light Lower/ }).click();
+    await expect(button(page, 'Verify model')).toBeVisible();
+    await expect(page.getByText('Check canceled.')).toHaveCount(0);
+  } finally {
+    release();
+  }
+  await page.goto('/#preview');
+  await open(page);
+  await click(page, 'Sing');
+  await page.getByText('Model files & verification').click();
+  await expect(button(page, 'Verify model')).toHaveCount(0);
+  await expect(button(page, 'Download model')).toHaveCount(0);
+});

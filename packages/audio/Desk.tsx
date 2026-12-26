@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import {
   Activity,
+  Mic2,
   SlidersVertical,
   Orbit,
   Combine,
@@ -18,6 +19,7 @@ import {
   Settings2,
 } from 'lucide-react';
 import { useAudio } from './provider.tsx';
+import { Sing } from './Sing.tsx';
 import { Devices } from './Devices.tsx';
 import { Equalizer } from './Equalizer.tsx';
 import { Master, Dynamics, Space, Chain } from './Rack.tsx';
@@ -41,6 +43,7 @@ const views = [
   ['Dynamics', Activity, Dynamics],
   ['Space', Orbit, Space],
   ['Chain', Combine, Chain],
+  ['Sing', Mic2, Sing],
 ] as const;
 type Action = { type: 'save' | 'library' } | { type: 'remove' | 'apply' | 'replace'; value: Preset };
 

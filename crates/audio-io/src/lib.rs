@@ -30,6 +30,7 @@ impl Fault {
             7 => "An audio device or application changed. Select it again.",
             8 => "The audio service timed out. Check the route.",
             9 => "This endpoint is already in use.",
+            10 => "Effects stopped under critical heat or memory pressure. Wait before restarting.",
             _ => "The audio service could not complete this operation.",
         }))
     }

@@ -137,3 +137,54 @@ it('does not repopulate an emptied or disposed player after an interrupted impor
   expect(p.library()).toEqual([]);
   p.dispose();
 });
+
+it('aligns the displayed position to output, keeps seeks exact and drains before advancing', async () => {
+  vi.useFakeTimers();
+  const media = new Media();
+  const p = new LocalPlayer(media.cast(), scan);
+  try {
+    await p.add([file(), file('two.wav')]);
+    const first = p.read().track?.id ?? '';
+    const second = p.queue()[0]?.id;
+    await p.run({ action: 'play' }, first);
+    media.currentTime = 2;
+    p.setOutputDelay(90);
+    expect(p.read().position).toBe(1910);
+    await p.run({ action: 'rate', value: 2 }, first);
+    expect(p.read().position).toBe(1820);
+    await p.run({ action: 'seek', value: 5700 }, first);
+    expect(media.currentTime).toBe(5.7);
+    expect(p.read().position).toBe(5700);
+    media.currentTime = 5.75;
+    expect(p.read().position).toBe(5700);
+    media.currentTime = 6;
+    expect(p.read().position).toBe(5820);
+    await p.run({ action: 'pause' }, first);
+    expect(p.read().position).toBe(6000);
+    p.setOutputDelay(NaN);
+    await p.run({ action: 'play' }, first);
+    expect(p.read().position).toBe(6000);
+    p.setOutputDelay(90);
+    media.currentTime = 12;
+    media.ended = media.paused = true;
+    media.dispatchEvent(new Event('ended'));
+    vi.advanceTimersByTime(45);
+    expect(p.read()).toMatchObject({ position: 11910, playing: true });
+    const here = p.read().track?.id;
+    expect(here).toBe(first);
+    await p.run({ action: 'seek', value: 1600 }, first);
+    vi.advanceTimersByTime(100);
+    expect(p.read().track?.id).toBe(first);
+    media.currentTime = 12;
+    media.dispatchEvent(new Event('ended'));
+    vi.advanceTimersByTime(91);
+    expect(p.read().track?.id).toBe(second);
+    media.dispatchEvent(new Event('ended'));
+    p.clear();
+    vi.advanceTimersByTime(100);
+    expect(p.read().track).toBeNull();
+  } finally {
+    p.dispose();
+    vi.useRealTimers();
+  }
+});

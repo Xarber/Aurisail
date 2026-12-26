@@ -26,9 +26,10 @@ Only missing portions appear below. Explicit historical exclusions stay in the m
 - AU-31, AU-32 — Requires an installed non-default endpoint. No whole-device capture or automatic Windows policy changes.
 - AU-21 — Tauri binding, prompt and hardware testing pending.
 - AU-27, AU-36 — Tauri binding, prompt and hardware testing pending.
-- SG-04, SG-06, SG-11 — Streaming integration and on-device model preview pending. No high-fidelity vocal quality evidence.
-- SG-01, SG-02, SG-03, SG-07 — Controls, physical route validation and real-source quality review.
-- SG-08, SG-10 — Display compensation and physical latency measurement.
+- SG-01, SG-02, SG-03, SG-07 — Physical route validation and real-source quality review.
+- SG-04, SG-06, SG-11 — No high-fidelity vocal quality evidence.
+- SG-08, SG-10 — Paired desktop discontinuity signaling and physical latency measurement.
+- SG-09 — No Windows/Linux native thermal notifications. No direct thermal measurements on the web.
 - UI-13 · D — Larger Home top picks and DJ player styling
 - UI-25 · D — Save and native download progress affordances
 - UI-27 · DP — Unified background, shader and cover chooser
@@ -45,8 +46,6 @@ Only missing portions appear below. Explicit historical exclusions stay in the m
 - AR-06 · DP — Provider animation or Canvas when available
 - AR-20 · DP — Community artwork and logo sharing
 - FX-22 · D — Native wgpu fallback
-- SG-05 · D — Model transfer and download progress
-- SG-09 · D — Thermal and memory pressure handling
 - SG-15 · D — AutoMix with native transition fallback
 - OS-01 · M — macOS menu bar transport
 - OS-02 · W — Windows tray and taskbar controls

@@ -2,6 +2,7 @@ dist/
 coverage/
 target/
 node_modules/
+public/ort/
 package-lock.json
 *.md
 config/

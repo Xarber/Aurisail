@@ -88,3 +88,9 @@ const json = {
 };
 if (write) writeFileSync(manifest, `${JSON.stringify(json, null, 2)}\n`);
 else assert.deepEqual(JSON.parse(readFileSync(manifest, 'utf8')), json);
+// Keep a tiny trusted registry beside the staged runtime for the isolated verifier.
+const wasm = readFileSync('public/ort/ort-wasm-simd-threaded.wasm');
+writeFileSync(
+  'public/ort/identity.mjs',
+  `export const identity=${JSON.stringify({ ...json, wasm: { bytes: wasm.length, sha256: hash(wasm) } })};\n`,
+);

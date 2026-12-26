@@ -27,6 +27,7 @@ const simulate = () => {
   };
   const local = {
     audio,
+    setOutputDelay: vi.fn(),
     bus: { connect: async () => ({ context, input, output }) },
   } as unknown as LocalPlayer;
   return { worker, event, driver, node, send, monitor, stopped, audio, local, context, input, output };
@@ -80,8 +81,9 @@ it('connects after confirmation only, clears suspended history and restores dire
   expect(send.mock.calls.at(-1)?.[0].filter).toBeUndefined();
   event('ready', { id: 2, curve: [3] });
   await update;
-  event('meter', { input: 0.1, output: 0.08 });
-  event('timing', { missed: 4 });
+  event('meter', { input: 0.1, output: 0.08, latency: 2048 });
+  event('timing', { missed: 4, delay: 1024 });
+  expect(local.setOutputDelay).toHaveBeenLastCalledWith(90);
   expect(monitor.snapshot()).toMatchObject({ input: 0.1, output: 0.08, missed: 4 });
   audio.seeking = true;
   audio.dispatchEvent(new Event('seeking'));
@@ -97,6 +99,7 @@ it('connects after confirmation only, clears suspended history and restores dire
   event('fault');
   expect(stopped).toHaveBeenCalledOnce();
   expect(audio.pause).toHaveBeenCalledOnce();
+  expect(local.setOutputDelay).toHaveBeenLastCalledWith(0);
   expect(input.connect).toHaveBeenLastCalledWith(output);
   expect(input.disconnect).toHaveBeenLastCalledWith(node);
   expect(driver.active).toBe(false);
@@ -129,4 +132,31 @@ it('keeps the direct path while startup fails or is cancelled', async () => {
   const result = b.driver.open(b.local, flat());
   b.driver.stop();
   await expect(result).rejects.toThrow();
+});
+
+it('drains only a natural ending and cancels that timer on a new seek', async () => {
+  const { driver, local, event, audio, node } = simulate();
+  event('loaded');
+  const open = driver.open(local, flat());
+  await vi.waitFor(() => expect(driver.rate).toBe(44100));
+  event('ready', { id: 1, curve: [] });
+  await open;
+  vi.useFakeTimers();
+  event('timing', { delay: 1024 });
+  event('meter', { latency: 2048 });
+  node.port.postMessage.mockClear();
+  Object.assign(audio, { paused: true, ended: true });
+  audio.dispatchEvent(new Event('pause'));
+  audio.dispatchEvent(new Event('ended'));
+  vi.advanceTimersByTime(69);
+  expect(node.port.postMessage).not.toHaveBeenCalled();
+  vi.advanceTimersByTime(1);
+  expect(node.port.postMessage).toHaveBeenLastCalledWith({ type: 'clear', running: false });
+  audio.dispatchEvent(new Event('ended'));
+  Object.assign(audio, { paused: false, ended: false });
+  audio.dispatchEvent(new Event('seeked'));
+  vi.advanceTimersByTime(75);
+  expect(node.port.postMessage).toHaveBeenCalledTimes(2);
+  expect(node.port.postMessage).toHaveBeenLastCalledWith({ type: 'clear', running: true });
+  driver.stop();
 });

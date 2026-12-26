@@ -15,3 +15,7 @@ An optional existing [BlackHole 2ch](https://github.com/ExistentialAudio/BlackHo
 ## Failure and teardown
 
 Stop the IOProc, destroy its registration, destroy the private aggregate, then the process tap. Failed disposal retains ownership for retry to avoid a late callback using freed memory. A changed rate, process identity, endpoint or topology is a failure, never permission to select another target. Do not persist a tap. Verify direct audio recovery at low volume and close the app if an OS device will not detach. Keep the OS permission model intact.
+
+## System load
+
+The control owner checks [ProcessInfo thermalState](https://developer.apple.com/documentation/foundation/processinfo/thermalstate-swift.property) before activation and during polling. One process-level [memory-pressure event source](https://developer.apple.com/documentation/dispatch/dispatchsourcememorypressure) records critical pressure. Its callback holds no reference to a route or media. Critical heat or pressure refuses startup or stops the native application route. Re-enable deliberately after recovery. The OS may coalesce events. No thermal testing was forced. Physical-device behavior and corresponding native Windows and Linux sensors remain unverified.

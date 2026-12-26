@@ -545,3 +545,84 @@
     padding: 0;
   }
 }
+
+.aurisail .sing-controls,
+.aurisail .sing-models {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(204px, 100%), 1fr));
+  align-items: center;
+  gap: 14px;
+}
+.aurisail .sing-field {
+  display: flex;
+  justify-content: center;
+  color: var(--muted);
+  border-radius: 17px;
+  background:
+    radial-gradient(
+      ellipse at 50% 100%,
+      color-mix(in srgb, var(--accent) 12%, transparent),
+      transparent 90%
+    ),
+    var(--subtle);
+}
+.aurisail .sing-field svg {
+  width: 100%;
+  max-height: 172px;
+}
+.aurisail .sing-spot {
+  color: color-mix(in srgb, var(--accent) 73%, var(--ink));
+}
+.aurisail .sing-models button {
+  text-align: left;
+  min-height: 82px;
+  padding: 13px 15px;
+  border-radius: 16px;
+  box-shadow: inset 0 0 0 1px var(--border);
+  transition:
+    background-color 0.15s,
+    box-shadow 0.15s;
+}
+.aurisail .sing-models button[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--accent) 55%, var(--ink));
+}
+.aurisail .sing-models strong {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95em;
+  margin-bottom: 4px;
+}
+.aurisail .sing-digest {
+  overflow-wrap: anywhere;
+  color: var(--muted);
+  font-size: 0.93em;
+  margin-bottom: 12px;
+}
+.aurisail .sing-check {
+  margin-top: 14px;
+}
+.aurisail .sing-check progress {
+  width: 100%;
+  accent-color: var(--ink);
+}
+.aurisail .sing-check span:empty {
+  display: none;
+}
+@media (max-width: 600px) {
+  .aurisail .rack-picker button:last-child:nth-child(odd) {
+    grid-column: 1/-1;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .aurisail .sing-models button[aria-pressed='false']:hover {
+    background: var(--hover);
+  }
+}
+.aurisail fieldset.rack-room {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  margin-inline: 0;
+}

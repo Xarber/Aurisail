@@ -9,7 +9,7 @@
 | AS-02 | In Progress | Timed core d56cf61, providers, renderer and [Chrome checks](reports/02-lyrics.md) | Live text grants, screen reader and supported hosts unavailable. Continue related AS-06 chapters and AS-03 shaders. |
 | AS-03 | In Progress | dc1541b, 3257bdf, ff3b331 and [visual checks](reports/03-visuals.md) | Integrate native fallback and paired preview with AS-06. Check host drivers and physical inputs. |
 | AS-04 | In Progress | Rust abf257f, 3353da6 and [signal checks](reports/04-audio.md) | c843f3e controller and 1e347df frontend tested separately. Bind in AS-06, verify live devices when supplied. |
-| AS-05 | In Progress | Original models 6d18911, [generated signal results](reports/05-sing.md) and [source-rate limits](LIMITATIONS.md) | Connect the controls, verifier and timing. Licensed real-world singing and physical latency unavailable. |
+| AS-05 | In Progress | Original models 6d18911, processor bca0933, [Sing UI and signal results](reports/05-sing.md) and [source-rate limits](LIMITATIONS.md) | Validate desktop application discontinuities after pairing. Real-world singing quality, physical latency and external AutoMix access remain unverified. |
 | AS-06 | In Progress | Episode controls, chapters and local rate in [player](features/player.md) | Define role-limited ephemeral synchronization. |
 | AS-07 | Queued | No implementation yet | Validate package and data boundaries. |
 | AS-08 | Queued | No release requested | Reconcile queue before any application build. |
@@ -47,3 +47,4 @@
 - AS-05 after 6d18911 — center extraction integrated into the shared audio library. Synthetic separation, reset and timing checks passed after correcting the initial timing comparison. Next wire controls and model transfers.
 
 - AS-01 and AS-06 during AS-05 — addressed browser history before continuing the Sing interface because links could display the wrong data source. See reports/01-room.md.
+- AS-05 after 57533ec — connected Sing, playback clock and model verification. Local checks and limits in reports/05-sing.md. Next AS-06 native shell and authenticated sessions.

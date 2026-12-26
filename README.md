@@ -12,6 +12,8 @@ With Node 24.14 or newer in the supported range, run `npm ci`, `npm run check:mo
 
 ![Aurisail using the silent demo in a desktop browser](public/screens/web/desktop/player-dark.webp)
 
+The [Sound desk](doc/features/audio.md) includes EQ, room effects, headphone profiles, pitch shifting and an experimental [Sing](doc/features/sing.md) control. The centered vocal estimate can include other instruments. The [visual studio](doc/features/shaders.md) and [timed text](doc/features/lyrics.md) work with original or authorized material.
+
 See the [user guide](doc/features/room.md), [Spicetify compatibility notes](doc/INSTALLATION.md), [test procedures](doc/TESTING.md), [privacy boundaries](doc/SECURITY.md) and [implementation evidence](doc/TO_CHECK.md).
 
 Do not redistribute the Spotify client or use any third-party customization without the appropriate permissions. This project excludes audio extraction, recording, ad manipulation and entitlement changes.

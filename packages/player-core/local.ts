@@ -72,6 +72,26 @@ export class LocalPlayer implements Player {
   private pitchLinked = false;
   private originalRate = 1;
   private generation = 0;
+  private outputDelay = 0;
+  private anchor = 0;
+  private tail?: ReturnType<typeof setTimeout>;
+  private drainingUntil = 0;
+  private cancelTail = () => {
+    clearTimeout(this.tail);
+    this.tail = undefined;
+    this.drainingUntil = 0;
+  };
+  private reanchor = () => {
+    this.cancelTail();
+    this.anchor = Math.max(0, this.audio.currentTime * 1000 || 0);
+  };
+  /** Only adjusts the displayed clock. Commands always target the source timeline. */
+  setOutputDelay(ms: number) {
+    const next = Number.isFinite(ms) ? Math.min(2000, Math.max(0, ms)) : 0;
+    if (next === this.outputDelay || this.disposed) return;
+    this.outputDelay = next;
+    this.events.notify();
+  }
   readonly subscribe = this.events.on;
   private readonly watched = [
     'playing',
@@ -90,6 +110,8 @@ export class LocalPlayer implements Player {
     this.bus = new OutputBus(audio);
     for (const name of this.watched) audio.addEventListener(name, this.events.notify);
     audio.addEventListener('ended', this.ended);
+    audio.addEventListener('seeking', this.reanchor);
+    audio.addEventListener('playing', this.reanchor);
     audio.addEventListener('error', this.failed);
   }
   private failed = () => {
@@ -97,11 +119,24 @@ export class LocalPlayer implements Player {
     this.events.notify();
   };
   private ended = () => {
+    this.cancelTail();
+    // Give the worker its final zero-padded quanta before replacing the
+    // media element. A user command, new clip or disposal cancels this wait.
+    if (this.outputDelay > 0 && this.audio.ended) {
+      this.drainingUntil = performance.now() + this.outputDelay;
+      this.tail = setTimeout(this.finish, this.outputDelay);
+      this.events.notify();
+    } else this.finish();
+  };
+  private finish = () => {
+    this.cancelTail();
     if (this.repeat === 2) void this.load(this.index, true);
     else if (this.index < this.list.length - 1 || this.repeat === 1) void this.advance(1, true);
     else this.events.notify();
   };
   private release() {
+    this.cancelTail();
+    this.anchor = 0;
     this.audio.pause();
     this.bus.reset();
     if (this.src) {
@@ -112,6 +147,7 @@ export class LocalPlayer implements Player {
     }
   }
   private async play() {
+    this.cancelTail();
     const url = this.src;
     try {
       await this.audio.play();
@@ -237,11 +273,15 @@ export class LocalPlayer implements Player {
     const track = this.list[this.index]?.track;
     if (!track || this.disposed) return idle();
     const a = this.audio;
-    const playing = !a.paused && !a.ended;
+    const raw = a.currentTime * 1000 || 0;
+    const tail = Math.max(0, this.drainingUntil - performance.now());
+    const playing = (!a.paused && !a.ended) || tail > 0;
+    const offset = tail || (playing && !a.seeking ? this.outputDelay : 0);
+    const heard = Math.max(Math.min(raw, this.anchor), raw - offset * a.playbackRate);
     return {
       track,
       playing,
-      position: Math.min(track.duration, Math.max(0, Math.round(a.currentTime * 1000) || 0)),
+      position: Math.min(track.duration, Math.max(0, Math.round(heard))),
       rate: a.playbackRate,
       repeat: this.repeat,
       shuffle: this.shuffle,
@@ -267,6 +307,7 @@ export class LocalPlayer implements Player {
         case 'play':
           return this.play();
         case 'pause':
+          this.cancelTail();
           this.audio.pause();
           break;
         case 'previous':
@@ -275,6 +316,7 @@ export class LocalPlayer implements Player {
           return this.advance(1, frame.playing);
         case 'seek':
           this.audio.currentTime = command.value / 1000;
+          this.reanchor();
           break;
         case 'volume':
           this.audio.volume = command.value;
@@ -302,6 +344,8 @@ export class LocalPlayer implements Player {
     this.bus.dispose();
     for (const name of this.watched) this.audio.removeEventListener(name, this.events.notify);
     this.audio.removeEventListener('ended', this.ended);
+    this.audio.removeEventListener('seeking', this.reanchor);
+    this.audio.removeEventListener('playing', this.reanchor);
     this.audio.removeEventListener('error', this.failed);
     this.clear();
   }

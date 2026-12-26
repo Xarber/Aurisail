@@ -5,6 +5,7 @@
 #import <CoreAudio/CATapDescription.h>
 #include "aurisail.h"
 #include <stdatomic.h>
+#include <dispatch/dispatch.h>
 #include <unistd.h>
 #include <math.h>
 
@@ -275,11 +276,37 @@ static int32_t activate(AURRoute *r) {
     r->started = true;
     return AUR_OK;
 }
+// Control side only. A single process-lifetime monitor has no reference to
+// routes, so queued notifications cannot race teardown of an individual tap.
+static atomic_bool criticalMemory;
+static dispatch_source_t pressure;
+static bool criticalConditions(NSProcessInfoThermalState thermal, unsigned long memory) {
+    return thermal >= NSProcessInfoThermalStateCritical ||
+           (memory & DISPATCH_MEMORYPRESSURE_CRITICAL) != 0;
+}
+static bool underPressure(void) {
+    static dispatch_once_t once;
+    dispatch_once(&once, ^{
+        pressure = dispatch_source_create(DISPATCH_SOURCE_TYPE_MEMORYPRESSURE, 0,
+            DISPATCH_MEMORYPRESSURE_NORMAL | DISPATCH_MEMORYPRESSURE_WARN |
+            DISPATCH_MEMORYPRESSURE_CRITICAL, dispatch_get_global_queue(QOS_CLASS_UTILITY,0));
+        if (pressure) {
+            dispatch_source_set_event_handler(pressure, ^{
+                unsigned long flags = dispatch_source_get_data(pressure);
+                atomic_store(&criticalMemory, (flags & DISPATCH_MEMORYPRESSURE_CRITICAL) != 0);
+            });
+            dispatch_activate(pressure);
+        }
+    });
+    return criticalConditions(NSProcessInfo.processInfo.thermalState,
+        atomic_load(&criticalMemory) ? DISPATCH_MEMORYPRESSURE_CRITICAL : 0);
+}
 int32_t aur_start(const char *source, const char *output, uint32_t rate,
                   void *owner, aur_process process, void **handle) {
     if (!handle || !source || !output || !owner || !process) return AUR_TARGET;
     *handle = NULL;
     @autoreleasepool {
+        if (underPressure()) return AUR_PRESSURE;
         AURRoute *r = calloc(1,sizeof(AURRoute));
         if (!r) return AUR_DRIVER;
         atomic_init(&r->fault,0);
@@ -296,6 +323,7 @@ int32_t aur_status(void *handle) {
     if (!r || !r->started || atomic_load(&r->stopping)) return AUR_LOST;
     if (atomic_load(&r->fault)) return atomic_load(&r->fault);
     @autoreleasepool {
+        if (underPressure()) return AUR_PRESSURE;
         if (!ordered(r) || nominalRate(r->output) != r->rate || nominalRate(r->aggregate) != r->rate ||
             !stereoOutput(r->output,r->rate)) return AUR_LOST;
     }
