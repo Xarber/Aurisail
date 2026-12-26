@@ -73,7 +73,7 @@
     },
     "lyrics": {
       "required": true,
-      "state": "pending"
+      "state": "partial"
     },
     "shaders": {
       "required": true,

@@ -241,5 +241,59 @@
     ],
     "check": "Review all captures for each release, and confirm sampling never initiates real effects.",
     "remaining": "Native captures need a native candidate. In-app screenshot rendering and export still need developer controls."
+  },
+  {
+    "ids": [
+      "LY-01",
+      "LY-02",
+      "LY-03",
+      "LY-04",
+      "LY-05",
+      "LY-06",
+      "LY-07",
+      "LY-08",
+      "LY-09",
+      "LY-10",
+      "LY-11",
+      "LY-12",
+      "LY-13",
+      "LY-14",
+      "LY-16"
+    ],
+    "scope": "Timed-text normalization, optional estimation, script direction, per-line language layers, overlaps, gaps and timing lookup",
+    "paths": [
+      "packages/lyrics-core/model.ts",
+      "packages/lyrics-core/timeline.ts",
+      "tests/lyrics.test.ts"
+    ],
+    "check": "Review the resulting display and seek offsets under fast source changes and large text.",
+    "remaining": "Wire the model to rendering and per-track preferences."
+  },
+  {
+    "ids": [
+      "LY-32",
+      "LY-33",
+      "PO-08"
+    ],
+    "scope": "Bounded LRC, enhanced timestamps, lyric TTML, plain text, captions and rich JSON importers",
+    "paths": [
+      "packages/lyrics-core/parse.ts",
+      "packages/lyrics-core/ttml.ts",
+      "tests/lyrics.test.ts"
+    ],
+    "check": "Test authorized, non-fixture exports from several editors, particularly nested timing.",
+    "remaining": "Integrate the file picker, persistent user collection and transcript view."
+  },
+  {
+    "ids": [
+      "LY-34"
+    ],
+    "scope": "Typed AMLL 0.7.2 line and word conversion",
+    "paths": [
+      "packages/lyrics-core/timeline.ts",
+      "tests/lyrics.test.ts"
+    ],
+    "check": "Test presentation, loss of overlaps and cleanup with the real library.",
+    "remaining": "Run the AMLL renderer and compare it to the accessible path."
   }
 ]

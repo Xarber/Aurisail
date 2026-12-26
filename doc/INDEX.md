@@ -15,3 +15,4 @@ Original work is AGPL-3.0-only. Distribution and real-client verification are se
 - [Installation](INSTALLATION.md) and [playback sources](features/player.md)
 - [Data model](DATA_MODEL.md)
 - [Listening room](features/room.md) and [browser checks](reports/01-room.md)
+- [Timed text and language layers](features/lyrics.md)

@@ -15,27 +15,15 @@ Only missing portions appear below. Explicit historical exclusions stay in the m
 - MT-08, MT-18 — Wire module switches to each new capability as it lands.
 - MT-22 — Connect to a validated release feed, offline shell and install lifecycle.
 - MT-21 — Native captures need a native candidate. In-app screenshot rendering and export still need developer controls.
+- LY-01, LY-02, LY-03, LY-04, LY-05, LY-06, LY-07, LY-08, LY-09, LY-10, LY-11, LY-12, LY-13, LY-14, LY-16 — Wire the model to rendering and per-track preferences.
+- LY-32, LY-33, PO-08 — Integrate the file picker, persistent user collection and transcript view.
+- LY-34 — Run the AMLL renderer and compare it to the accessible path.
 - UI-13 · D — Larger Home top picks and DJ player styling
 - UI-25 · D — Save and native download progress affordances
 - UI-27 · DP — Unified background, shader and cover chooser
 - UI-32 · DP — Wide display with lyrics beside artwork
 - UI-56 · D — Shared Tauri shell with native startup
-- LY-01 · DP — Untimed static text
-- LY-02 · DP — Line-synchronized display
-- LY-03 · DP — Word timing and progressive highlighting
-- LY-04 · DP — Syllable timing
-- LY-05 · DP — Estimated subdivisions inside line timings
-- LY-06 · DP — Concurrent vocal lines
-- LY-07 · DP — Duet sides and backing voices
-- LY-08 · DP — Instrumental intervals with animated progress
-- LY-09 · DP — Right-to-left layout and highlighting
-- LY-10 · DP — CJK text and timing
-- LY-11 · DP — Translation tracks and target language
-- LY-12 · DP — Per-line pronunciation and word readings
-- LY-13 · DP — Romanization
-- LY-14 · DP — Furigana above base text
 - LY-15 · DP — On-demand translation via external service
-- LY-16 · DP — Translation suppression for matching language
 - LY-17 · DP — Genius artist and community annotations
 - LY-18 · DP — Ordered sources and automatic fallback
 - LY-19 · DP — Choose best timing and retry transient failures
@@ -51,9 +39,6 @@ Only missing portions appear below. Explicit historical exclusions stay in the m
 - LY-29 · DP — Offline cache with deletion
 - LY-30 · DP — Prefetch next lyrics and artwork
 - LY-31 · DP — Community timing contributions
-- LY-32 · DP — Local LRC and enhanced LRC import
-- LY-33 · DP — Local TTML file import
-- LY-34 · DP — AMLL renderer evaluation and interchange
 - LY-35 · DP — Glow, lift and long-syllable animation
 - LY-36 · DP — Focused line blur and scroll tracking
 - LY-37 · DP — Manual scroll with resume
@@ -178,7 +163,6 @@ Only missing portions appear below. Explicit historical exclusions stay in the m
 - OS-18 · DP — Second monitor full-screen output
 - OS-19 · D — Preserve Connect discovery and handoff
 - PO-07 · DP — Chapter navigation
-- PO-08 · DP — Transcript import or authorized retrieval
 - RP-01 · DP — Laptop player
 - RP-02 · DP — TV and full-screen layouts
 - RP-03 · DP — Mobile layouts and installable PWA

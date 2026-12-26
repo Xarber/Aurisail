@@ -23,3 +23,4 @@
 - AS-01 after ece4602 — platform icons inspected and local queue, settings and library logic passed 19 tooling and 18 TypeScript tests. Measured 485/490 TS lines and 393/408 branch outcomes. Type checking and dependency audit passed. Corrected the lint fallback on out-of-type scopes.
 - AS-01 after c2217c7 — shared overlay, web entry and adaptive room. Eight Playwright cases passed after margin, timing and labeling fixes. See reports/01-room.md. Live host test remains blocked by installed version, so continue with isolated sample capture and lyrics.
 - AS-01 after ef4f439 — 16 verified web assets, desktop and narrow-view onboarding passed after scoping a duplicate landing entry test. AS-02 now proceeds against the shared clock, independent of live client compatibility.
+- AS-02 after aef0494 — 25 TypeScript cases passed, including seven new checks with original multilingual text. Next add storage, source selection and real rendering.

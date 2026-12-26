@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<tt xmlns="http://www.w3.org/ns/ttml" xmlns:ttm="http://www.w3.org/ns/ttml#metadata" xmlns:tts="http://www.w3.org/ns/ttml#styling" xml:lang="ja">
+ <head><metadata><translation xml:lang="it"><text for="B">Passi sulla sabbia</text></translation><transliteration><text for="B">Suna no ashiato</text></transliteration></metadata></head>
+ <body><div>
+  <p begin="00:00:01.00" end="00:05.000" ttm:agent="v1"><span begin="1s" end="2s" tts:ruby="container"><span tts:ruby="base">空</span><span tts:ruby="text">そら</span></span><span begin="2000ms" dur="1.2s">を</span><span begin="3.2s" end="5s" pronunciation="mi-ru">見る</span><span ttm:role="x-translation" xml:lang="en">Look at the sky</span><span ttm:role="x-pronunciation">so-ra o mi-ru</span><span ttm:role="x-roman">Sora o miru</span><span ttm:role="x-bg"><span begin="3s" end="4s">雲</span></span></p>
+  <p begin="0:02.30" dur="3s" ttm:agent="v2" xml:id="B">砂の足跡</p>
+  <p><span begin="0:15" end="0:17">海</span><br/><span begin="17s" end="20s">風</span></p>
+ </div></body>
+</tt>

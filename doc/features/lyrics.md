@@ -1,0 +1,15 @@
+# Timed text
+
+## Import and timing
+
+Use only text you are authorized to display. [parse.ts](../../packages/lyrics-core/parse.ts) accepts plain TXT, line or enhanced LRC, VTT or SRT captions, the documented TTML subset and version 1 JSON from [model.ts](../../packages/lyrics-core/model.ts). File titles are not sent to any service by the parser. Inputs are limited to 1 MiB, 2,000 lines and 30,000 normalized segments with 4,096 characters per line. Reject broken input before replacing a previous text. A text file without timestamps stays untimed.
+
+The model uses sorted integer milliseconds and half-open intervals. LRC supports repeat tags, credits, a language tag and enhanced word or syllable markers. A positive file offset advances the displayed text. Other editors differ on this convention. Empty timestamps can close a phrase. When an end is missing use the last explicit word end, the next distinct start or five seconds after the last start. Inferred ends are flagged. The [clock](../../packages/lyrics-core/timeline.ts) uses binary search and a running end maximum to preserve overlapping lines. Seek subtracts the user’s display advance and clamps to the actual track. A text gap of at least five seconds between timed cues can be animated. This is a timing gap, not audio classification. Optional equal-duration word estimates are explicitly marked and never replace the imported data.
+
+[TTML](../../packages/lyrics-core/ttml.ts) parses a detached XML tree. Reject external definitions, embedded media, oversized structures and unsupported time formats. Read paragraphs, absolute clock times, offsets in ms, s, m or h, durations, word spans, background and duet roles, inline translation, phonetics, transliteration, ruby pairs and selected keyed head text. Do not mount document nodes, follow links or import styles. This is a lyric-oriented subset of [W3C TTML2](https://www.w3.org/TR/ttml2/) and [Apple’s timed text guidance](https://help.apple.com/itc/videoaudioassetguide/en.lproj/itcd7579a252.html). It does not interpret frame timecodes, inherited timing containers, layout or every vendor extension. File conventions were checked against [AMLL’s format notes](https://github.com/amll-dev/amll-ttml-db/blob/main/instructions/ttml-specification-en.md) and [enhanced LRC](https://subtitld.org/formats/lrc). No external text database is included.
+
+## Rendering compatibility
+
+The core exports AMLL 0.7.2 line objects with absolute word timings, ruby, duet and background flags, a selected translation and optional romanization. The installed declaration documents limits for multiple backing lines. Keep the independent model as the reference for overlapping voices and accessibility. Annotations in rich JSON are text with a credit and optional Genius HTTPS attribution link. Links do not fetch or authorize the underlying material.
+
+The [fixture](../../tests/fixtures/dunes.ttml), [LRC](../../tests/fixtures/path.lrc), [silent demo](../../packages/lyrics-core/demo.ts) and [unit tests](../../tests/lyrics.test.ts) contain only original short texts. No protected recordings or external song lyrics were used.
