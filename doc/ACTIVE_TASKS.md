@@ -1,6 +1,19 @@
 # Active assignment
 
-**Request** — Build an independent Spotify desktop enhancement suite for macOS, Windows, Linux and a browser companion. Investigate documented Chroma/Spoti.pw features through 1.3.0 without copying the implementation or asserting parity. All rows were created on 2026-12-26, in the order, priority and dependency graph of the [implementation queue](IMPLEMENTATION_QUEUE.md).
+## Resume
+
+**Paused by request on 2026-12-30. Start with AS-10 on `testing`.** The current goal is a Spicetify extension for Spotify Desktop on Windows, Linux and macOS. Aim for every documented Chroma/Spoti.pw feature through 1.3.0 using independent implementations. Work through the entire [300-row inventory](FEATURE_MATRIX.md). Record unavailable or restricted features and any undocumented version differences explicitly. Full standalone Spotify mods for desktop and mobile are deferred. Preserve the existing Tauri and browser work and reuse it where the extension needs optional support.
+
+1. Fetch the latest `testing` branch and reconcile any intervening contributions before editing. The last application revision at this pause was `9406e77`. This checkpoint changes documentation only. Read [AGENTS.md](../AGENTS.md), the [index](INDEX.md), [gaps](UNIMPLEMENTED.md) and [manual checks](TO_CHECK.md). Suite-wide coverage does not establish extension availability.
+2. **First implementation task** — Add an isolated regression case in [the host fixture](../tests/fixtures/host.ts) and [browser tests](../tests/browser/room.spec.ts) for opening the extension, returning to Spotify and reopening. [The current mount](../apps/spotify-extension/mount.tsx) disposes the player and unmounts the shell on every close. Separate extension lifetime from panel visibility. Verify a running sleep timer survives hiding, controls respect host restrictions, focus returns, hidden shortcuts stay inactive, and unload removes listeners and timers exactly once.
+3. Audit the [adapter](../packages/spotify-adapter/index.ts) and extension packaging. Track which features are accessible inside Spicetify on each OS, which require an explicitly paired helper, and which remain blocked. Use AS-01 through AS-08 to integrate lyrics, artwork, shaders, audio controls and Sing, then complete the remaining remote, history and Workshop work for the extension. Keep each evidence record specific to its tested environment.
+4. For AS-05, evaluate [Stem Fission](https://github.com/facebookresearch/stem-fission) as an optional four-stem tool for authorized local material. Verify Mac port provenance, licensing, model download size and peak memory separately. The reported 2.6 GB figure is unverified. No model was installed or integrated for this checkpoint. Never extract, record or relay Spotify audio.
+
+Use synthetic fixtures and leave real clients and audio routes untouched. At the checkpoint, macOS Spotify 1.3.14.3042 exceeded the [Spicetify 2.46.7 compatibility range](https://github.com/spicetify/cli/releases/tag/v2.46.7). Recheck compatibility before target validation. Real Spicetify behavior remains unverified on all three platforms. Do not promote, release or deploy from this checkpoint.
+
+## Assignment history
+
+The original desktop suite and browser companion work was created on 2026-12-26 in [implementation queue](IMPLEMENTATION_QUEUE.md) order. AS-10 supersedes earlier next-step instructions while preserving unfinished work and evidence.
 
 | ID | State | Implementation and evidence | Next runnable action or blocker |
 |---|---|---|---|
@@ -10,10 +23,11 @@
 | AS-03 | In Progress | dc1541b, 3257bdf, ff3b331 and [visual checks](reports/03-visuals.md) | Integrate native fallback and paired preview with AS-06. Check host drivers and physical inputs. |
 | AS-04 | In Progress | Rust abf257f, 3353da6 and [signal checks](reports/04-audio.md) | c843f3e controller and 1e347df frontend tested separately. Bind in AS-06, verify live devices when supplied. |
 | AS-05 | In Progress | Original models 6d18911, processor bca0933, [Sing UI and signal results](reports/05-sing.md) and [source-rate limits](LIMITATIONS.md) | Validate desktop application discontinuities after pairing. Real-world singing quality, physical latency and external AutoMix access remain unverified. |
-| AS-06 | In Progress | Episode controls, 939e1df platform adapters and [desktop host checkpoint](reports/06-desktop.md) | Paused by request. Next run a mocked panel and transport exercise, then finish sensor controls and pairing. |
+| AS-06 | In Progress | Episode controls, 939e1df platform adapters and [desktop host checkpoint](reports/06-desktop.md) | Continue helper and pairing work as required by AS-10. Standalone client development deferred. |
 | AS-07 | Queued | No implementation yet | Validate package and data boundaries. |
 | AS-08 | Queued | No release requested | Reconcile queue before any application build. |
 | AS-09 | Verified | Explicit request on 2026-12-26 to make Xarber/Aurisail public, ahead of AS-05 to unblock AS-04 CI. See [visibility checks](reports/visibility.md). | Preserve public source visibility and keep binary publishing separately gated. |
+| AS-10 | Queued | 2026-12-30, P0. Spicetify-first delivery across Windows, Linux and macOS. Builds on AS-00 and AS-01. Public source and default branch `testing` reconfirmed via unauthenticated GitHub metadata. | Paused before code changes. Resume with the host lifecycle regression above. |
 
 ## Checkpoints
 

@@ -4,7 +4,7 @@
 
 Independent listening tools for macOS, Windows, Linux and the web. The source is available under [AGPL-3.0-only](LICENSE). Spotify is a trademark of Spotify AB. This project has no affiliation with Spotify, Chroma or Spicetify.
 
-Start with the [project index](doc/INDEX.md) and [implementation queue](doc/IMPLEMENTATION_QUEUE.md). This is a new project. There is no published release.
+**Current focus** — Build Aurisail as a Spicetify extension for Windows, Linux and macOS. Start with the [resume checkpoint](doc/ACTIVE_TASKS.md#resume), [project index](doc/INDEX.md) and [implementation queue](doc/IMPLEMENTATION_QUEUE.md). Work on the `testing` branch. There is no published release.
 
 ## Try the development version
 
